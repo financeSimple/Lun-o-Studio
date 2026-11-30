@@ -2,8 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lunéo Studio — Création de sites et audit web</title>
-<meta name="description" content="Création de sites vitrines et boutiques Shopify pour les marques, indépendants et nouveaux business. Parle de ton projet à Lunéo Studio.">
+<title>LUNÉO STUDIO — Création de sites web accessibles</title>
+<meta name="description" content="LUNÉO STUDIO crée des sites vitrines, landing pages et boutiques Shopify à prix accessibles. Découvre nos offres, abonnements et audit gratuit.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://financesimple.github.io/Lun-o-Studio/">
 <meta name="theme-color" content="#101722"><meta property="og:title" content="Lunéo Studio — Ton idée mérite son site."><meta property="og:description" content="Sites vitrines, marques et boutiques Shopify. Un design soigné, une expérience simple."><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2393b4e4'/%3E%3Ctext x='22' y='43' font-size='32' font-family='Arial' font-weight='bold' fill='%23101722'%3EL%3C/text%3E%3C/svg%3E">
 <style>
@@ -52,6 +54,13 @@
 .luneo-report-scores span{font-size:11px;color:#c8d5e6}
 .luneo-report ol{padding-left:22px}.luneo-report li{margin:13px 0;line-height:1.5}.luneo-report li p{color:#bdcadc;margin:4px 0;font-size:13px}
 @media(max-width:700px){.luneo-report-scores{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* LUNÉO STUDIO — offres, conversion et espace de suivi local */
+.trust-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:20px 32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.trust-strip div{display:grid;gap:6px}.trust-strip strong{font-size:13px}.trust-strip span,.pricing-footnote{font-size:12px;color:var(--muted);line-height:1.6}
+.pricing-section{padding-top:75px}.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.price-card{border:1px solid var(--line);border-radius:22px;padding:27px;display:flex;flex-direction:column;background:#141f2e}.price-featured{background:#1c2b40;border-color:#58749a;box-shadow:0 16px 45px #050b142e}.price-tag{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#b9d1f2}.price-card h3{font-size:28px;margin:17px 0 7px}.price-desc{font-size:13px;line-height:1.6;color:var(--muted);min-height:42px}.price-main{font-size:34px;font-weight:700;margin:16px 0 4px}.price-main small{font-size:12px;font-weight:400;color:var(--muted)}.price-month{font-size:15px;font-weight:700;color:#c2d9f8}.price-month span{font-size:10px;font-weight:400;color:var(--muted)}.price-card ul{list-style:none;padding:17px 0;margin:0 0 18px;font-size:12px;line-height:1.7;flex:1}.price-card li{padding:7px 0;border-bottom:1px solid #ffffff12}.price-card li:before{content:'✓';color:#93b4e4;margin-right:9px}.price-card .btn{width:100%;margin-top:auto}.pricing-footnote{margin-top:20px}.growth-section{background:#141f2e}.growth-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.growth-grid article{border:1px solid var(--line);border-radius:18px;padding:24px}.growth-grid b{color:#93b4e4;font-size:12px}.growth-grid h3{font-size:19px}.growth-grid p{font-size:13px;color:var(--muted);line-height:1.7}.admin-section{padding:25px 0 55px}.admin-panel{border:1px solid var(--line);border-radius:16px;padding:17px;background:#131e2c}.admin-panel summary{font-size:13px;color:var(--muted)}.admin-content{padding-top:15px}.admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.admin-form .field:last-of-type{grid-column:1/-1}.admin-form textarea{min-height:90px}.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.admin-list{display:grid;gap:10px;margin-top:15px}.admin-item{border:1px solid var(--line);border-radius:12px;padding:15px}.admin-item h4{margin:0 0 7px}.admin-item p{font-size:12px;color:var(--muted);line-height:1.6;margin:5px 0}.admin-item button{margin-top:8px}.admin-entry{font-size:11px;color:var(--muted);text-decoration:underline}
+@media(max-width:850px){.pricing-grid{grid-template-columns:1fr}.price-desc{min-height:0}.trust-strip{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.growth-grid{grid-template-columns:1fr}.admin-form{grid-template-columns:1fr}.trust-strip{padding-left:0;padding-right:0}.trust-strip span{font-size:11px}.price-card{padding:22px}}
+
 </style>
 </head>
 <body>
@@ -62,39 +71,44 @@ Nom provisoire : Lunéo Studio. Tous les styles et scripts sont inclus : aucun f
 Les concepts présentés sont fictifs. Ajoute tes informations professionnelles et mentions légales avant publication commerciale.
 -->
 <a class="skip" href="#contenu">Aller au contenu</a>
-<header><nav class="wrap" aria-label="Navigation principale"><a class="logo" href="#" aria-label="Lunéo Studio, accueil"><b>l.</b>lunéo<span> studio</span></a><div class="navlinks"><a href="#services">Les services</a><a href="#inspiration">L’inspiration</a><a href="#methode">La méthode</a><a href="#audit">Audit IA</a></div><a class="btn" href="#contact">Parlons de ton projet <span class="arrow" aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></nav></header>
+<header><nav class="wrap" aria-label="Navigation principale"><a class="logo" href="#" aria-label="Lunéo Studio, accueil"><b>l.</b>lunéo<span> studio</span></a><div class="navlinks"><a href="#services">Services</a><a href="#tarifs">Tarifs</a><a href="#inspiration">Réalisations</a><a href="#audit">Audit gratuit</a><a href="#luneo-ai">LunApix</a></div><a class="btn" href="#contact">Parlons de ton projet <span class="arrow" aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></nav></header>
 <main id="contenu">
-<div class="wrap"><section class="hero" aria-labelledby="titre"><div><div class="eyebrow pill"><span class="dot"></span>Création de sites web & e-commerce</div><h1 id="titre">Ton idée mérite<br>un <em>vrai</em> <span class="mark">site.</span></h1><p class="intro">Tu lances ta marque ou ton business ?<br>Nous créons le site qui lui donne vie. Beau, simple à utiliser et pensé pour tes futurs clients.</p><div class="actions"><a class="btn lime" href="#contact">Lancer mon projet <span class="arrow" aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a class="btn outline" href="#services">Découvrir les services</a></div><p class="small">Un échange simple. Un devis adapté. Ton projet, à ton image.</p></div><div class="hero-art" role="img" aria-label="Exemple fictif de boutique de soins naturels au design épuré"><div class="art-label">UNE IDÉE. TOUT UN UNIVERS.</div><div class="browser"><div class="browser-top"><i></i><i></i><i></i><small>ta-future-marque.fr</small></div><div class="sample-nav"><strong>alma.</strong><span>Nos essentiels &nbsp; &nbsp; Notre histoire &nbsp; <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></span></div><div class="sample-grid"><div><div class="sample-title">Le naturel.<br>Sans détour.</div><p class="sample-desc">Des essentiels qui prennent soin de toi.<br>Simplement, au quotidien.</p><span class="sample-btn">Explorer la collection <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></span></div><div class="bottle-scene"><div class="bottle"><div class="bottle-label">alma.<small>L’ESSENTIEL<br><br>SOIN BOTANIQUE</small></div></div></div></div></div><div class="float-note"><span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></span><span>De « j’ai une idée »<br><strong>à « voici mon site ».</strong></span></div><div class="art-bottom">Concept de démonstration — marque fictive</div></div></section><div class="benefits"><span><b>✓</b> Pensé pour le mobile</span><span><b>✓</b> Design à ton image</span><span><b>✓</b> Accompagnement humain</span><span><b>✓</b> Devis personnalisé</span></div>
-<section id="services"><div class="section-head"><div><div class="eyebrow">01 / Ce qu’on peut créer</div><h2>Ton ambition.<br>Le bon site pour démarrer.</h2></div><p>Pas besoin de tout connaître au web. On part de ton idée pour construire une présence qui te ressemble.</p></div><div class="services"><article class="service"><div class="icon" aria-hidden="true"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 5h16v14H4z M4 9h16 M8 12h8 M8 15h5"/></svg></div><h3>Le site vitrine</h3><p>Présente ton activité et donne à tes futurs clients une bonne raison de te contacter.</p><ul><li>Présentation de tes services</li><li>Design adapté aux téléphones</li><li>Liens de contact & réseaux sociaux</li><li>Bases du référencement naturel</li></ul><a class="offer" href="#contact" data-service="Un site vitrine">Discuter de mon activité <span class="arrow"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></article><article class="service featured"><span class="badge">Pour vendre en ligne</span><div class="icon" aria-hidden="true"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 8h14l2 12H3z M8 8V6a4 4 0 0 1 8 0v2"/></svg></div><h3>La boutique Shopify</h3><p>Transforme ta marque en boutique avec un parcours clair, du produit au panier.</p><ul><li>Personnalisation de ta boutique</li><li>Mise en place des fiches produits</li><li>Configuration paiement & livraison</li><li>Prise en main pour gérer tes ventes</li></ul><a class="offer" href="#contact" data-service="Une boutique Shopify">Parler de ma boutique <span class="arrow"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></article><article class="service"><div class="icon" aria-hidden="true"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2v20 M2 12h20 M5 5l14 14 M5 19 19 5"/></svg></div><h3>La page de lancement</h3><p>Un lien dans ta bio. Une page qui présente ton offre et guide vers la bonne action.</p><ul><li>Une page centrée sur ton offre</li><li>Ton univers visuel mis en valeur</li><li>Un appel à l’action clair</li><li>Idéale pour Instagram & Snapchat</li></ul><a class="offer" href="#contact" data-service="Une page de lancement">Préparer mon lancement <span class="arrow"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></article></div><p class="small">Propose ton budget : nous étudions ton projet et discutons du tarif avec toi. Abonnement Shopify, nom de domaine et services tiers éventuels non inclus dans la création.</p></section></div>
-<section class="showcase-section" id="inspiration"><div class="wrap"><div class="section-head"><div><div class="eyebrow">02 / Imagine ton univers</div><h2>Différents business.<br>La même attention au design.</h2></div><p>Deux directions visuelles pour te projeter. Des concepts de démonstration, pas des réalisations clients.</p></div><div class="showcase"><article><div class="concept"><div class="concept-art"><div class="mini"><div class="mini-bar"><strong>alma.</strong><span>Naturellement essentiel. &nbsp; <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></span></div><div class="mini-body"><div><h3>Moins, mais<br>mieux.</h3><small>LE SOIN DANS SA FORME LA PLUS SIMPLE.</small></div><div class="bottle-scene"><div class="bottle"><div class="bottle-label">alma.<small>SOIN BOTANIQUE</small></div></div></div></div></div></div></div><div class="concept-caption"><h3>Beauté & soins</h3><span>Concept e-commerce · 01</span></div></article><article><div class="concept"><div class="concept-art dark"><div class="mini dark"><div class="mini-bar"><strong>FORM</strong><span>LE MOUVEMENT COMMENCE ICI.</span></div><div class="mini-body"><div><h3>BUILD<br>YOUR<br><span style="color:var(--lime)">NEXT.</span></h3><small>COACHING. ÉNERGIE. PROGRESSION.</small></div><div class="orbit" aria-hidden="true"></div></div></div></div></div><div class="concept-caption"><h3>Coaching & services</h3><span>Concept vitrine · 02</span></div></article></div></div></section>
-<div class="wrap"><section id="methode"><div class="section-head"><div><div class="eyebrow">03 / Simple, du début à la fin</div><h2>Tu apportes l’idée.<br>On construit la suite.</h2></div><p>Un duo à ton écoute, des étapes claires et des échanges tout au long du projet.</p></div><div class="steps"><article class="step"><span class="number">01 — ON ÉCHANGE</span><h3>On parle de ton projet.</h3><p>Ton activité, tes inspirations, ton budget. On définit ensemble ce dont tu as vraiment besoin et nous te proposons un devis.</p></article><article class="step"><span class="number">02 — ON CRÉE</span><h3>Ton univers prend forme.</h3><p>Nous construisons ton site à partir de tes contenus et de ton identité. Tu découvres le résultat et on ajuste les détails ensemble.</p></article><article class="step"><span class="number">03 — TU TE LANCES</span><h3>Place à ton business.</h3><p>Après validation, on prépare la mise en ligne. Nous t’expliquons comment utiliser ton site et partager ton lien sur tes réseaux.</p></article></div></section>
-<section class="faq-layout" id="questions"><div><div class="eyebrow">Les questions qu’on se pose</div><h2>On fait simple,<br>vraiment.</h2></div><div><details><summary>Combien coûte la création d’un site ?</summary><p>Indique librement le budget que tu souhaites proposer dans le formulaire. Nous étudions tes besoins, puis nous échangeons avec toi pour convenir du contenu et du tarif. Ton montant est une proposition : le prix final est confirmé par devis avant de commencer. Les abonnements et frais externes éventuels sont distingués du prix de création.</p></details><details><summary>Je n’ai ni logo ni contenu, c’est bloquant ?</summary><p>On peut commencer par clarifier ton idée et la direction visuelle. On fera le point sur les textes, photos et éléments de marque à fournir ou à préparer, et sur ce qui est compris dans le devis.</p></details><details><summary>En combien de temps mon site sera prêt ?</summary><p>Le délai dépend du projet et de la disponibilité de tes contenus. Un calendrier est convenu avant le démarrage, avec un temps prévu pour tes retours.</p></details><details><summary>Je pourrai gérer ma boutique Shopify ?</summary><p>Oui. Une prise en main est prévue pour t’expliquer comment modifier tes produits et suivre tes commandes. Ton abonnement Shopify et les services payants que tu choisis restent à ta charge.</p></details><details><summary>Ça fonctionne depuis Instagram ou Snapchat ?</summary><p>Oui, le site est conçu pour s’adapter au téléphone. Une fois publié, tu peux partager son lien dans ta bio, dans une story ou directement par message.</p></details></div></section>
+<div class="wrap"><section class="hero" aria-labelledby="titre"><div><div class="eyebrow pill"><span class="dot"></span>Création de sites web & e-commerce</div><h1 id="titre">Ton idée mérite<br>un <em>vrai</em> <span class="mark">site.</span></h1><p class="intro">Tu lances ton activité ?<br>Nous créons un site professionnel, moderne et pensé pour transformer tes visiteurs en contacts.</p><div class="actions"><a class="btn lime" href="#contact">Lancer mon projet <span class="arrow" aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a class="btn outline" href="#services">Découvrir les services</a></div><p class="small">Des offres claires dès 149 €. Paiement et démarrage après échange privé.</p></div><div class="hero-art" role="img" aria-label="Exemple fictif de boutique de soins naturels au design épuré"><div class="art-label">UNE IDÉE. TOUT UN UNIVERS.</div><div class="browser"><div class="browser-top"><i></i><i></i><i></i><small>ta-future-marque.fr</small></div><div class="sample-nav"><strong>alma.</strong><span>Nos essentiels &nbsp; &nbsp; Notre histoire &nbsp; <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></span></div><div class="sample-grid"><div><div class="sample-title">Le naturel.<br>Sans détour.</div><p class="sample-desc">Des essentiels qui prennent soin de toi.<br>Simplement, au quotidien.</p><span class="sample-btn">Explorer la collection <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></span></div><div class="bottle-scene"><div class="bottle"><div class="bottle-label">alma.<small>L’ESSENTIEL<br><br>SOIN BOTANIQUE</small></div></div></div></div></div><div class="float-note"><span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></span><span>De « j’ai une idée »<br><strong>à « voici mon site ».</strong></span></div><div class="art-bottom">Concept de démonstration — marque fictive</div></div></section><div class="benefits"><span><b>✓</b> Pensé pour le mobile</span><span><b>✓</b> Design à ton image</span><span><b>✓</b> Accompagnement humain</span><span><b>✓</b> Devis personnalisé</span></div>
+<section class="trust-strip wrap" aria-label="Nos engagements"><div><strong>Prix accessibles</strong><span>Des formules pensées pour démarrer</span></div><div><strong>Mobile d’abord</strong><span>Un site adapté aux téléphones</span></div><div><strong>Accompagnement humain</strong><span>Un échange direct avec le studio</span></div><div><strong>Sans paiement en ligne</strong><span>Devis et règlement en privé</span></div></section>
+<section id="services"><div class="section-head"><div><div class="eyebrow">01 / Ce qu’on peut créer</div><h2>Ton ambition.<br>Le bon site pour démarrer.</h2></div><p>Pas besoin de tout connaître au web. On part de ton idée pour construire une présence qui te ressemble.</p></div><div class="services"><article class="service"><div class="icon" aria-hidden="true"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 5h16v14H4z M4 9h16 M8 12h8 M8 15h5"/></svg></div><h3>Le site vitrine</h3><p>Présente ton activité et donne à tes futurs clients une bonne raison de te contacter.</p><ul><li>Présentation de tes services</li><li>Design adapté aux téléphones</li><li>Liens de contact & réseaux sociaux</li><li>Bases du référencement naturel</li></ul><a class="offer" href="#contact" data-service="Un site vitrine">Discuter de mon activité <span class="arrow"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></article><article class="service featured"><span class="badge">Pour vendre en ligne</span><div class="icon" aria-hidden="true"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 8h14l2 12H3z M8 8V6a4 4 0 0 1 8 0v2"/></svg></div><h3>La boutique Shopify</h3><p>Transforme ta marque en boutique avec un parcours clair, du produit au panier.</p><ul><li>Personnalisation de ta boutique</li><li>Mise en place des fiches produits</li><li>Configuration paiement & livraison</li><li>Prise en main pour gérer tes ventes</li></ul><a class="offer" href="#contact" data-service="Une boutique Shopify">Parler de ma boutique <span class="arrow"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></article><article class="service"><div class="icon" aria-hidden="true"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2v20 M2 12h20 M5 5l14 14 M5 19 19 5"/></svg></div><h3>La page de lancement</h3><p>Un lien dans ta bio. Une page qui présente ton offre et guide vers la bonne action.</p><ul><li>Une page centrée sur ton offre</li><li>Ton univers visuel mis en valeur</li><li>Un appel à l’action clair</li><li>Idéale pour Instagram & Snapchat</li></ul><a class="offer" href="#contact" data-service="Une page de lancement">Préparer mon lancement <span class="arrow"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></article></div><p class="small">Les prix des formules sont affichés plus bas. Les projets Shopify complexes, fonctionnalités spécifiques et services tiers font l’objet d’un devis séparé.</p></section></div>
+
+<section id="tarifs" class="pricing-section"><div class="section-head"><div><div class="eyebrow">02 / Des tarifs simples</div><h2>Un site professionnel,<br>sans exploser ton budget.</h2></div><p>Un prix de création, puis un abonnement facultatif pour le suivi et les petites évolutions. On confirme toujours le périmètre avant de commencer.</p></div>
+<div class="pricing-grid">
+<article class="price-card"><span class="price-tag">Pour se lancer</span><h3>Starter</h3><p class="price-desc">Une présence web claire pour présenter ton activité.</p><div class="price-main">149 € <small>/ création</small></div><div class="price-month">+ 39 € / mois <span>abonnement</span></div><ul><li>Site vitrine 1 page</li><li>Design adapté mobile</li><li>Formulaire ou boutons de contact</li><li>Référencement naturel de base</li><li>Accès LunApix avec usage raisonnable automatisé</li><li>Explications simples et aide basique</li><li>30 min de petites modifications / mois</li></ul><a class="btn outline" href="#contact" data-service="Formule Starter">Choisir Starter</a></article>
+<article class="price-card price-featured"><span class="price-tag">Le plus polyvalent</span><h3>Business</h3><p class="price-desc">Pour présenter plusieurs services et développer ta clientèle.</p><div class="price-main">249 € <small>/ création</small></div><div class="price-month">+ 59 € / mois <span>abonnement</span></div><ul><li>Jusqu’à 5 pages</li><li>Design personnalisé et responsive</li><li>Formulaire de contact</li><li>SEO de base sur les pages</li><li>Usage plus confortable et accompagnement détaillé</li><li>Explications détaillées étape par étape</li><li>1 h de petites modifications / mois</li><li>Vérification mensuelle des points essentiels</li></ul><a class="btn lime" href="#contact" data-service="Formule Business">Choisir Business</a></article>
+<article class="price-card"><span class="price-tag">Pour aller plus loin</span><h3>Premium</h3><p class="price-desc">Une vitrine plus complète avec davantage de suivi.</p><div class="price-main">399 € <small>/ création</small></div><div class="price-month">+ 89 € / mois <span>abonnement</span></div><ul><li>Jusqu’à 8 pages</li><li>Design approfondi et responsive</li><li>Formulaires et appels à l’action</li><li>SEO de base et structure optimisée</li><li>Usage prioritaire et accompagnement approfondi</li><li>Explications approfondies et conseils experts</li><li>2 h de petites modifications / mois</li><li>Suivi mensuel et assistance prioritaire</li></ul><a class="btn outline" href="#contact" data-service="Formule Premium">Choisir Premium</a></article>
+</div><p class="pricing-footnote">L’abonnement mensuel donne accès à LunApix et au niveau d’accompagnement associé à la formule. LunApix applique une protection anti-abus automatique, sans compteur mensuel fixe de demandes. La disponibilité du moteur dépend des ressources et limites du fournisseur IA. Les créations et modifications majeures restent soumises au périmètre de la formule. Nom de domaine, hébergement, licences, abonnement Shopify, publicité Google Ads et budget publicitaire ne sont pas inclus. Chaque demande est validée par écrit avant intervention. Boutique Shopify : devis personnalisé.</p>
+</section>
+<section class="showcase-section" id="inspiration"><div class="wrap"><div class="section-head"><div><div class="eyebrow">03 / Imagine ton univers</div><h2>Différents business.<br>La même attention au design.</h2></div><p>Deux directions visuelles pour te projeter. Des concepts de démonstration, pas des réalisations clients.</p></div><div class="showcase"><article><div class="concept"><div class="concept-art"><div class="mini"><div class="mini-bar"><strong>alma.</strong><span>Naturellement essentiel. &nbsp; <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></span></div><div class="mini-body"><div><h3>Moins, mais<br>mieux.</h3><small>LE SOIN DANS SA FORME LA PLUS SIMPLE.</small></div><div class="bottle-scene"><div class="bottle"><div class="bottle-label">alma.<small>SOIN BOTANIQUE</small></div></div></div></div></div></div></div><div class="concept-caption"><h3>Beauté & soins</h3><span>Concept e-commerce · 01</span></div></article><article><div class="concept"><div class="concept-art dark"><div class="mini dark"><div class="mini-bar"><strong>FORM</strong><span>LE MOUVEMENT COMMENCE ICI.</span></div><div class="mini-body"><div><h3>BUILD<br>YOUR<br><span style="color:var(--lime)">NEXT.</span></h3><small>COACHING. ÉNERGIE. PROGRESSION.</small></div><div class="orbit" aria-hidden="true"></div></div></div></div></div><div class="concept-caption"><h3>Coaching & services</h3><span>Concept vitrine · 02</span></div></article></div></div></section>
+<div class="wrap">
+<section id="luneo-ai" class="growth-section"><div class="section-head"><div><div class="eyebrow">03 / Ton assistant intelligent</div><h2>Présente ton idée.<br>LunApix construit avec toi.</h2></div><p>Un assistant web qui comprend tes demandes, crée des sites, t’aide à les modifier et te guide pour développer ton activité. Ses explications s’adaptent à ton abonnement.</p></div><div class="growth-grid"><article><b>01 · CRÉATION</b><h3>Créer un nouveau site</h3><p>Décris ton activité, ton style et tes besoins. LunApix prépare un site responsive que tu peux prévisualiser et télécharger. Cette prestation concerne la création ou la refonte du site.</p></article><article><b>02 · AUDIT DISTINCT</b><h3>Analyser un site existant</h3><p>Tu as déjà un site ? Utilise l’espace Audit & optimisation pour étudier ses performances, son SEO, son accessibilité et ses problèmes techniques à partir de tes rapports et éléments fournis. Aucun nouveau site n’est créé dans cette prestation.</p></article><article><b>03 · MARKETING</b><h3>Développer ta visibilité</h3><p>Prépare des contenus, une stratégie SEO, des publications sociales, des annonces et un parcours de conversion. Tu gardes la validation avant toute publication ou dépense publicitaire.</p></article><article><b>04 · ACCOMPAGNEMENT</b><h3>Des explications adaptées</h3><p>Starter : réponses simples. Business : explications étape par étape. Premium : recommandations approfondies et stratégie plus complète.</p></article></div><div class="actions"><a class="btn lime" href="./espace-client.html">Accéder à mon espace client <span class="arrow">↗</span></a><p class="small">Accès réservé aux comptes disposant d’un abonnement actif. Création, audit et marketing sont trois espaces distincts. Les fonctions sont activées selon ton abonnement et la disponibilité du moteur IA.</p></div></section>
+<section class="growth-section"><div class="section-head"><div><div class="eyebrow">04 / Pensé pour convertir</div><h2>Un joli site, c’est bien.<br>Un site qui guide tes clients, c’est mieux.</h2></div><p>Chaque page doit aider ton visiteur à comprendre ton offre et à passer à l’action.</p></div><div class="growth-grid"><article><b>01</b><h3>Un message clair</h3><p>On met en avant ce que tu proposes, à qui tu t’adresses et ce qui te différencie.</p></article><article><b>02</b><h3>Des actions visibles</h3><p>Contact, demande de devis ou prise de rendez-vous : le parcours reste simple.</p></article><article><b>03</b><h3>Prêt à être promu</h3><p>Structure adaptée au référencement naturel et pages pouvant servir de destination à tes campagnes Google Ads.</p></article></div><p class="small">La visibilité Google et les résultats publicitaires ne sont jamais garantis : ils dépendent notamment du marché, du contenu, de la concurrence et du budget média.</p></section>
+<section id="methode"><div class="section-head"><div><div class="eyebrow">05 / Simple, du début à la fin</div><h2>Tu apportes l’idée.<br>On construit la suite.</h2></div><p>Un duo à ton écoute, des étapes claires et des échanges tout au long du projet.</p></div><div class="steps"><article class="step"><span class="number">01 — ON ÉCHANGE</span><h3>On parle de ton projet.</h3><p>Ton activité, tes inspirations, ton budget. On définit ensemble ce dont tu as vraiment besoin et nous te proposons un devis.</p></article><article class="step"><span class="number">02 — ON CRÉE</span><h3>Ton univers prend forme.</h3><p>Nous construisons ton site à partir de tes contenus et de ton identité. Tu découvres le résultat et on ajuste les détails ensemble.</p></article><article class="step"><span class="number">03 — TU TE LANCES</span><h3>Place à ton business.</h3><p>Après validation, on prépare la mise en ligne. Nous t’expliquons comment utiliser ton site et partager ton lien sur tes réseaux.</p></article></div></section>
+<section class="faq-layout" id="questions"><div><div class="eyebrow">Les questions qu’on se pose</div><h2>On fait simple,<br>vraiment.</h2></div><div><details><summary>Combien coûte la création d’un site ?</summary><p>Les formules vitrines commencent à 149 € (Starter), 249 € (Business) et 399 € (Premium). L’abonnement mensuel est facultatif : 39 €, 59 € ou 89 € selon la formule. Les boutiques Shopify et demandes spécifiques sont chiffrées sur devis. Aucun paiement ne se fait directement sur le site : nous échangeons d’abord en privé.</p></details><details><summary>Je n’ai ni logo ni contenu, c’est bloquant ?</summary><p>On peut commencer par clarifier ton idée et la direction visuelle. On fera le point sur les textes, photos et éléments de marque à fournir ou à préparer, et sur ce qui est compris dans le devis.</p></details><details><summary>En combien de temps mon site sera prêt ?</summary><p>Le délai dépend du projet et de la disponibilité de tes contenus. Un calendrier est convenu avant le démarrage, avec un temps prévu pour tes retours.</p></details><details><summary>Je pourrai gérer ma boutique Shopify ?</summary><p>Oui. Une prise en main est prévue pour t’expliquer comment modifier tes produits et suivre tes commandes. Ton abonnement Shopify et les services payants que tu choisis restent à ta charge.</p></details><details><summary>Ça fonctionne depuis Instagram ou Snapchat ?</summary><p>Oui, le site est conçu pour s’adapter au téléphone. Une fois publié, tu peux partager son lien dans ta bio, dans une story ou directement par message.</p></details></div></section>
 
 <section id="audit" class="audit-section" aria-labelledby="audit-title"><div class="wrap">
-  <div class="section-head"><div><div class="eyebrow">04 / Luneo Audit</div><h2 id="audit-title">Ton site peut faire<br>encore mieux.</h2></div><p>Teste gratuitement les scores techniques de ton site, puis choisis les améliorations souhaitées pour obtenir une estimation.</p></div>
+  <div class="section-head"><div><div class="eyebrow">06 / Luneo Audit</div><h2 id="audit-title">Ton site peut faire<br>encore mieux.</h2></div><p>Teste gratuitement les performances de ton site. Si tu veux aller plus loin, nous étudions les corrections et te répondons en privé.</p></div>
   <div class="audit-shell">
-    <div class="audit-heading"><div><h3 class="audit-small-heading">Analyse gratuite du site</h3><p class="audit-note">Analyse mobile via notre serveur et Google PageSpeed Insights. Aucun accès administrateur nécessaire.</p></div><span class="audit-chip">✦ Diagnostic + devis</span></div>
+    <div class="audit-heading"><div><h3 class="audit-small-heading">Analyse gratuite du site</h3><p class="audit-note">Analyse mobile gratuite via Google PageSpeed Insights. Aucun accès administrateur nécessaire et aucune modification du site.</p></div><span class="audit-chip">✦ Gratuit · sans engagement</span></div>
     <form id="audit-form" class="audit-controls"><div class="field"><label for="audit-url">Adresse de ton site</label><input id="audit-url" type="url" inputmode="url" placeholder="https://www.monsite.fr" required maxlength="500" autocomplete="url"></div><button type="submit" class="btn lime" id="audit-run">Analyser mon site ↗</button></form>
     <p class="audit-note">Seuls les sites publics HTTPS sont acceptés. La vitesse d'analyse dépend du service Google et ses limites d'utilisation.</p>
     <p id="audit-status" class="audit-status" role="status" aria-live="polite"></p>
     <div id="audit-results" class="audit-results" hidden>
       <div><h3 class="audit-small-heading">Résultats de l'analyse mobile</h3><div class="audit-scores"><div class="audit-score" id="audit-score-perf"><strong id="audit-perf">—</strong><span>Performance</span></div><div class="audit-score" id="audit-score-access"><strong id="audit-access">—</strong><span>Accessibilité</span></div><div class="audit-score" id="audit-score-seo"><strong id="audit-seo">—</strong><span>SEO</span></div><div class="audit-score" id="audit-score-best"><strong id="audit-best">—</strong><span>Bonnes pratiques</span></div></div><p class="audit-note" id="audit-details"></p></div>
       <div><h3 class="audit-small-heading">Que veux-tu améliorer ?</h3><div class="audit-selectors"><label class="audit-choice"><input type="checkbox" class="audit-option" value="speed" checked><span><strong>⚡ Vitesse mobile</strong><small>Images, scripts et LCP : catégorie du kit</small></span></label><label class="audit-choice"><input type="checkbox" class="audit-option" value="access"><span><strong>♿ Accessibilité</strong><small>Alternatives texte, liens et titres : catégorie du kit</small></span></label><label class="audit-choice"><input type="checkbox" class="audit-option" value="seo"><span><strong>🔎 Référencement SEO</strong><small>Balises et indexation : catégorie du kit</small></span></label><label class="audit-choice"><input type="checkbox" class="audit-option" value="bugs"><span><strong>🛠️ Correction de bugs</strong><small>Console et tests : catégorie du kit</small></span></label></div></div>
-      <div class="audit-quote"><div class="audit-total"><span>Corrections réelles, sur devis</span><strong id="audit-price">À partir de 39 €</strong></div><p class="audit-price-detail" id="audit-price-detail"></p><div class="audit-buttons"><button class="btn lime" type="button" id="audit-request">Préparer ma demande →</button><button class="btn outline" type="button" id="audit-copy">Copier le bilan</button></div><p class="audit-note">Cette offre inclut une intervention humaine sur les fichiers fournis et autorisés, après étude du besoin. Aucun paiement automatique pour les corrections réelles.</p><div class="audit-pay" style="margin-top:20px;padding-top:18px;border-top:1px solid #52739b"><h3 class="audit-small-heading">Choisis un livrable, sans surprise</h3><p class="audit-note">Analyse PageSpeed gratuite. Les offres payantes ne promettent ni correctif installé ni score 100/100. Prix fixe, vérifié côté serveur.</p><div class="field" style="margin:12px 0"><label for="audit-tier">Prestation payante</label><select id="audit-tier" style="width:100%;padding:13px;background:#101c2b;color:#f0f5ff;border:1px solid #537293;border-radius:9px"><option value="diagnostic">Diagnostic détaillé — 7 € (rapport HTML/PDF)</option><option value="kit">Kit ciblé — 15 € (ressources repérées + guide plateforme + exemples)</option></select></div><div class="field" id="audit-platform-wrap" hidden style="margin:12px 0"><label for="audit-platform">Plateforme du site (pour adapter les consignes)</label><select id="audit-platform" style="width:100%;padding:13px;background:#101c2b;color:#f0f5ff;border:1px solid #537293;border-radius:9px"><option value="shopify">Shopify</option><option value="wordpress">WordPress</option><option value="html">HTML / CSS / JavaScript</option><option value="other">Autre / inconnue</option></select><p class="audit-note">Le kit inclut les ressources et sélecteurs réellement repérés par Lighthouse lorsque disponibles. Aucune modification directe du site.</p></div><p id="audit-paid-price" style="font-size:24px;font-weight:700;margin:12px 0">—</p><button class="btn lime" type="button" id="audit-pay" disabled>Payer la prestation choisie avec PayPal</button><p class="audit-note" id="audit-payment-status" role="status" aria-live="polite">Pour récupérer ton rapport après paiement, reviens dans ce même navigateur et conserve ton reçu PayPal.</p></div></div>
-    </div>
-    <section id="luneo-report" class="luneo-report" hidden aria-labelledby="luneo-report-heading">
-      <h3 id="luneo-report-heading">Ton livrable est disponible</h3>
-      <p id="luneo-report-summary" class="small">Le paiement est confirmé. Ton rapport a été préparé à partir du test mobile.</p>
-      <div id="luneo-report-scores" class="luneo-report-scores"></div>
-      <div id="luneo-report-recommendations"></div>
-      <div class="actions"><button type="button" class="btn lime" id="luneo-kit-download" hidden>Télécharger le ZIP du kit guidé</button><button type="button" class="btn outline" id="luneo-report-download">Télécharger le rapport HTML</button><button type="button" class="btn outline" id="luneo-report-print">Imprimer / enregistrer en PDF</button></div>
-      <p class="small">Le ZIP identifie les ressources et éléments fournis par Lighthouse lorsque disponibles, et donne des étapes adaptées à ta plateforme. Il ne modifie pas automatiquement ton site et ne garantit pas 100/100. Conserve ta référence de paiement.</p>
-    </section>
+      <div class="audit-quote"><div class="audit-total"><span>Tu veux améliorer ton site ?</span><strong id="audit-price">Sur devis</strong></div><p class="audit-price-detail" id="audit-price-detail">Sélectionne les points que tu souhaites travailler. Nous étudierons les résultats et te répondrons en privé avec une proposition adaptée.</p><div class="audit-buttons"><button class="btn lime" type="button" id="audit-request">Recevoir une proposition gratuite →</button><button class="btn outline" type="button" id="audit-copy">Copier le bilan</button></div><p class="audit-note">L’analyse et le premier échange sont gratuits. Les corrections, optimisations et interventions sont payantes uniquement après accord sur un devis. Aucun paiement en ligne sur ce site.</p></div></div>
     <div class="audit-manual"><details><summary>Le test automatique ne fonctionne pas ? Saisir un score PageSpeed manuellement</summary><p>Fais un test sur <a class="audit-link" href="https://pagespeed.web.dev/" target="_blank" rel="noopener noreferrer">PageSpeed Insights</a>, puis indique le score <strong>Performance mobile</strong> affiché. Les autres scores ne seront pas inventés.</p><div class="audit-controls"><div class="field"><label for="audit-manual-score">Score mobile (0–100)</label><input id="audit-manual-score" type="number" min="0" max="100" placeholder="Ex. 73"></div><button class="btn outline" type="button" id="audit-use-manual">Utiliser ce score</button></div></details></div>
   </div>
 </div></section>
-<section class="contact-section" id="contact"><div class="contact"><div><div class="eyebrow">Et si on lançait ton idée ?</div><h2>Le prochain site,<br>c’est <span style="color:var(--lime)">le tien.</span></h2><p>Présente ton idée et propose ton budget. Nous verrons ensemble ce qu’on peut créer et à quel tarif.</p><div class="socials" id="socials"></div><p id="contact-note">Prépare ton message ci-contre, puis envoie-le dans la conversation où tu as découvert ce site.</p></div><form id="brief-form"><div class="field"><label for="name">Ton prénom ou le nom de ta marque</label><input id="name" name="name" autocomplete="organization" placeholder="Ex. Maison Alba" maxlength="100" required></div><div class="field"><label for="service">Ce que tu aimerais créer</label><select id="service" name="service"><option>Un site vitrine</option><option>Une boutique Shopify</option><option>Une page de lancement</option><option>J’ai besoin de conseils</option><option>Audit et optimisation de mon site</option></select></div><div class="field"><label for="budget">Ton budget proposé (€)</label><input id="budget" name="budget" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="Indique le montant que tu souhaites proposer" aria-describedby="budget-help" required><p class="small" id="budget-help">Propose ton budget librement. Nous en discutons ensemble : le tarif final sera confirmé par devis.</p></div><div class="field"><label for="project">Ton idée en quelques mots</label><textarea id="project" name="project" placeholder="Ton activité, tes envies, les fonctionnalités souhaitées…" maxlength="3000" required></textarea></div><button class="btn lime" type="submit">Préparer mon message <span class="arrow" aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></span></button><p class="small">Rien n’est envoyé automatiquement. Tu gardes la main sur ton message.</p><p id="status" role="status" aria-live="polite"></p><div class="output" id="output" hidden><label for="message">1. Copie ton message</label><textarea id="message" readonly></textarea><div class="actions"><button class="btn lime" type="button" id="copy">Copier le message</button><a class="btn lime" id="email-link" hidden>Envoyer par e-mail <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div><div class="send-social"><p><strong>2. Choisis Instagram ou Snapchat</strong></p><p class="small">Ouvre notre compte, démarre une conversation privée, puis colle ton message et envoie-le. Le texte n’est pas transféré automatiquement.</p><div class="actions" id="message-socials" aria-label="Choisir un réseau pour envoyer le message"></div></div></div></form></div></section>
-<footer><a class="logo" href="#">lunéo studio</a><span>Un studio, deux regards · Grenoble & à distance</span><span>© <span id="year">2026</span> Lunéo Studio</span></footer></div>
+<section class="contact-section" id="contact"><div class="contact"><div><div class="eyebrow">Et si on lançait ton idée ?</div><h2>Le prochain site,<br>c’est <span style="color:var(--lime)">le tien.</span></h2><p>Présente ton projet ou ta demande d’amélioration. Nous te répondrons en privé avec les prochaines étapes et un devis clair.</p><div class="socials" id="socials"></div><p id="contact-note">Prépare ton message ci-contre, puis envoie-le dans la conversation où tu as découvert ce site.</p></div><form id="brief-form"><div class="field"><label for="name">Ton prénom ou le nom de ta marque</label><input id="name" name="name" autocomplete="organization" placeholder="Ex. Maison Alba" maxlength="100" required></div><div class="field"><label for="service">Ce que tu aimerais créer</label><select id="service" name="service"><option>Un site vitrine</option><option>Une boutique Shopify</option><option>Une page de lancement</option><option>J’ai besoin de conseils</option><option>Audit et optimisation de mon site</option><option>Formule Starter</option><option>Formule Business</option><option>Formule Premium</option></select></div><div class="field"><label for="budget">Ton budget envisagé (€)</label><input id="budget" name="budget" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Facultatif — à définir ensemble" aria-describedby="budget-help"><p class="small" id="budget-help">Facultatif : indique une fourchette ou laisse 0 si tu souhaites en discuter d’abord.</p></div><div class="field"><label for="project">Ton idée en quelques mots</label><textarea id="project" name="project" placeholder="Ton activité, tes envies, les fonctionnalités souhaitées…" maxlength="3000" required></textarea></div><button class="btn lime" type="submit">Préparer mon message <span class="arrow" aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></span></button><p class="small">Rien n’est envoyé automatiquement. Tu gardes la main sur ton message.</p><p id="status" role="status" aria-live="polite"></p><div class="output" id="output" hidden><label for="message">1. Copie ton message</label><textarea id="message" readonly></textarea><div class="actions"><button class="btn lime" type="button" id="copy">Copier le message</button><a class="btn lime" id="email-link" hidden>Envoyer par e-mail <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div><div class="send-social"><p><strong>2. Choisis Instagram ou Snapchat</strong></p><p class="small">Ouvre notre compte, démarre une conversation privée, puis colle ton message et envoie-le. Le texte n’est pas transféré automatiquement.</p><div class="actions" id="message-socials" aria-label="Choisir un réseau pour envoyer le message"></div></div></div></form></div></section>
+
+<section id="admin" class="admin-section"><div class="wrap"><details class="admin-panel"><summary>Espace studio · gestion des prospects</summary><div class="admin-content"><p class="small">Espace de suivi local : les fiches sont enregistrées dans le navigateur de cet appareil. Ce tableau n’est pas un espace sécurisé multi-utilisateur et les données ne sont pas synchronisées. N’y stocke aucun mot de passe, donnée bancaire ou information sensible.</p><form id="admin-form" class="admin-form"><input type="hidden" id="admin-edit-id"><div class="field"><label for="admin-client">Client / prospect</label><input id="admin-client" required maxlength="100" placeholder="Nom ou entreprise"></div><div class="field"><label for="admin-url">Site internet</label><input id="admin-url" type="url" placeholder="https://..." maxlength="500"></div><div class="field"><label for="admin-service">Prestation</label><select id="admin-service"><option>Site vitrine</option><option>Shopify</option><option>Landing page</option><option>Audit / optimisation</option><option>Abonnement / maintenance</option><option>Autre</option></select></div><div class="field"><label for="admin-client-status">Statut</label><select id="admin-client-status"><option>Nouveau contact</option><option>À recontacter</option><option>Devis envoyé</option><option>En cours</option><option>Livré</option><option>Abonné</option><option>Refusé / terminé</option></select></div><div class="field"><label for="admin-price">Montant convenu (€)</label><input id="admin-price" type="number" min="0" step="0.01" placeholder="0"></div><div class="field"><label for="admin-notes">Notes / demandes / prochaines actions</label><textarea id="admin-notes" maxlength="3000" placeholder="État du projet, corrections à faire, date de relance..."></textarea></div><button class="btn lime" type="submit">Enregistrer la fiche</button></form><div class="admin-actions"><button class="btn outline" id="admin-export" type="button">Exporter les fiches JSON</button><button class="btn outline" id="admin-clear" type="button">Effacer toutes les fiches</button></div><p id="admin-status" class="small" role="status" aria-live="polite"></p><div id="admin-list" class="admin-list"></div></div></details></div></section>
+<footer><a class="logo" href="#">lunéo studio</a><span>Un studio, deux regards · Grenoble & à distance</span><span>© <span id="year">2026</span> Lunéo Studio</span><a href="#admin" class="admin-entry">Espace studio</a></footer></div>
 </main><a class="btn lime mobile-cta" href="#contact">Parlons de ton projet <span class="arrow"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
 <script>
 /* Liens de contact. Le formulaire prépare le message sans l’envoyer.
@@ -126,31 +140,13 @@ for(const [label,url] of [['Instagram',CONFIG.instagramUrl],['Snapchat',CONFIG.s
 }
 document.getElementById('contact-note').textContent='Écris-nous directement sur Instagram ou Snapchat, ou prépare ta demande avec ton budget grâce au formulaire.';
 document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('service').value=a.dataset.service;}));
-document.getElementById('brief-form').addEventListener('submit',e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;const name=document.getElementById('name'),project=document.getElementById('project');if(!name.value.trim()||!project.value.trim()){document.getElementById('status').textContent='Ajoute ton nom et quelques mots sur ton projet.';return;}const budget=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(document.getElementById('budget').valueAsNumber);const message=`Bonjour Lunéo Studio ! Je suis ${name.value.trim()}.\n\nMon projet : ${document.getElementById('service').value}.\n\nMon budget proposé : ${budget} (à discuter ensemble).\n\n${project.value.trim()}\n\nPeut-on en discuter et préparer un devis ?`;document.getElementById('message').value=message;document.getElementById('output').hidden=false;document.getElementById('status').textContent='Ton message est prêt. Copie-le puis envoie-le par message privé.';if(CONFIG.email.trim()){const link=document.getElementById('email-link');link.hidden=false;link.href='mailto:'+encodeURIComponent(CONFIG.email.trim())+'?subject='+encodeURIComponent('Mon projet web — '+name.value.trim())+'&body='+encodeURIComponent(message);}document.getElementById('message').focus();});
+document.getElementById('brief-form').addEventListener('submit',e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;const name=document.getElementById('name'),project=document.getElementById('project');if(!name.value.trim()||!project.value.trim()){document.getElementById('status').textContent='Ajoute ton nom et quelques mots sur ton projet.';return;}const budgetValue=document.getElementById('budget').valueAsNumber;const budget=budgetValue>0?new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(budgetValue):'À définir';const message=`Bonjour Lunéo Studio ! Je suis ${name.value.trim()}.\n\nMon projet : ${document.getElementById('service').value}.\n\nMon budget proposé : ${budget} (à discuter ensemble).\n\n${project.value.trim()}\n\nPeut-on en discuter et préparer un devis ?`;document.getElementById('message').value=message;document.getElementById('output').hidden=false;document.getElementById('status').textContent='Ton message est prêt. Copie-le puis envoie-le par message privé.';if(CONFIG.email.trim()){const link=document.getElementById('email-link');link.hidden=false;link.href='mailto:'+encodeURIComponent(CONFIG.email.trim())+'?subject='+encodeURIComponent('Mon projet web — '+name.value.trim())+'&body='+encodeURIComponent(message);}document.getElementById('message').focus();});
 document.getElementById('copy').addEventListener('click',async()=>{const message=document.getElementById('message');try{await navigator.clipboard.writeText(message.value);document.getElementById('status').textContent='Message copié ! Ouvre Instagram ou Snapchat ci-dessous, puis colle-le dans la conversation privée.';}catch{message.focus();message.select();document.getElementById('status').textContent='Sélectionne « Copier » ou utilise Ctrl+C, puis colle le message dans ta conversation.';}});
 
 // Modifier seulement l'URL publique de votre Worker Cloudflare après son déploiement.
-// Ne JAMAIS placer de clé Google privée ou secret PayPal dans ce fichier HTML.
+// Ne JAMAIS placer de clé Google privée ou de secret dans ce fichier HTML.
 const LUNEO_API_URL = 'https://luneo-api.xevo1890.workers.dev';
 const apiReady = !LUNEO_API_URL.includes('REMPLACER-');
-let secureAuditToken = null;
-const payButton = document.getElementById('audit-pay');
-const payStatus = document.getElementById('audit-payment-status');
-const tierInput=document.getElementById('audit-tier');
-const platformInput=document.getElementById('audit-platform');
-const platformWrap=document.getElementById('audit-platform-wrap');
-function updatePaidOffer(){
- const isKit=tierInput.value==='kit';
- platformWrap.hidden=!isKit;
- const valid=apiReady&&auditState.mode==='auto'&&!!secureAuditToken&&(!isKit||auditChecked().length>0);
- payButton.disabled=!valid;
- document.getElementById('audit-paid-price').textContent=(isKit?'15 € (kit guidé)':'7 € (diagnostic)');
- payStatus.textContent=valid?'Paiement PayPal sécurisé. Conserve cet onglet pour récupérer ton livrable après le paiement.':(isKit&&!auditChecked().length?'Choisis au moins une catégorie ci-dessus pour le kit.':'Lance une analyse automatique pour activer le paiement.');
-}
-tierInput.addEventListener('change',updatePaidOffer);
-platformInput.addEventListener('change',updatePaidOffer);
-
-const AUDIT_PRICES={speed:39,access:39,seo:39,bugs:39}; // devis manuel uniquement
 const AUDIT_LABELS={speed:'Optimisation de vitesse',access:'Accessibilité',seo:'Référencement SEO',bugs:'Diagnostic et correction de bugs'};
 const auditState={url:'',scores:null,mode:'',lcp:null};
 const auditStatus=document.getElementById('audit-status');
@@ -164,12 +160,10 @@ function auditScoreDisplay(key,id){
 function auditChecked(){return [...document.querySelectorAll('.audit-option:checked')].map(x=>x.value)}
 function auditCalculate(){
  const chosen=auditChecked();
- const total=39;
- document.getElementById('audit-price').textContent='À partir de 39 €';
- document.getElementById('audit-price-detail').textContent='Correction réelle avec accès autorisé au code, après devis personnalisé. '+(chosen.length?'Catégories demandées : '+chosen.map(id=>AUDIT_LABELS[id]).join(', ')+'.':'Sélectionne les catégories à traiter.');
+ document.getElementById('audit-price').textContent='Sur devis';
+ document.getElementById('audit-price-detail').textContent=(chosen.length?'Points sélectionnés : '+chosen.map(id=>AUDIT_LABELS[id]).join(', ')+'. ':'')+'Premier échange gratuit. Les interventions sont chiffrées en privé après étude du site.';
  document.getElementById('audit-request').disabled=!chosen.length;
- updatePaidOffer();
- return total;
+ return 0;
 }
 function auditRender(){
   document.getElementById('audit-results').hidden=false;
@@ -185,7 +179,7 @@ document.getElementById('audit-form').addEventListener('submit',async e=>{
   let url;
   try{url=new URL(input.value.trim());if(url.protocol!=='https:'||!url.hostname.includes('.')||url.username||url.password)throw Error();}
   catch{auditStatus.textContent='Entre une adresse HTTPS valide, par exemple https://www.monsite.fr';return;}
-  auditState.url=url.href;secureAuditToken=null;updatePaidOffer();
+  auditState.url=url.href;
   const btn=document.getElementById('audit-run');btn.disabled=true;
   document.getElementById('audit-results').hidden=true;
   auditStatus.textContent='Analyse en cours avec PageSpeed Insights…';
@@ -194,9 +188,8 @@ document.getElementById('audit-form').addEventListener('submit',async e=>{
     const response=await fetch(LUNEO_API_URL+'/api/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url.href})});
     const data=await response.json();
     if(!response.ok)throw new Error(data.error||'Service indisponible');
-    if(!data.token||!data.scores)throw new Error('Réponse incomplète');
+    if(!data.scores)throw new Error('Réponse incomplète');
     const scores=data.scores;
-    secureAuditToken=data.token;
     auditState.scores=scores;
     auditState.lcp=Number.isFinite(data.lcp)?data.lcp:null;
     auditState.mode='auto';
@@ -207,308 +200,12 @@ document.getElementById('audit-form').addEventListener('submit',async e=>{
 document.getElementById('audit-use-manual').addEventListener('click',()=>{
   const raw=document.getElementById('audit-manual-score').value.trim();const score=Number(raw);
   if(raw===''||!Number.isInteger(score)||score<0||score>100){auditStatus.textContent='Entre un score entier entre 0 et 100.';return;}
-  secureAuditToken=null;
   auditState.url=document.getElementById('audit-url').value.trim();
   auditState.scores={performance:score,accessibility:null,'best-practices':null,seo:null};auditState.lcp=null;auditState.mode='manual';auditRender();auditStatus.textContent='Score manuel enregistré pour cette simulation.';
 });
 function auditText(){
   const score=auditState.scores||{};const chosen=auditChecked();
-  return 'DEMANDE LUNÉO — AUDIT & OPTIMISATION\nSite : '+(auditState.url||'À renseigner')+'\nRésultats : '+(auditState.mode==='manual'?'score mobile renseigné par le client':'PageSpeed mobile')+'\nPerformance : '+(score.performance??'Non mesuré')+'/100\nAccessibilité : '+(score.accessibility??'Non mesuré')+'/100\nSEO : '+(score.seo??'Non mesuré')+'/100\nBonnes pratiques : '+(score['best-practices']??'Non mesuré')+'/100\nPrestations souhaitées : '+(chosen.map(x=>AUDIT_LABELS[x]).join(', ')||'Aucune')+'\nEstimation indicative : '+auditCalculate()+' €\nTarif final sur devis, après validation du périmètre.';
-}
-payButton.addEventListener('click',async()=>{
- if(!apiReady||!secureAuditToken||auditState.mode!=='auto')return;
- payButton.disabled=true;payStatus.textContent='Préparation du paiement sécurisé…';
- try{
-   const response=await fetch(LUNEO_API_URL+'/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:secureAuditToken,tier:tierInput.value,platform:platformInput.value,services:auditChecked()})});
-   const data=await response.json();if(!response.ok||!data.checkoutUrl)throw Error(data.error||'Paiement indisponible');
-    if(!/^[A-Z0-9]{10,32}$/.test(data.orderId||'')||!/^[a-f0-9]{64}$/.test(data.deliveryKey||''))throw Error('Clé de livraison sécurisée absente. Réessaie sans payer.');
-    // V4.1 : enregistrer la clé de livraison pour le retour depuis PayPal,
-    // y compris lorsque PayPal rouvre le site dans un autre onglet du même navigateur.
-    luneoSaveDeliveryKey(data.orderId,data.deliveryKey);
-   const checkout=new URL(data.checkoutUrl);if(checkout.protocol!=='https:'||!(checkout.hostname==='paypal.com'||checkout.hostname.endsWith('.paypal.com'))||checkout.username||checkout.password)throw Error('URL de paiement invalide');
-   window.location.assign(checkout.href);
- }catch(e){payStatus.textContent=e.message||'Paiement indisponible';updatePaidOffer();}
-});
-
-let luneoReportData = null;
-let luneoReportHtml = '';
-function luneoEscapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function luneoScoreLabel(key){return ({performance:'Performance',accessibility:'Accessibilité',seo:'SEO','best-practices':'Bonnes pratiques'})[key]||key;}
-// Luneo V3.2 : fusionner les constats redondants du Worker avant affichage et export.
-// Préférer une fiche ciblée (URL/sélecteur) à une recommandation générique.
-function luneoPlanGroup(step){
- const t=((step.title||'')+' '+(step.action||'').slice(0,70)).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
- if(/lcp|largest contentful|plus grand element visible|contenu principal/.test(t))return 'lcp';
- if(/ressources? (qui retardent|bloquant)|premier affichage|render.blocking/.test(t))return 'render-blocking';
- if(/javascript (non utilise|inutilise)|scripts? (non utilise|inutilise)/.test(t))return 'unused-js';
- if(/css (non utilise|inutilise)|css inutilis|regles css inutilis/.test(t))return 'unused-css';
- if(/images? hors ecran|format et le dimensionnement des images|optimiser les images|image delivery/.test(t))return 'images';
- if(/images? sans attribut alt|decrire les images utiles|alternatives? textuelles?/.test(t))return 'image-alt';
- if(/nommer les liens|nom accessible a chaque lien|nommer les boutons|nom accessible a chaque bouton/.test(t))return /bouton/.test(t)?'button-name':'link-name';
- if(/structure logique des titres|titres dans un ordre logique|ordre logique des titres/.test(t))return 'heading-order';
- if(/erreurs? javascript|erreurs? en console/.test(t))return 'console-errors';
- return 'other:'+String(step.title||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-}
-function luneoHasTarget(step){return /(?:https?:\/\/|selecteur\s*:|ressource ou selecteur\s*:)/i.test((step.action||'').normalize('NFD').replace(/[\u0300-\u036f]/g,''))||/^element identifie/i.test((step.title||'').normalize('NFD').replace(/[\u0300-\u036f]/g,''));}
-function luneoCleanPlan(plan){
- return (Array.isArray(plan)?plan:[]).map(cat=>{
-  const groups=new Map();
-  for(const step of (Array.isArray(cat.steps)?cat.steps:[])){
-   const key=luneoPlanGroup(step),old=groups.get(key);
-   if(!old || (luneoHasTarget(step)&&!luneoHasTarget(old)))groups.set(key,{...step});
-  }
-  const order=['lcp','render-blocking','images','unused-js','unused-css','image-alt','link-name','button-name','heading-order','console-errors'];
-  const steps=[...groups.entries()].sort(([a],[b])=>{
-   const ia=order.indexOf(a),ib=order.indexOf(b);
-   return (ia<0?100:ia)-(ib<0?100:ib);
-  }).map(([key,step])=>{
-   // Ne pas présenter toute ressource repérée comme une priorité haute.
-   if(['images','unused-js','unused-css'].includes(key)&&step.priority==='Haute')step.priority='Moyenne';
-   if(luneoHasTarget(step)&&/^element identifie\s*:/i.test((step.title||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')))step.title=step.title.replace(/^Élément identifié\s*:\s*/i,'');
-   return step;
-  });
-  return {...cat,steps};
- }).filter(cat=>cat.steps.length);
-}
-
-function luneoMakeReportHtml(d){
-  const scores=['performance','accessibility','seo','best-practices'].map(k=>'<tr><td>'+luneoEscapeHtml(luneoScoreLabel(k))+'</td><td>'+luneoEscapeHtml(Number.isFinite(d.scores?.[k])?d.scores[k]+'/100':'Non mesuré')+'</td></tr>').join('');
-  const rows=(d.recommendations||[]).map((r,i)=>'<section><h3>'+(i+1)+'. '+luneoEscapeHtml(r.title)+' — '+luneoEscapeHtml(r.priority)+'</h3><p>'+luneoEscapeHtml(r.action)+'</p></section>').join('');
-  const plan=(d.actionPlan||[]).map(cat=>'<section><h3>'+luneoEscapeHtml(cat.name)+'</h3>'+(cat.steps||[]).map((s,i)=>'<p><b>'+(i+1)+'. '+luneoEscapeHtml(s.title)+'</b> ('+luneoEscapeHtml(s.priority)+')<br>'+luneoEscapeHtml(s.evidence)+'<br><b>À faire :</b> '+luneoEscapeHtml(s.action)+'<br><b>Contrôle :</b> '+luneoEscapeHtml(s.verify)+'</p>').join('')+'</section>').join('');
-  const evidence=d.tier==='kit'?(d.concreteEvidence||[]).map(a=>'<section><h3>'+luneoEscapeHtml(a.title)+'</h3><p>'+luneoEscapeHtml(a.status)+'</p>'+(a.targets||[]).map(t=>'<p><b>URL :</b> '+luneoEscapeHtml(t.url||'Non fournie')+'<br><b>Sélecteur :</b> '+luneoEscapeHtml(t.selector||'Non fourni')+'<br><b>Économie estimée :</b> '+luneoEscapeHtml(t.wastedBytes??'Non chiffrée')+'</p>').join('')+'</section>').join(''):'';
-  const measured=d.measuredAt?new Date(d.measuredAt).toLocaleString('fr-FR'):'Date inconnue';
-  const services=(d.services||[]).map(luneoEscapeHtml).join(', ')||'Diagnostic général';
-  const lcp=Number.isFinite(d.metrics?.lcp)?(d.metrics.lcp/1000).toFixed(2)+' s':'Non mesuré';
-  return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rapport Lunéo — '+luneoEscapeHtml(d.reference)+'</title><style>body{font:16px/1.55 Arial,sans-serif;color:#152235;max-width:820px;margin:35px auto;padding:0 26px}h1{font-size:34px}h2{margin-top:32px;color:#173e70}h3{font-size:17px;margin-bottom:6px}section{border-bottom:1px solid #ddd;padding:8px 0}table{border-collapse:collapse;width:100%}td{padding:11px;border-bottom:1px solid #ddd}.muted{color:#60718a}.pill{background:#e8f1fc;padding:8px 12px;border-radius:8px;display:inline-block}.print{margin:15px 0;padding:10px 15px;border:0;border-radius:8px;background:#173e70;color:white;cursor:pointer}@media print{.print{display:none}body{margin:0}}</style></head><body><button class="print" onclick="window.print()">Imprimer / enregistrer en PDF</button><p class="muted">LUNÉO STUDIO • AUDIT AUTOMATIQUE</p><h1>Rapport de diagnostic web</h1><p><b>Site :</b> '+luneoEscapeHtml(d.website)+'</p><p><b>Référence :</b> '+luneoEscapeHtml(d.reference)+'</p><p><b>Date du test :</b> '+luneoEscapeHtml(measured)+'</p><p><b>Prestations choisies :</b> '+services+'</p><h2>Résultats mobile</h2><table>'+scores+'</table><p><b>Largest Contentful Paint (LCP) :</b> '+luneoEscapeHtml(lcp)+'</p><h2>'+(d.tier==='kit'?'Plan de corrections guidées':'Recommandations')+'</h2>'+(d.tier==='kit'?plan:rows)+'<h2>Périmètre et limites</h2><p>'+luneoEscapeHtml(d.methodology)+'</p><p class="pill">'+luneoEscapeHtml(d.scope)+'</p><p class="muted">Rapport généré automatiquement après confirmation du paiement PayPal Sandbox ou Live selon la configuration du marchand.</p></body></html>';
-}
-// V4.1 : la clé reste côté navigateur, jamais dans l'URL ou une requête GET.
-// Une durée courte (7 jours) limite le stockage persistant. Le navigateur peut
-// toujours effacer ses données et empêcher la récupération automatique.
-const LUNEO_DELIVERY_TTL_MS=7*24*60*60*1000;
-function luneoSaveDeliveryKey(orderId,deliveryKey){
- const k='luneo-delivery:'+orderId;
- const record=JSON.stringify({key:deliveryKey,expiresAt:Date.now()+LUNEO_DELIVERY_TTL_MS});
- let success=false;
- try{sessionStorage.setItem(k,record);success=sessionStorage.getItem(k)===record;}catch{}
- try{localStorage.setItem(k,record);success=localStorage.getItem(k)===record||success;}catch{}
- if(!success)throw Error('Ton navigateur bloque le stockage local nécessaire au retour PayPal. Autorise le stockage avant de payer.');
-}
-function luneoDeliveryKey(orderId){
- const k='luneo-delivery:'+orderId;
- for(const storage of [sessionStorage,localStorage]){
-  try{
-   const raw=storage.getItem(k);if(!raw)continue;
-   // Compatibilité avec une commande initiée avant V4.1 (clé brute en session).
-   if(/^[a-f0-9]{64}$/.test(raw))return raw;
-   const obj=JSON.parse(raw);
-   if(!obj||!Number.isFinite(obj.expiresAt)||Date.now()>obj.expiresAt){storage.removeItem(k);continue;}
-   if(typeof obj.key==='string'&&/^[a-f0-9]{64}$/.test(obj.key))return obj.key;
-  }catch{}
- }
- return '';
-}
-async function luneoGetReport(orderId){
- const response=await fetch(LUNEO_API_URL+'/api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({orderId,deliveryKey:luneoDeliveryKey(orderId)})});
- const data=await response.json();if(!response.ok||data.paid!==true)throw Error(data.error||'Rapport indisponible');
- data.actionPlan=luneoCleanPlan(data.actionPlan);
- luneoReportData=data;luneoReportHtml=luneoMakeReportHtml(data);
- const container=document.getElementById('luneo-report');container.hidden=false;
- const summary=document.getElementById('luneo-report-summary');
- summary.textContent='Site : '+data.website+' · Référence : '+data.reference+' · Offre : '+(data.tier==='kit'?'kit guidé':'diagnostic')+' · Aucun fichier de ton site modifié.';
- document.getElementById('luneo-kit-download').hidden=data.tier!=='kit';
- const scores=document.getElementById('luneo-report-scores');scores.replaceChildren();
- for(const key of ['performance','accessibility','seo','best-practices']){
-  const cell=document.createElement('div'),number=document.createElement('strong'),title=document.createElement('span');
-  number.textContent=Number.isFinite(data.scores?.[key])?data.scores[key]+'/100':'—';title.textContent=luneoScoreLabel(key);cell.append(number,title);scores.append(cell);
- }
- const recommendations=document.getElementById('luneo-report-recommendations');recommendations.replaceChildren();
- const heading=document.createElement('h4');heading.textContent='Recommandations du diagnostic';const list=document.createElement('ol');
- for(const category of (data.actionPlan||[])){const h=document.createElement('h4');h.textContent=category.name;recommendations.append(h);for(const step of category.steps||[]){const li=document.createElement('li'),name=document.createElement('strong'),p=document.createElement('p'),check=document.createElement('p');name.textContent=step.title+' — '+step.priority+' ('+step.evidence+')';p.textContent='À faire : '+step.action;check.textContent='Vérifier : '+step.verify;li.append(name,p,check);recommendations.append(li);}}
- if(data.tier==='kit'){const eh=document.createElement('h4');eh.textContent='Éléments réellement repérés par Lighthouse';recommendations.append(eh);const es=document.createElement('p');es.textContent=(data.concreteEvidence||[]).length+' contrôles détaillés disponibles ; le ZIP contient leurs URL, sélecteurs et un guide ciblé.';recommendations.append(es);}
- for(const item of (data.tier==='kit'?[]:(data.recommendations||[]))){
-  const li=document.createElement('li'),name=document.createElement('strong'),p=document.createElement('p');
-  name.textContent=item.title+' ('+item.priority+')';p.textContent=item.action;li.append(name,p);list.append(li);
- }if(data.tier!=='kit')recommendations.append(heading,list);
- container.scrollIntoView({block:'nearest',behavior:'smooth'});
- return data;
-}
-function luneoOpenReport(){
- if(!luneoReportHtml)return;
- const blob=new Blob([luneoReportHtml],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob);
- const a=document.createElement('a');a.href=url;a.download='Luneo-rapport-'+(luneoReportData?.reference||'audit')+'.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
-}
-
-// ZIP standard, sans dépendance externe ; contenu = rapport + recommandations + exemples NON appliqués.
-const LUNEO_EXAMPLES={
- speed:{
-  'exemples/performance/image-principale.html':`<!-- EXEMPLE À ADAPTER, NE PAS COLLER TEL QUEL DANS SHOPIFY -->\n<!-- Image prioritaire uniquement si c'est l'élément LCP au-dessus de la ligne de flottaison -->\n<img src="banniere-800.webp" srcset="banniere-400.webp 400w, banniere-800.webp 800w, banniere-1200.webp 1200w" sizes="100vw" width="1200" height="700" loading="eager" fetchpriority="high" alt="Description pertinente de la collection">\n`,
-  'exemples/performance/images-secondaires.html':`<!-- Exemple pour une image située SOUS la ligne de flottaison, pas pour l'image LCP -->\n<img src="produit.webp" width="600" height="800" loading="lazy" decoding="async" alt="Description du produit">\n`,
-  'exemples/performance/verification.md':`# Vérifier l'optimisation mobile\n1. Identifier l'élément LCP dans PageSpeed.\n2. Optimiser sa ressource et sa priorité, sans lui appliquer lazy loading.\n3. Différer les scripts uniquement après avoir vérifié leur rôle.\n4. Tester menu, formulaires, panier et paiement.\n5. Relancer PageSpeed plusieurs fois et comparer les mêmes conditions.\n`},
- access:{
-  'exemples/accessibilite/images-et-liens.html':`<!-- Images utiles : texte alternatif descriptif ; images décoratives : alt vide -->\n<img src="produit.webp" alt="Robe noire à manches longues">\n<img src="ornement.svg" alt="">\n<a href="/cart" aria-label="Voir mon panier"><!-- icône --></a>\n<button type="button" aria-label="Ouvrir le menu"><!-- icône --></button>\n`,
-  'exemples/accessibilite/titres.html':`<!-- Exemple de hiérarchie ; adapter selon le contenu réel -->\n<h1>Collection automne</h1>\n<section><h2>Nouveautés</h2><h3>Robes</h3></section>\n`,
-  'exemples/accessibilite/tests.md':`# Tests indispensables\n- Navigation complète au clavier (Tab, Entrée, Échap).\n- Noms des liens et boutons annoncés au lecteur d'écran.\n- Contraste suffisant et focus visible.\n- Refaire Lighthouse et effectuer une revue manuelle.\n`},
- seo:{
-  'exemples/seo/balises.html':`<!-- EXEMPLE à adapter page par page ; conserver un seul title -->\n<title>Collection femme — Exemple de boutique</title>\n<meta name="description" content="Découvrez une sélection de vêtements pour femme, les tailles et les matières disponibles.">\n<link rel="canonical" href="https://www.exemple.fr/collection/">\n`,
-  'exemples/seo/controle.md':`# Checklist SEO\n- Un title et une meta description pertinents par page importante.\n- Canonical cohérent, indexation souhaitée, robots.txt et sitemap.\n- Titres H1/H2 correspondant au contenu réel.\n- Vérifier Search Console uniquement avec l'autorisation du propriétaire.\n- Un score Lighthouse 100/100 ne garantit pas de position dans Google.\n`},
- bugs:{
-  'exemples/bonnes-pratiques/diagnostic.md':`# Diagnostic des bugs\n1. Ouvrir F12 > Console et Network et reproduire le problème.\n2. Relever erreur, URL du fichier et parcours utilisateur.\n3. Corriger dans une copie / préproduction.\n4. Tester menu, recherche, formulaires, panier et paiement.\n5. Ne jamais supprimer un script ou modifier une politique CSP au hasard.\n6. Un test Lighthouse ne remplace pas un audit de sécurité.\n`}
-};
-function luneoUtf8(s){return new TextEncoder().encode(s);}
-function luneoCrc32(data){let crc=0xffffffff;for(const byte of data){crc^=byte;for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}return (crc^0xffffffff)>>>0;}
-function luneoZip(files){
- const chunks=[],central=[];let offset=0;const enc=luneoUtf8;
- function header(size){return new DataView(new ArrayBuffer(size));}
- for(const [name,content] of files){
-  const fn=enc(name),bytes=enc(content),crc=luneoCrc32(bytes);if(fn.length>65535||bytes.length>0xffffffff)throw Error('Fichier trop volumineux');
-  const h=header(30);h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint32(14,crc,true);h.setUint32(18,bytes.length,true);h.setUint32(22,bytes.length,true);h.setUint16(26,fn.length,true);
-  chunks.push(h.buffer,fn,bytes);
-  const c=header(46);c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint32(16,crc,true);c.setUint32(20,bytes.length,true);c.setUint32(24,bytes.length,true);c.setUint16(28,fn.length,true);c.setUint32(42,offset,true);central.push(c.buffer,fn);
-  offset+=30+fn.length+bytes.length;
- }
- const centralLen=central.reduce((n,c)=>n+c.byteLength,0),end=header(22);
- end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,centralLen,true);end.setUint32(16,offset,true);
- return new Blob([...chunks,...central,end.buffer],{type:'application/zip'});
-}
-const LUNEO_TARGET_GUIDES={
- shopify:{speed:'Dans Shopify > Boutique en ligne > Thèmes > ... > Dupliquer. Utiliser Personnaliser pour les images de bannière; si une ressource du thème est citée, chercher son nom dans Modifier le code (sections/, snippets/, assets/). Ne pas toucher au checkout.',access:'Dans Personnaliser, corriger les textes alternatifs des images de contenu. Pour les liens/icônes signalés, chercher le sélecteur dans sections/ ou snippets/ du thème dupliqué.',seo:'Dans Boutique en ligne > Préférences, et dans chaque fiche produit/page/collection > Aperçu du référencement, corriger le titre et la description.',bugs:'Sur la copie du thème, ouvrir F12 > Console, identifier le script ou l’application indiquée, puis tester menu, panier et commande.'},
- wordpress:{speed:'Créer une sauvegarde et un environnement de test. Rechercher la ressource dans Médias, les widgets de la page, le thème ou les extensions; remplacer l’image ou désactiver un script seulement après test.',access:'Dans Médias, renseigner les textes alternatifs ; pour les éléments du thème, utiliser le constructeur de page ou un thème enfant.',seo:'Modifier le titre et la description dans les réglages SEO de la page (extension SEO si disponible) ; contrôler Search Console avec autorisation.',bugs:'Désactiver les extensions uniquement une par une sur préproduction, identifier la source dans F12 > Console puis tester les formulaires.'},
- html:{speed:'Dans le dépôt, rechercher l’URL ou le nom de fichier indiqué dans ressources-concernees.csv ; modifier l’élément HTML / les imports JS/CSS et vérifier en préproduction.',access:'Rechercher le sélecteur CSS ou un extrait HTML dans les sources, corriger alt, aria-label ou niveaux de titres.',seo:'Modifier les balises title/description uniquement dans le document concerné ; vérifier le HTML généré.',bugs:'Ouvrir F12 > Console, rechercher la source dans le projet, corriger en branche de test puis vérifier les régressions.'},
- other:{speed:'Identifier la plateforme et le composant qui sert la ressource avant intervention.',access:'Identifier la page ou le template contenant l’élément signalé.',seo:'Localiser les réglages SEO de la page concernée.',bugs:'Identifier la couche applicative et les scripts concernés.'}
-};
-const LUNEO_AUDIT_TIPS={
- 'unused-javascript':'Si la ressource est réellement facultative, différer son chargement ; ne jamais supprimer un script du panier sans test.',
- 'unused-css-rules':'Contrôler que les règles sont inutilisées sur TOUS les états (menu, écran mobile, panier) avant suppression.',
- 'image-alt':'Décrire le contenu et la fonction réels de chaque image informative ; utiliser alt="" pour une décoration.',
- 'link-name':'Ajouter un libellé lisible ou aria-label adapté à la destination, et tester au clavier.',
- 'button-name':'Nommer le bouton avec sa fonction, sans modifier l’action liée.',
- 'heading-order':'Corriger les sauts H1/H2/H3 dans la structure du template sans altérer le style.',
- 'render-blocking-resources':'Identifier la ressource bloquante et mesurer avant/après ; éviter les modifications globales.',
- 'largest-contentful-paint-element':'Vérifier si cet élément est le LCP, éviter son chargement lazy et adapter sa taille et sa priorité.',
- 'lcp-discovery-insight':'Vérifier le délai de découverte de la ressource LCP et sa priorité réseau.',
- 'lcp-request-discovery-insight':'Vérifier le chargement de la requête LCP et l’absence de lazy loading.',
- 'errors-in-console':'Reproduire l’erreur sur la page, relever son contexte puis corriger sur copie.'
-};
-function luneoEvidenceText(d){
- const lines=['LUNÉO STUDIO — RESSOURCES ET ÉLÉMENTS REPÉRÉS PAR LIGHTHOUSE','', 'Site : '+d.website,'Date : '+new Date(d.measuredAt||Date.now()).toLocaleString('fr-FR'),'','Seuls les éléments effectivement transmis par Google sont repris. Absence de détail ≠ absence de problème.',''];
- const evidence=d.concreteEvidence||[];
- if(!evidence.length)lines.push('Lighthouse n’a renvoyé aucun élément détaillé exploitable pour les catégories choisies. Poursuivre avec le rapport PageSpeed et les consignes du plan.');
- for(const [i,a] of evidence.entries()){
-  lines.push('## '+(i+1)+'. '+a.title+' ['+a.id+']', 'Statut : '+a.status+(a.displayValue?' — '+a.displayValue:''));
-  if(!a.targets?.length)lines.push('Aucune URL ou élément précis fourni par cette vérification.');
-  for(const [j,t] of (a.targets||[]).entries()){
-   lines.push('Élément '+(j+1)+(t.url?' | Fichier : '+t.url:'')+(t.selector?' | Sélecteur : '+t.selector:'')+(t.label?' | Libellé : '+t.label:'')+(t.wastedBytes!==null?' | Économie estimée : '+Math.round(t.wastedBytes/1024)+' Kio':''));
-   if(t.snippet)lines.push('Extrait repéré : '+t.snippet);
-  }
-  lines.push('');
- }
- return lines.join('\n');
-}
-function luneoTargetedSteps(d){
- const guides=LUNEO_TARGET_GUIDES[d.platform]||LUNEO_TARGET_GUIDES.other;
- const lines=['LUNÉO STUDIO — GUIDE CIBLÉ POUR '+String(d.platform||'autre').toUpperCase(),'', '1. Sauvegarder le site et travailler sur une copie.','2. Ouvrir RESSOURCES-CONCERNEES.md ; rechercher les URL ou sélecteurs réellement relevés.','3. Appliquer uniquement les interventions appropriées à la catégorie achetée.',''];
- for(const id of d.selectedCategories||[]){
-  lines.push('## '+({speed:'PERFORMANCE',access:'ACCESSIBILITÉ',seo:'SEO',bugs:'BUGS'}[id]||id));
-  lines.push(guides[id]||'Identifier le template concerné avant changement.');
-  const allowed={speed:['largest-contentful-paint-element','lcp-discovery-insight','lcp-request-discovery-insight','unused-javascript','unused-css-rules','render-blocking-resources','image-delivery-insight'],access:['image-alt','link-name','button-name','heading-order'],seo:['document-title','meta-description'],bugs:['errors-in-console']}[id]||[];
-  for(const e of (d.concreteEvidence||[]).filter(x=>allowed.includes(x.id))){
-   lines.push('• '+e.title+': '+(LUNEO_AUDIT_TIPS[e.id]||'Identifier le composant correspondant avant toute modification.'));
-   for(const t of (e.targets||[]).slice(0,4))lines.push('  Cible : '+[t.url,t.selector,t.label].filter(Boolean).join(' | '));
-  }
-  lines.push('Vérifier : refaire plusieurs mesures comparables, tester les parcours et documenter les modifications.','');
- }
- lines.push('Important : les noms précis de fichiers internes au CMS ne peuvent pas être garantis sans accès au thème/code source. Aucun patch n’est appliqué automatiquement.');
- return lines.join('\n');
-}
-function luneoEvidenceCsv(d){
- const out=[['audit','titre','statut','url_sans_query','selecteur','libelle','extrait','octets_economisables']];
- for(const a of d.concreteEvidence||[]){if(!(a.targets||[]).length)out.push([a.id,a.title,a.status,'','','','','']);
-  for(const t of a.targets||[])out.push([a.id,a.title,a.status,t.url||'',t.selector||'',t.label||'',t.snippet||'',t.wastedBytes??'']);
- }
- return '\uFEFF'+out.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
-}
-
-function luneoPlanText(d){
- const lines=['LUNÉO STUDIO — PLAN DE CORRECTIONS','Site : '+d.website,'Référence : '+d.reference,'Mesures : Google PageSpeed mobile, '+new Date(d.measuredAt||Date.now()).toLocaleString('fr-FR'),'','Scores : '+Object.entries(d.scores||{}).map(([k,v])=>k+' '+v+'/100').join(' | '),''];
- for(const c of d.actionPlan||[]){lines.push('## '+c.name);for(const [i,s] of (c.steps||[]).entries()){lines.push((i+1)+'. '+s.title+' — '+s.priority,'Constat : '+s.evidence,'À faire : '+s.action,'Vérifier : '+s.verify,'');}}
- lines.push('IMPORTANT : les exemples du ZIP sont génériques et ne sont pas des patchs prêts à déployer sur votre site. Aucune garantie de 100/100. Tester sur une copie et sauvegarder avant toute modification.');
- return lines.join('\n');
-}
-function luneoDownloadZip(){
- const d=luneoReportData;if(!d||d.paid!==true||d.tier!=='kit')return;
- try{
-  const files=[['LISEZ-MOI.txt',`LUNÉO STUDIO — KIT D'AIDE À LA CORRECTION\n\nLe paiement a débloqué un plan de corrections selon les catégories achetées.\nLes fichiers RESSOURCES-CONCERNEES.md et INSTRUCTIONS-CIBLEES.md s’appuient sur les éléments réellement renvoyés par Lighthouse. Les extraits de code restent des EXEMPLES, non des patchs appliqués.\nPour fournir des patchs prêts à installer, Lunéo doit obtenir les fichiers du site et l'autorisation du propriétaire.\nUn score 100/100 n'est pas garanti. Testez toujours dans une copie et sauvegardez avant toute modification.\n\nCommence par RESSOURCES-CONCERNEES.md et INSTRUCTIONS-CIBLEES.md, puis PLAN-DE-CORRECTIONS.md. Les URL Lighthouse sont fournies sans paramètres sensibles.`],['PLAN-DE-CORRECTIONS.md',luneoPlanText(d)],['rapport.html',luneoReportHtml],['donnees/mesures.json',JSON.stringify({website:d.website,reference:d.reference,scores:d.scores,metrics:d.metrics,services:d.services,actionPlan:d.actionPlan,concreteEvidence:d.concreteEvidence,observations:d.observations,measuredAt:d.measuredAt},null,2)]];
-  const guides={
-   shopify:'SHOPIFY — Dans Boutique en ligne > Thèmes, dupliquer le thème avant modification. Examiner les sections Liquid et réglages des images. Ne pas toucher au panier, au checkout ni aux applications sans validation. Les exemples HTML ne sont pas des extraits Liquid prêts à coller.',
-   wordpress:'WORDPRESS — Faire une sauvegarde complète et utiliser un environnement de préproduction. Identifier le thème, les extensions et le constructeur de pages. Préférer un thème enfant pour les modifications de code. Les extraits HTML sont illustratifs.',
-   html:'HTML/CSS/JS — Dupliquer le dépôt, relever les fichiers réellement concernés dans Lighthouse, adapter les extraits à la structure existante puis faire un déploiement de test.',
-   other:'PLATEFORME NON IDENTIFIÉE — Identifier le CMS, sauvegarder le site et demander au développeur l’emplacement des images, scripts et balises. Ne jamais coller les extraits aveuglément.'
-  };
-  files.push(['GUIDE-PLATEFORME.txt',guides[d.platform]||guides.other]);
-  files.push(['RESSOURCES-CONCERNEES.md',luneoEvidenceText(d)]);
-  files.push(['INSTRUCTIONS-CIBLEES.md',luneoTargetedSteps(d)]);
-  files.push(['donnees/ressources-concernees.csv',luneoEvidenceCsv(d)]);
-  for(const id of d.selectedCategories||[]){const examples=LUNEO_EXAMPLES[id];if(examples)for(const [path,content]of Object.entries(examples))files.push([path,content]);}
-  const blob=luneoZip(files),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Luneo-kit-'+d.reference+'.zip';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
- }catch(e){alert('Téléchargement ZIP impossible : '+(e.message||'erreur'));}
-}
-document.getElementById('luneo-kit-download').addEventListener('click',luneoDownloadZip);
-
-document.getElementById('luneo-report-download').addEventListener('click',luneoOpenReport);
-document.getElementById('luneo-report-print').addEventListener('click',()=>{
- if(!luneoReportHtml)return;
- const popup=window.open('','_blank');
- if(!popup){luneoOpenReport();return;}
- popup.document.open();popup.document.write(luneoReportHtml);popup.document.close();popup.focus();
-});
-
-// Retour PayPal : afficher le résultat même sans réexécuter un audit.
-const paymentParams = new URLSearchParams(window.location.search);
-const paymentReturn = paymentParams.get('audit_payment');
-if (paymentReturn === 'return' || paymentReturn === 'cancel') {
-  // Le message était jusque-là caché dans #audit-results après une redirection.
-  document.getElementById('audit-results').before(payStatus);
-  payStatus.hidden = false;
-  payStatus.style.cssText = 'display:block;margin:18px 0;padding:16px;border:1px solid #6d8aad;border-radius:12px;background:#203751;color:#f3f7ff;line-height:1.6;';
-  document.getElementById('audit').scrollIntoView({block:'start'});
-  if (paymentReturn === 'cancel') {
-    payStatus.textContent = 'Paiement annulé : aucune confirmation PayPal reçue.';
-  } else {
-    const orderId = paymentParams.get('token');
-    if (!apiReady || !orderId || !/^[A-Z0-9]{10,32}$/.test(orderId)) {
-      payStatus.textContent = 'Retour PayPal reçu, mais identifiant de commande absent ou invalide. Conserve ton reçu et contacte Lunéo.';
-      console.warn('Luneo PayPal : identifiant de retour manquant ou invalide (valeur non affichée).');
-    } else if (!luneoDeliveryKey(orderId)) {
-      payStatus.textContent = 'Retour PayPal détecté, mais la clé de livraison est introuvable dans ce navigateur. Ne repaie pas : conserve ton reçu et contacte Lunéo. Vérifie aussi que tu es revenu dans le même profil de navigateur.';
-    } else {
-      payStatus.textContent = 'Paiement PayPal reçu. Vérification sécurisée en cours…';
-      fetch(LUNEO_API_URL + '/api/paypal-capture', {
-        method: 'POST',
-        headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({orderId,deliveryKey:luneoDeliveryKey(orderId)})
-      })
-      .then(async response => {
-        const data = await response.json();
-        if (!response.ok || data.paid !== true) throw new Error(data.error || 'Paiement non confirmé par le serveur');
-        return data;
-      })
-      .then(async data => {
-        payStatus.textContent = 'Paiement confirmé ! Référence : ' + (data.reference || 'enregistrée') + '. Préparation de ton rapport…';
-        try {
-          await luneoGetReport(orderId);
-          payStatus.textContent = 'Paiement confirmé ! Ton rapport est prêt ci-dessous. Référence : ' + data.reference + '.';
-          history.replaceState(null, '', location.pathname + '#audit');
-        } catch (err) {
-          payStatus.textContent = 'Paiement confirmé, mais le rapport est temporairement indisponible : '+(err.message||'Erreur')+'. Ne repaie pas. Garde ta référence : '+data.reference+'.';
-          // Conserver les paramètres pour pouvoir récupérer le rapport plus tard.
-        }
-      })
-      .catch(error => {
-        payStatus.textContent = 'Vérification du paiement impossible : ' + (error.message || 'Erreur inconnue') + '. Ne repaie pas. Conserve ton reçu PayPal et contacte Lunéo.';
-        console.error('Luneo PayPal : échec de confirmation', error.message);
-      });
-    }
-  }
+  return 'DEMANDE LUNÉO — AUDIT & OPTIMISATION\nSite : '+(auditState.url||'À renseigner')+'\nRésultats : '+(auditState.mode==='manual'?'score mobile renseigné par le client':'PageSpeed mobile')+'\nPerformance : '+(score.performance??'Non mesuré')+'/100\nAccessibilité : '+(score.accessibility??'Non mesuré')+'/100\nSEO : '+(score.seo??'Non mesuré')+'/100\nBonnes pratiques : '+(score['best-practices']??'Non mesuré')+'/100\nPrestations souhaitées : '+(chosen.map(x=>AUDIT_LABELS[x]).join(', ')||'Aucune')+'\nTarif : premier échange gratuit, corrections sur devis privé.';
 }
 document.getElementById('audit-copy').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(auditText());auditStatus.textContent='Bilan copié. Tu peux l’envoyer sur Instagram ou Snapchat.';}
@@ -517,9 +214,19 @@ document.getElementById('audit-copy').addEventListener('click',async()=>{
 document.getElementById('audit-request').addEventListener('click',()=>{
   const service=document.getElementById('service');service.value='Audit et optimisation de mon site';
   document.getElementById('project').value=auditText();
-  document.getElementById('budget').value=auditCalculate();
+  document.getElementById('budget').value='0';
   document.getElementById('contact').scrollIntoView({behavior:'smooth',block:'start'});
-  document.getElementById('status').textContent='Ta demande d’audit est préparée. Ajoute ton nom puis prépare le message à envoyer.';
+  document.getElementById('status').textContent='Ta demande est préparée. Ajoute ton nom puis envoie-nous le message en privé pour recevoir une proposition.';
 });
+
+// Gestion locale des prospects : données stockées uniquement dans ce navigateur.
+const ADMIN_KEY='luneo-studio-prospects-v1';
+function adminLoad(){try{return JSON.parse(localStorage.getItem(ADMIN_KEY)||'[]')}catch{return []}}
+function adminSave(items){localStorage.setItem(ADMIN_KEY,JSON.stringify(items))}
+function adminRender(){const root=document.getElementById('admin-list');if(!root)return;root.replaceChildren();const items=adminLoad().sort((a,b)=>b.createdAt-a.createdAt);if(!items.length){root.innerHTML='<p class="small">Aucune fiche enregistrée pour le moment.</p>';return;}for(const item of items){const card=document.createElement('article');card.className='admin-item';const title=document.createElement('h4');title.textContent=item.client+' — '+item.status;const details=document.createElement('p');details.textContent=[item.url||'Pas de site indiqué',item.service,item.price?item.price+' €':'Montant non renseigné',new Date(item.createdAt).toLocaleDateString('fr-FR')].join(' · ');const notes=document.createElement('p');notes.textContent=item.notes||'Aucune note';card.append(title,details,notes);if(item.url){const link=document.createElement('a');link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.className='audit-link';link.textContent='Ouvrir le site';card.append(link);}const edit=document.createElement('button');edit.type='button';edit.className='btn outline';edit.textContent='Modifier';edit.addEventListener('click',()=>{document.getElementById('admin-edit-id').value=item.id;document.getElementById('admin-client').value=item.client;document.getElementById('admin-url').value=item.url||'';document.getElementById('admin-service').value=item.service;document.getElementById('admin-client-status').value=item.status;document.getElementById('admin-price').value=item.price||'';document.getElementById('admin-notes').value=item.notes||'';document.querySelector('#admin-form button[type=submit]').textContent='Mettre à jour la fiche';document.getElementById('admin-client').focus();});const del=document.createElement('button');del.type='button';del.className='btn outline';del.textContent='Supprimer';del.addEventListener('click',()=>{adminSave(adminLoad().filter(x=>x.id!==item.id));adminRender();});card.append(edit,del);root.append(card);}}
+document.getElementById('admin-form').addEventListener('submit',e=>{e.preventDefault();const url=document.getElementById('admin-url').value.trim();if(url){try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol))throw Error();}catch{document.getElementById('admin-status').textContent='Adresse de site invalide.';return;}}const items=adminLoad();const editId=document.getElementById('admin-edit-id').value;const record={id:editId||Date.now().toString(36)+Math.random().toString(36).slice(2,7),client:document.getElementById('admin-client').value.trim(),url,service:document.getElementById('admin-service').value,status:document.getElementById('admin-client-status').value,price:Number(document.getElementById('admin-price').value)||0,notes:document.getElementById('admin-notes').value.trim(),createdAt:editId?(items.find(x=>x.id===editId)?.createdAt||Date.now()):Date.now()};if(editId){const index=items.findIndex(x=>x.id===editId);if(index>=0)items[index]=record;}else items.push(record);adminSave(items);e.currentTarget.reset();document.getElementById('admin-edit-id').value='';document.querySelector('#admin-form button[type=submit]').textContent='Enregistrer la fiche';document.getElementById('admin-status').textContent=editId?'Fiche mise à jour.':'Fiche enregistrée sur cet appareil.';adminRender();});
+document.getElementById('admin-export').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(adminLoad(),null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='luneo-prospects.json';a.click();URL.revokeObjectURL(url);});
+document.getElementById('admin-clear').addEventListener('click',()=>{if(confirm('Effacer toutes les fiches enregistrées dans ce navigateur ?')){adminSave([]);adminRender();document.getElementById('admin-status').textContent='Toutes les fiches locales ont été effacées.';}});
+adminRender();
 </script>
 </body></html>
