@@ -2,9 +2,34 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#101722"><title>Administration LunApix — LUNÉO STUDIO</title>
 <style>
 :root{color-scheme:dark;--bg:#101722;--panel:#172436;--line:#31445e;--text:#e7edf6;--muted:#aebbd0;--blue:#93b4e4;--blue2:#263a55;--green:#a6e3c2;--orange:#ffd28a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,Arial,sans-serif}.wrap{max-width:1280px;margin:auto;padding:28px 18px 60px}header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:24px}.brand{font-size:22px;font-weight:800}.brand span{font-size:13px;font-weight:400;color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px;margin:15px 0}.muted,.small{color:var(--muted)}.small{font-size:12px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.stat{font-size:28px;font-weight:800}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:13px;color:var(--muted)}input,select{background:#0e1928;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}.btn{border:1px solid #536e94;background:var(--blue2);color:white;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}.primary{background:var(--blue);color:#101722}.hidden{display:none!important}.status{color:var(--blue);min-height:22px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:760px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}th{color:var(--muted)}.right{margin-left:auto}.tag{border:1px solid var(--line);border-radius:99px;padding:3px 8px;font-size:11px;color:var(--green)}.warn{color:var(--orange)}.note{border-left:3px solid var(--blue);padding:10px 13px;background:#0e1928;border-radius:8px;color:var(--muted);font-size:12px}.stat-label{color:var(--muted);font-size:12px}.stat-sub{font-size:11px;color:var(--muted)}@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.grid{grid-template-columns:1fr}.wrap{padding:18px 12px}.panel{padding:15px}}
+
+/* Refonte visuelle du tableau de bord administrateur */
+:root{color-scheme:light;--bg:#f4f1ea;--panel:#fffdf9;--line:#dedbd2;--text:#172b2a;--muted:#65756d;--blue:#d77d5d;--blue2:#203936;--green:#287454;--orange:#a65c27}
+body{background:radial-gradient(ellipse at 90% 0%,#e8e1d5 0,transparent 36%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+.wrap{max-width:1320px;padding:32px 24px 70px}
+header{padding:16px 20px;background:#203936;color:#fff;border-radius:18px;box-shadow:0 12px 30px #172b2a12}
+.brand{color:#fff}.brand span{color:#cbd8d0}
+.panel{background:#fffdf9;border:1px solid #e1ddd3;border-radius:18px;box-shadow:0 8px 24px #172b2a09;color:#172b2a}
+h1,h2,h3{color:#172b2a;letter-spacing:-.5px}
+.muted,.small,.stat-label,.stat-sub{color:#65756d}
+.stat{color:#203936}
+.field label{color:#43564e;font-weight:600}
+input,select{background:#fff;color:#172b2a;border:1px solid #c9d0c8}
+.btn{background:#203936;color:#fff;border-color:#203936;transition:transform .18s}
+.btn:hover{background:#2b4a43;transform:translateY(-1px)}
+.btn.primary,.primary{background:#d77d5d;color:#fff;border-color:#d77d5d}
+.note{background:#f3f5ef;border-left-color:#bd6b50;color:#53645b}
+th{color:#53645b;background:#f7f5ef}
+td{color:#263b34}
+th,td{border-bottom-color:#e5e1d8}
+.tag{color:#287454;border-color:#a9c2b1}
+.warn{color:#a65c27}
+.tablewrap{border:1px solid #e5e1d8;border-radius:12px}
+@media(max-width:560px){.wrap{padding:16px 12px 45px}.panel{padding:16px}header{padding:14px}}
+
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body><div class="wrap">
 <header><div class="brand">LUNÉO STUDIO <span>· Administration LunApix</span></div><div class="row"><a class="btn" href="./espace-client.html">Espace client</a><button class="btn" id="logout">Déconnexion</button></div></header>
-<section id="auth" class="panel" style="max-width:470px;margin:8vh auto"><h1>Administration privée</h1><p class="muted">Connecte-toi avec l'adresse e-mail autorisée dans le Worker Cloudflare.</p><div class="field"><label for="email">E-mail administrateur</label><input id="email" type="email" autocomplete="username" value="younesbouanika5@gmail.com"></div><div class="field"><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password"></div><button class="btn primary" id="login">Se connecter</button><p class="status" id="authStatus"></p></section>
+<section id="auth" class="panel" style="max-width:470px;margin:8vh auto"><h1>Administration privée</h1><p class="muted">Connecte-toi avec l'adresse e-mail autorisée dans le Worker Cloudflare.</p><div class="field"><label for="email">E-mail administrateur</label><input id="email" type="email" autocomplete="username" value="younesbouanika5@gmail.com"></div><div class="field"><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password"></div><div class="row"><button class="btn primary" id="login">Se connecter</button><button class="btn" id="forgotAdmin" type="button">Mot de passe oublié</button></div><div id="adminResetBox" class="hidden"><div class="field"><label for="adminNewPassword">Nouveau mot de passe</label><input id="adminNewPassword" type="password" minlength="8" autocomplete="new-password" placeholder="8 caractères minimum"></div><button class="btn primary" id="saveAdminPassword" type="button">Enregistrer le nouveau mot de passe</button></div><p class="status" id="authStatus"></p></section>
 <section id="app" class="hidden">
 <div class="panel"><div class="row"><div><h1 style="margin:0">Centre de contrôle LunApix</h1><p class="muted" id="welcome">Gestion des comptes, abonnements, ressources IA et activité.</p></div><button class="btn primary right" id="refresh">Actualiser les données</button></div><p class="note">Les quotas mensuels fixes par client ont été retirés. LunApix applique une protection anti-abus automatique par compte et suit les volumes. La consommation réelle en Neurons et les éventuels frais fournisseur se vérifient dans Cloudflare Workers AI / AI Gateway.</p></div>
 <div class="grid">
@@ -36,6 +61,25 @@ $('accounts').replaceChildren();for(const a of d.accounts){const tr=document.cre
 $('subscriptions').replaceChildren();for(const s of d.subscriptions){const tr=document.createElement('tr');cell(tr,s.email||s.user_id);cell(tr,s.plan);cell(tr,s.status);cell(tr,s.current_period_end?new Date(s.current_period_end*1000).toLocaleDateString('fr-FR'):'Sans expiration');$('subscriptions').append(tr);}
 $('usage').replaceChildren();for(const u of d.usage){const tr=document.createElement('tr');cell(tr,accountMap.get(u.user_id)?.email||u.user_id);cell(tr,u.month);cell(tr,u.count);cell(tr,Number(u.input_bytes||0).toLocaleString('fr-FR')+' o');cell(tr,Number(u.output_bytes||0).toLocaleString('fr-FR')+' o');$('usage').append(tr);}
 }catch(e){msg('authStatus',e.message);if(String(e.message).toLowerCase().includes('administrateur')){$('app').classList.add('hidden');$('auth').classList.remove('hidden')}}}
+
+$('forgotAdmin').onclick=async()=>{
+ if(!ready){msg('authStatus','Configuration Supabase manquante.');return}
+ const email=$('email').value.trim();
+ if(!email){msg('authStatus','Saisis ton adresse e-mail administrateur.');return}
+ sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ msg('authStatus',error?error.message:'Si ce compte existe, un lien de réinitialisation vient d’être envoyé. Vérifie aussi les courriers indésirables.');
+};
+$('saveAdminPassword').onclick=async()=>{
+ const password=$('adminNewPassword').value;
+ if(password.length<8){msg('authStatus','Le mot de passe doit contenir au moins 8 caractères.');return}
+ if(!sb)sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ const {error}=await sb.auth.updateUser({password});
+ if(error){msg('authStatus',error.message);return}
+ $('adminResetBox').classList.add('hidden');$('adminNewPassword').value='';
+ msg('authStatus','Mot de passe administrateur mis à jour. Tu peux te reconnecter.');
+ await sb.auth.signOut();session=null;
+};
 $('login').onclick=async()=>{if(!ready){msg('authStatus','Configure Supabase et l’URL Worker dans ce fichier.');return}sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);const {data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){msg('authStatus',error.message);return}session=data.session;await load()};$('refresh').onclick=load;$('logout').onclick=async()=>{if(sb)await sb.auth.signOut();session=null;$('app').classList.add('hidden');$('auth').classList.remove('hidden')};$('grant').onclick=async()=>{const userId=$('target').value;if(!userId){msg('grantStatus','Sélectionne un compte.');return}try{const d=await api('/api/admin/grant',{method:'POST',body:JSON.stringify({userId,plan:$('grantPlan').value,days:Number($('days').value)})});msg('grantStatus',d.message);await load()}catch(e){msg('grantStatus',e.message)}};
-(async()=>{if(!ready){msg('authStatus','Configuration nécessaire : renseigne Supabase URL, clé publique et URL Worker.');return}sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);const {data}=await sb.auth.getSession();if(data.session){session=data.session;await load()}})();
+(async()=>{if(!ready){msg('authStatus','Configuration nécessaire : renseigne Supabase URL, clé publique et URL Worker.');return}sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);sb.auth.onAuthStateChange(async(event)=>{if(event==='PASSWORD_RECOVERY'){$('auth').classList.remove('hidden');$('app').classList.add('hidden');$('adminResetBox').classList.remove('hidden');msg('authStatus','Choisis un nouveau mot de passe administrateur.');}});const {data}=await sb.auth.getSession();if(data.session){session=data.session;await load()}})();
 </script></body></html>

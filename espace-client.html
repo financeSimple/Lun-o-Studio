@@ -6,6 +6,37 @@
 <title>Espace client — LunApix</title>
 <style>
 :root{color-scheme:dark;--bg:#101722;--panel:#172436;--line:#31445e;--text:#e7edf6;--muted:#aebbd0;--blue:#93b4e4;--blue2:#263a55}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,Arial,sans-serif}.wrap{max-width:1180px;margin:auto;padding:28px 20px 60px}header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.logo{font-size:23px;font-weight:800;letter-spacing:-1px}.logo span{font-weight:400;font-size:15px}.muted,.hint{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}.auth{max-width:470px;margin:8vh auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:grid;gap:7px;margin:12px 0}.field label{font-size:13px;color:var(--muted)}input,textarea{width:100%;border:1px solid var(--line);border-radius:11px;background:#0e1928;color:var(--text);padding:13px;font:inherit}textarea{min-height:145px;resize:vertical}.btn{border:1px solid #536e94;background:var(--blue2);color:white;border-radius:999px;padding:12px 18px;font-weight:700;cursor:pointer}.btn.primary{background:var(--blue);color:#101722;border-color:var(--blue)}.btn:disabled{opacity:.5;cursor:wait}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.right{margin-left:auto}.hidden{display:none!important}.status{min-height:24px;color:var(--blue);font-size:13px}.usage{font-size:13px;color:var(--muted)}.chatlog{display:grid;gap:12px;max-height:390px;overflow:auto;margin:15px 0}.bubble{padding:13px 15px;border-radius:14px;background:#0f1a29;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.user{border:1px solid #405b7e}.bubble.ai{border:1px solid var(--line)}.bubble strong{display:block;color:var(--blue);font-size:11px;margin-bottom:5px}.preview{width:100%;height:650px;border:1px solid var(--line);border-radius:12px;background:white}.pill{display:inline-block;padding:5px 10px;border:1px solid var(--line);border-radius:99px;color:var(--blue);font-size:12px}.small{font-size:12px;color:var(--muted)}.mode-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.mode-btn{border:1px solid var(--line);border-radius:13px;background:#0f1a29;color:var(--text);padding:15px;text-align:left;cursor:pointer;font:inherit}.mode-btn strong{display:block;margin-bottom:4px}.mode-btn[aria-pressed=true]{border-color:var(--blue);background:#20334c;box-shadow:inset 0 0 0 1px var(--blue)}.mode-btn span{display:block;color:var(--muted);font-size:12px}.mode-help{border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--muted);font-size:13px;margin:12px 0}.audit-output{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;background:#0f1a29;border:1px solid var(--line);border-radius:12px;padding:16px;min-height:180px}.audit-only{display:none!important}@media(max-width:800px){.mode-switch{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.preview{height:500px}.wrap{padding:18px 13px 45px}.panel{padding:16px}header{align-items:flex-start}}
+
+/* Refonte visuelle de l’espace client — palette ivoire, vert profond et terracotta */
+:root{color-scheme:light;--bg:#f4f1ea;--panel:#fffdf9;--line:#dedbd2;--text:#172b2a;--muted:#65756d;--blue:#d77d5d;--blue2:#203936}
+body{background:radial-gradient(ellipse at 85% 0%,#e8e1d5 0,transparent 36%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+.wrap{max-width:1240px;padding:34px 26px 70px}
+header{padding:16px 20px;background:#203936;color:#fff;border-radius:18px;margin-bottom:25px;box-shadow:0 12px 30px #172b2a12}
+.logo{font-size:24px;color:#fff}.logo span{color:#cbd8d0}
+.panel{background:#fffdf9;border:1px solid #e1ddd3;border-radius:20px;padding:26px;box-shadow:0 10px 28px #172b2a0a;color:#172b2a}
+h1,h2,h3{color:#172b2a;letter-spacing:-.5px}
+.muted,.hint,.small,.usage{color:#64736c}
+.field label{color:#43564e;font-weight:600}
+input,textarea{background:#fff;color:#172b2a;border:1px solid #c9d0c8}
+input::placeholder,textarea::placeholder{color:#849087}
+input:focus,textarea:focus{outline:3px solid #d77d5d28;border-color:#bd6b50}
+.btn{background:#203936;color:#fff;border:1px solid #203936;border-radius:999px;transition:transform .18s,background .18s}
+.btn:hover{background:#2b4a43;transform:translateY(-1px)}
+.btn.primary{background:#d77d5d;color:#fff;border-color:#d77d5d}
+.btn.primary:hover{background:#bd6b50}
+.pill{background:#f4eee6;border-color:#d8cfc2;color:#8f4e39;font-weight:700}
+.mode-btn{background:#f8f6f1;border-color:#dedbd2;color:#172b2a;border-radius:16px;padding:18px}
+.mode-btn span{color:#64736c}
+.mode-btn[aria-pressed=true]{background:#e8eee8;border-color:#789286;box-shadow:inset 0 0 0 1px #789286}
+.mode-help{background:#f7f4ed;border-color:#ddd7cb;color:#596a61}
+.chatlog,.audit-output{background:#f7f5ef;border-color:#dedbd2;color:#172b2a}
+.bubble{background:#fff;border-color:#dedbd2;color:#172b2a}
+.bubble.user{background:#edf2ed;border-color:#9daf9f}
+.bubble strong{color:#a65c43}
+.preview{border-color:#d6d1c7;box-shadow:0 8px 22px #172b2a10}
+.status{color:#8f4e39}
+@media(max-width:800px){.wrap{padding:16px 12px 50px}.panel{padding:19px}header{padding:14px;align-items:center}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
