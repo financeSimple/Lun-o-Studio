@@ -159,8 +159,56 @@ input:focus,textarea:focus{
   .chatlog{padding:13px;max-height:520px}
   .bubble{max-width:95%}
 }
+
+/* LunApix — interface sombre */
+:root{color-scheme:dark;--bg:#090d18;--panel:#111827;--line:#273449;--text:#e8eef9;--muted:#9aa9bf;--accent:#8b7cff;--green:#18233a}
+body{background:radial-gradient(ellipse at 82% 0%,#29245a 0,transparent 34%),radial-gradient(ellipse at 0% 40%,#102d40 0,transparent 38%),var(--bg);color:var(--text)}
+header{background:linear-gradient(115deg,#18233a,#25204b);border:1px solid #39415e}
+.logo span{color:#b9c5e0}
+.panel{background:linear-gradient(145deg,#151e30,#101827);border-color:#29364d;color:var(--text);box-shadow:0 14px 35px #0003}
+.field label{color:#c0cce0}
+input,textarea{background:#0b1220;color:var(--text);border-color:#33425b}
+input::placeholder,textarea::placeholder{color:#7788a3}
+input:focus,textarea:focus{outline:3px solid #8b7cff35;border-color:#8b7cff}
+.btn{background:#202d45;color:#eef2ff;border-color:#3b4b68}
+.btn:hover{background:#2b3c5b}
+.btn.primary{background:linear-gradient(110deg,#7465e8,#a15eea);border-color:#8b7cff}
+.btn.primary:hover{background:linear-gradient(110deg,#6253d4,#8c4ed2)}
+.pill{background:#242044;border-color:#514b83;color:#c9c1ff}
+.mode-btn{background:#111b2b;border-color:#2b3a52;color:var(--text)}
+.mode-btn span{color:var(--muted)}
+.mode-btn[aria-pressed=true]{background:#252348;border-color:#8b7cff;box-shadow:inset 0 0 0 1px #8b7cff}
+.mode-help,#aiStatus{background:#151e30;border:1px solid #2d3b55;color:#b8c5dc}
+.chatlog{background:linear-gradient(145deg,#0d1524,#121b2b);border-color:#29364d}
+.bubble.ai{background:#182338;border-color:#2d3c56;color:#e8eef9}
+.bubble.user{background:linear-gradient(120deg,#5145a9,#344e91);border-color:#7167d5}
+.bubble strong{color:#b9aaff}.bubble.user strong{color:#e2dcff}
+.audit-output{background:#0d1524;border-color:#29364d;color:#e8eef9}
+.preview{height:680px;background:white;border-color:#34435e}
+.preview-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.preview-toolbar .btn{padding:9px 13px;font-size:13px}
+.preview-toolbar .btn[aria-pressed=true]{background:#5145a9;border-color:#8b7cff}
+.preview-frame-wrap{display:flex;justify-content:center;align-items:stretch;width:100%;overflow:auto;padding:8px;background:#0b1220;border:1px solid #29364d;border-radius:14px}
+.preview-frame-wrap .preview{width:100%;height:680px;transition:width .2s ease}
+.preview-frame-wrap[data-device="tablet"] .preview{width:768px;max-width:100%;height:850px}
+.preview-frame-wrap[data-device="mobile"] .preview{width:390px;max-width:100%;height:780px}
+.markdown-content{white-space:normal;overflow-wrap:anywhere}
+.markdown-content p{margin:0 0 10px}.markdown-content p:last-child{margin-bottom:0}
+.markdown-content h1,.markdown-content h2,.markdown-content h3{line-height:1.25;margin:16px 0 9px}
+.markdown-content ul,.markdown-content ol{padding-left:22px;margin:8px 0}
+.markdown-content blockquote{margin:10px 0;padding:8px 12px;border-left:3px solid #8b7cff;background:#ffffff08}
+.markdown-content pre{overflow:auto;padding:12px;border-radius:10px;background:#080e19;border:1px solid #34435e}
+.markdown-content code{font-family:ui-monospace,monospace;background:#ffffff12;padding:2px 5px;border-radius:5px}
+.markdown-content pre code{background:transparent;padding:0}
+.markdown-content a{color:#b9aaff;text-decoration:underline}
+.markdown-content table{border-collapse:collapse;display:block;overflow:auto;max-width:100%}
+.markdown-content th,.markdown-content td{border:1px solid #394761;padding:7px 10px}
+@media(max-width:800px){.preview-frame-wrap .preview{height:560px}.preview-frame-wrap[data-device="tablet"] .preview{height:720px}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -286,7 +334,16 @@ input:focus,textarea:focus{
       <p class="muted" id="outputDescription">Ton site apparaîtra ici lorsqu'il sera généré.</p>
 
       <div id="previewBox" class="hidden">
-        <iframe id="preview" class="preview" title="Aperçu du site généré" sandbox="allow-scripts"></iframe>
+        <div class="preview-toolbar" aria-label="Commandes de l’aperçu">
+          <button class="btn device-btn" type="button" data-device="desktop" aria-pressed="true">Ordinateur</button>
+          <button class="btn device-btn" type="button" data-device="tablet" aria-pressed="false">Tablette</button>
+          <button class="btn device-btn" type="button" data-device="mobile" aria-pressed="false">Mobile</button>
+          <button class="btn" type="button" id="refreshPreview">Actualiser</button>
+          <button class="btn" type="button" id="fullscreenPreview">Plein écran</button>
+        </div>
+        <div class="preview-frame-wrap" id="previewFrameWrap" data-device="desktop">
+          <iframe id="preview" class="preview" title="Aperçu du site généré" sandbox="allow-scripts"></iframe>
+        </div>
         <div class="row" style="margin-top:12px">
           <button class="btn primary" id="downloadHtml">Télécharger le HTML</button>
         </div>
@@ -313,6 +370,8 @@ input:focus,textarea:focus{
 </section>
 </div>
 <script>
+
+
 const SUPABASE_URL='https://atvjqafuvtvmdezhkker.supabase.co';
 const SUPABASE_KEY='sb_publishable_2e2QH2diPu0tBUhsLiDs7w_kT5SzzF';
 const API_URL='https://lunapix-api.lunapix.workers.dev';
@@ -320,12 +379,15 @@ const API_URL='https://lunapix-api.lunapix.workers.dev';
 let supabaseClient;
 let currentMode='create';
 let currentProjectId=null;
+let projectIdsByMode={create:null,audit:null,marketing:null};
 let latestHtml='';
 let latestAudit='';
 let latestMarketing='';
 let thinkingTimer=null;
 let thinkingStarted=0;
 let thinkingElement=null;
+let sending=false;
+let appLoading=false;
 
 const $=id=>document.getElementById(id);
 
@@ -343,6 +405,12 @@ function initSupabase(){
   return true;
 }
 
+function renderMarkdown(value){
+  const source=String(value||'');
+  if(window.marked&&window.DOMPurify)return window.DOMPurify.sanitize(window.marked.parse(source));
+  return source.replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char])).replace(/\\n/g,'<br>');
+}
+
 function addBubble(role,message){
   const div=document.createElement('div');
   div.className='bubble '+(role==='user'?'user':'ai');
@@ -351,7 +419,8 @@ function addBubble(role,message){
   strong.textContent=role==='user'?'TOI':'LUNAPIX';
 
   const content=document.createElement('div');
-  content.textContent=message;
+  content.className='markdown-content';
+  content.innerHTML=renderMarkdown(message);
 
   const meta=document.createElement('span');
   meta.className='bubble-meta';
@@ -435,20 +504,34 @@ async function api(path,options={}){
   const session=await getSession();
   if(!session)throw new Error('Ta session a expiré. Reconnecte-toi.');
 
+  const headers={
+    'Authorization':'Bearer '+session.access_token,
+    ...(options.headers||{})
+  };
+
+  if(options.body)headers['Content-Type']='application/json';
+
   const response=await fetch(API_URL+path,{
     ...options,
-    headers:{
-      'Content-Type':'application/json',
-      'Authorization':'Bearer '+session.access_token,
-      ...(options.headers||{})
-    }
+    headers
   });
 
   const data=await response.json().catch(()=>({}));
+
   if(!response.ok){
     throw new Error(data.error||data.message||`Erreur serveur (${response.status})`);
   }
+
   return data;
+}
+
+function formatUsage(usage){
+  if(!usage)return '';
+
+  const today=Number(usage.todayRequests||0);
+  const month=Number(usage.monthRequests||0);
+
+  return `${today} demande(s) aujourd'hui · ${month} ce mois-ci`;
 }
 
 async function authAction(kind){
@@ -465,21 +548,24 @@ async function authAction(kind){
     return;
   }
 
-  status('authStatus','Connexion en cours...');
+  status('authStatus','Opération en cours...');
 
   try{
     if(kind==='signup'){
       const {data,error}=await supabaseClient.auth.signUp({
-        email,password,
+        email,
+        password,
         options:{
           emailRedirectTo:window.location.origin+window.location.pathname
         }
       });
+
       if(error)throw error;
 
       status('authStatus',data.session
         ?'Compte créé. Connexion en cours...'
         :'Compte créé. Consulte tes e-mails pour confirmer ton adresse.');
+
       return;
     }
 
@@ -487,43 +573,61 @@ async function authAction(kind){
       const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
         redirectTo:window.location.origin+window.location.pathname
       });
+
       if(error)throw error;
+
       status('authStatus','Si cette adresse possède un compte, un e-mail de réinitialisation a été envoyé.');
       return;
     }
 
-    const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+    const {error}=await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
     if(error)throw error;
-    await showApp();
+
   }catch(error){
     status('authStatus',error.message||'Une erreur est survenue.');
   }
 }
 
 async function showApp(){
+  if(appLoading)return;
+  appLoading=true;
+
   $('auth').classList.add('hidden');
   $('app').classList.remove('hidden');
 
   try{
     const me=await api('/api/me');
-    status('accountInfo',me.email||'Compte connecté');
-    status('usageInfo',me.plan?`Offre : ${me.plan}`:'Compte connecté');
+
+    const email=me.user?.email||'Compte connecté';
+    const plan=me.plan||'Sans abonnement';
+    const usage=me.usage||{};
+
+    status('accountInfo',email);
+    status('usageInfo',`Offre : ${plan} · ${formatUsage(usage)}`);
+
+    await loadProjects();
+
   }catch(error){
     status('accountInfo','Compte connecté');
     status('usageInfo',error.message);
+  }finally{
+    appLoading=false;
   }
-
-  await loadProjects();
 }
 
 async function loadProjects(){
   try{
     const data=await api('/api/projects');
-    const projects=data.projects||data||[];
+    const projects=data.projects||[];
     const container=$('projectsList');
+
     container.replaceChildren();
 
-    if(!Array.isArray(projects)||projects.length===0){
+    if(!projects.length){
       container.textContent='Aucun projet pour le moment.';
       return;
     }
@@ -533,24 +637,80 @@ async function loadProjects(){
       item.style.cssText='padding:12px 0;border-bottom:1px solid #dedbd2';
 
       const title=document.createElement('strong');
-      title.textContent=project.title||project.name||'Projet sans titre';
+      title.textContent=project.title||'Projet sans titre';
 
       const description=document.createElement('p');
       description.className='small';
-      description.textContent=project.updated_at
-        ?'Mis à jour : '+new Date(project.updated_at).toLocaleDateString('fr-FR')
-        :'Projet LunApix';
 
-      item.append(title,description);
+      const kind={
+        site:'Création de site',
+        audit:'Audit',
+        marketing:'Marketing'
+      }[project.kind]||'Projet';
+
+      description.textContent=kind+' · '+(
+        project.updated_at
+          ?new Date(project.updated_at+'Z').toLocaleDateString('fr-FR')
+          :'Date inconnue'
+      );
+
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='btn';
+      button.textContent='Ouvrir ce projet';
+      button.style.marginTop='5px';
+      button.onclick=()=>loadProject(project.id);
+
+      item.append(title,description,button);
       container.append(item);
     });
+
   }catch(error){
     $('projectsList').textContent='Impossible de charger les projets : '+error.message;
   }
 }
 
+async function loadProject(id){
+  try{
+    status('aiStatus','Ouverture du projet...');
+
+    const data=await api('/api/projects/'+encodeURIComponent(id));
+    const project=data.project;
+
+    if(!project)throw new Error('Projet introuvable.');
+
+    const mode=project.kind==='audit'
+      ?'audit'
+      :project.kind==='marketing'
+        ?'marketing'
+        :'create';
+
+    currentProjectId=project.id;
+    projectIdsByMode[mode]=project.id;
+
+    setMode(mode);
+
+    $('chatlog').replaceChildren();
+    addBubble('ai',`Projet « ${project.title} » ouvert. Tu peux continuer à travailler dessus.`);
+
+    if(mode==='create'&&project.html){
+      setPreview(project.html);
+      $('previewFrameWrap').dataset.device='desktop';
+      document.querySelectorAll('.device-btn').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.device==='desktop')));
+    }
+
+    status('aiStatus','Projet chargé.');
+
+  }catch(error){
+    status('aiStatus','Impossible d’ouvrir ce projet : '+error.message);
+  }
+}
+
 function setMode(mode){
+  if(!['create','audit','marketing'].includes(mode))return;
+
   currentMode=mode;
+  currentProjectId=projectIdsByMode[mode]||null;
 
   document.querySelectorAll('.mode-btn').forEach(button=>{
     button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
@@ -589,10 +749,6 @@ function setMode(mode){
     audit:'Les résultats de ton analyse apparaîtront ici.',
     marketing:'Ton plan marketing apparaîtra ici.'
   }[mode];
-
-  $('previewBox').classList.toggle('hidden',mode!=='create'||!latestHtml);
-  $('auditBox').classList.toggle('hidden',mode!=='audit');
-  $('marketingBox').classList.toggle('hidden',mode!=='marketing');
 }
 
 function setPreview(html){
@@ -606,15 +762,19 @@ function downloadText(filename,content,type='text/plain'){
   const blob=new Blob([content],{type:type+';charset=utf-8'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
+
   a.href=url;
   a.download=filename;
   document.body.append(a);
   a.click();
   a.remove();
+
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
 async function sendMessage(){
+  if(sending)return;
+
   const prompt=$('prompt').value.trim();
 
   if(!prompt){
@@ -629,6 +789,7 @@ async function sendMessage(){
   }
 
   const session=await getSession().catch(()=>null);
+
   if(!session){
     status('aiStatus','Ta session a expiré. Reconnecte-toi.');
     $('app').classList.add('hidden');
@@ -636,25 +797,35 @@ async function sendMessage(){
     return;
   }
 
-  const payload={
-    mode:currentMode,
-    prompt,
-    projectId:currentProjectId
-  };
+  let fullPrompt=prompt;
 
+  // Le Worker ne lit que body.prompt.
+  // On ajoute donc les informations complémentaires directement au message.
   if(currentMode==='audit'){
-    payload.url=$('siteUrl').value.trim();
-    payload.goal=$('auditGoal').value.trim();
+    fullPrompt+=
+      '\n\nURL DU SITE À ANALYSER : '+$('siteUrl').value.trim()+
+      '\nOBJECTIF DE L’AUDIT : '+($('auditGoal').value.trim()||'Non précisé');
   }
 
   if(currentMode==='marketing'){
-    payload.url=$('marketingUrl').value.trim();
-    payload.goal=$('marketingGoal').value.trim();
+    const url=$('marketingUrl').value.trim();
+    const goal=$('marketingGoal').value.trim();
+
+    if(url)fullPrompt+='\n\nURL DU SITE : '+url;
+    if(goal)fullPrompt+='\nOBJECTIF MARKETING : '+goal;
   }
 
+  const payload={
+    mode:currentMode,
+    prompt:fullPrompt,
+    projectId:currentProjectId
+  };
+
   addBubble('user',prompt);
+
   $('prompt').value='';
   $('send').disabled=true;
+  sending=true;
 
   startThinking(currentMode,prompt);
 
@@ -666,35 +837,36 @@ async function sendMessage(){
 
     stopThinking(true);
 
-    const message=data.message||data.reply||'Ta demande a été traitée.';
+    const message=data.message||'Ta demande a été traitée.';
     addBubble('ai',message);
 
     if(data.summary){
       addBubble('ai','RÉCAPITULATIF\n'+data.summary);
     }
 
-    if(data.html){
+    if(data.projectId){
+      currentProjectId=data.projectId;
+      projectIdsByMode[currentMode]=data.projectId;
+    }
+
+    if(currentMode==='create'&&data.html){
       setPreview(data.html);
     }
 
-    if(data.audit||currentMode==='audit'&&data.summary){
-      latestAudit=data.audit||data.summary;
-      $('auditOutput').textContent=latestAudit;
+    if(currentMode==='audit'){
+      latestAudit=message+(data.summary?'\n\nRÉSUMÉ\n'+data.summary:'');
+      $('auditOutput').innerHTML=renderMarkdown(latestAudit);
       $('auditBox').classList.remove('hidden');
     }
 
-    if(data.marketing||currentMode==='marketing'&&data.summary){
-      latestMarketing=data.marketing||data.summary;
-      $('marketingOutput').textContent=latestMarketing;
+    if(currentMode==='marketing'){
+      latestMarketing=message+(data.summary?'\n\nRÉSUMÉ\n'+data.summary:'');
+      $('marketingOutput').innerHTML=renderMarkdown(latestMarketing);
       $('marketingBox').classList.remove('hidden');
     }
 
-    if(data.projectId){
-      currentProjectId=data.projectId;
-    }
-
     if(data.usage){
-      status('usageInfo',`Utilisation : ${JSON.stringify(data.usage)}`);
+      status('usageInfo',`Offre : ${data.plan||'active'} · ${formatUsage(data.usage)}`);
     }
 
     await loadProjects();
@@ -703,15 +875,22 @@ async function sendMessage(){
     stopThinking(false);
     addBubble('ai','Je rencontre un problème : '+error.message);
     status('aiStatus',error.message);
+
   }finally{
     stopThinking(false);
     $('send').disabled=false;
+    sending=false;
     $('prompt').focus();
   }
 }
 
 async function logout(){
-  await supabaseClient.auth.signOut();
+  try{
+    await supabaseClient.auth.signOut();
+  }catch(error){
+    status('authStatus','Erreur de déconnexion : '+error.message);
+  }
+
   $('app').classList.add('hidden');
   $('auth').classList.remove('hidden');
   status('authStatus','Tu es déconnecté.');
@@ -727,17 +906,61 @@ function init(){
   $('send').onclick=sendMessage;
   $('refreshProjects').onclick=loadProjects;
 
+  document.querySelectorAll('.device-btn').forEach(button=>{
+    button.onclick=()=>{
+      const device=button.dataset.device;
+      $('previewFrameWrap').dataset.device=device;
+      document.querySelectorAll('.device-btn').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    };
+  });
+  $('refreshPreview').onclick=()=>{if(latestHtml)$('preview').srcdoc=latestHtml;};
+  $('fullscreenPreview').onclick=async()=>{
+    const target=$('previewFrameWrap');
+    try{
+      if(!document.fullscreenElement)await target.requestFullscreen();
+      else await document.exitFullscreen();
+    }catch(error){status('aiStatus','Le plein écran n’est pas disponible sur ce navigateur.');}
+  };
+
+  $('savePassword').onclick=async()=>{
+    const password=$('newPassword').value;
+
+    if(password.length<8){
+      status('authStatus','Le mot de passe doit contenir au moins 8 caractères.');
+      return;
+    }
+
+    const {error}=await supabaseClient.auth.updateUser({password});
+
+    if(error){
+      status('authStatus',error.message);
+      return;
+    }
+
+    $('resetBox').classList.add('hidden');
+    $('newPassword').value='';
+    status('authStatus','Mot de passe modifié avec succès.');
+  };
+
   $('clearChat').onclick=()=>{
+    currentProjectId=null;
+    projectIdsByMode[currentMode]=null;
+
     $('chatlog').replaceChildren();
     addBubble('ai','Nouvelle conversation ! Explique-moi ce que tu souhaites réaliser.');
-    currentProjectId=null;
+
     latestHtml='';
     latestAudit='';
     latestMarketing='';
+
     $('preview').srcdoc='';
     $('auditOutput').textContent='Ton diagnostic apparaîtra ici.';
     $('marketingOutput').textContent='Ton plan marketing apparaîtra ici.';
+
+    $('previewBox').classList.add('hidden');
+
     setMode(currentMode);
+    status('aiStatus','Nouvelle conversation.');
   };
 
   $('prompt').addEventListener('keydown',event=>{
@@ -752,24 +975,32 @@ function init(){
   });
 
   $('downloadHtml').onclick=()=>{
-    if(latestHtml)downloadText('site-luneo.html',latestHtml,'text/html');
+    if(latestHtml){
+      downloadText('site-luneo.html',latestHtml,'text/html');
+    }
   };
 
   $('downloadAudit').onclick=()=>{
-    if(latestAudit)downloadText('diagnostic-luneo.txt',latestAudit);
+    if(latestAudit){
+      downloadText('diagnostic-luneo.txt',latestAudit);
+    }
   };
 
   $('downloadMarketing').onclick=()=>{
-    if(latestMarketing)downloadText('strategie-marketing-luneo.txt',latestMarketing);
+    if(latestMarketing){
+      downloadText('strategie-marketing-luneo.txt',latestMarketing);
+    }
   };
 
-  supabaseClient.auth.onAuthStateChange(async(event,session)=>{
-    if(session&&(event==='SIGNED_IN'||event==='INITIAL_SESSION'||event==='PASSWORD_RECOVERY')){
-      if(event==='PASSWORD_RECOVERY'){
-        $('resetBox').classList.remove('hidden');
-      }else{
-        await showApp();
-      }
+  supabaseClient.auth.onAuthStateChange((event,session)=>{
+    if(event==='PASSWORD_RECOVERY'){
+      $('resetBox').classList.remove('hidden');
+      return;
+    }
+
+    if(session&&(event==='SIGNED_IN'||event==='INITIAL_SESSION')){
+      // Laisse Supabase terminer son événement avant les autres appels Auth.
+      Promise.resolve().then(()=>showApp());
     }
 
     if(event==='SIGNED_OUT'){
@@ -780,24 +1011,6 @@ function init(){
 
   setMode('create');
 }
-
-$('savePassword').onclick=async()=>{
-  const password=$('newPassword').value;
-  if(password.length<8){
-    status('authStatus','Le mot de passe doit contenir au moins 8 caractères.');
-    return;
-  }
-
-  const {error}=await supabaseClient.auth.updateUser({password});
-  if(error){
-    status('authStatus',error.message);
-    return;
-  }
-
-  $('resetBox').classList.add('hidden');
-  $('newPassword').value='';
-  status('authStatus','Mot de passe modifié avec succès.');
-};
 
 init();
 </script>
