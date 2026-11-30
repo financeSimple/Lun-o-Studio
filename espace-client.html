@@ -1,114 +1,805 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#101722">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#203936">
 <title>Espace client — LunApix</title>
 <style>
-:root{color-scheme:dark;--bg:#101722;--panel:#172436;--line:#31445e;--text:#e7edf6;--muted:#aebbd0;--blue:#93b4e4;--blue2:#263a55}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,Arial,sans-serif}.wrap{max-width:1180px;margin:auto;padding:28px 20px 60px}header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.logo{font-size:23px;font-weight:800;letter-spacing:-1px}.logo span{font-weight:400;font-size:15px}.muted,.hint{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}.auth{max-width:470px;margin:8vh auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:grid;gap:7px;margin:12px 0}.field label{font-size:13px;color:var(--muted)}input,textarea{width:100%;border:1px solid var(--line);border-radius:11px;background:#0e1928;color:var(--text);padding:13px;font:inherit}textarea{min-height:145px;resize:vertical}.btn{border:1px solid #536e94;background:var(--blue2);color:white;border-radius:999px;padding:12px 18px;font-weight:700;cursor:pointer}.btn.primary{background:var(--blue);color:#101722;border-color:var(--blue)}.btn:disabled{opacity:.5;cursor:wait}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.right{margin-left:auto}.hidden{display:none!important}.status{min-height:24px;color:var(--blue);font-size:13px}.usage{font-size:13px;color:var(--muted)}.chatlog{display:grid;gap:12px;max-height:390px;overflow:auto;margin:15px 0}.bubble{padding:13px 15px;border-radius:14px;background:#0f1a29;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.user{border:1px solid #405b7e}.bubble.ai{border:1px solid var(--line)}.bubble strong{display:block;color:var(--blue);font-size:11px;margin-bottom:5px}.preview{width:100%;height:650px;border:1px solid var(--line);border-radius:12px;background:white}.pill{display:inline-block;padding:5px 10px;border:1px solid var(--line);border-radius:99px;color:var(--blue);font-size:12px}.small{font-size:12px;color:var(--muted)}.mode-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.mode-btn{border:1px solid var(--line);border-radius:13px;background:#0f1a29;color:var(--text);padding:15px;text-align:left;cursor:pointer;font:inherit}.mode-btn strong{display:block;margin-bottom:4px}.mode-btn[aria-pressed=true]{border-color:var(--blue);background:#20334c;box-shadow:inset 0 0 0 1px var(--blue)}.mode-btn span{display:block;color:var(--muted);font-size:12px}.mode-help{border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--muted);font-size:13px;margin:12px 0}.audit-output{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;background:#0f1a29;border:1px solid var(--line);border-radius:12px;padding:16px;min-height:180px}.audit-only{display:none!important}@media(max-width:800px){.mode-switch{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.preview{height:500px}.wrap{padding:18px 13px 45px}.panel{padding:16px}header{align-items:flex-start}}
-
-/* Refonte visuelle de l’espace client — palette ivoire, vert profond et terracotta */
-:root{color-scheme:light;--bg:#f4f1ea;--panel:#fffdf9;--line:#dedbd2;--text:#172b2a;--muted:#65756d;--blue:#d77d5d;--blue2:#203936}
-body{background:radial-gradient(ellipse at 85% 0%,#e8e1d5 0,transparent 36%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
-.wrap{max-width:1240px;padding:34px 26px 70px}
-header{padding:16px 20px;background:#203936;color:#fff;border-radius:18px;margin-bottom:25px;box-shadow:0 12px 30px #172b2a12}
-.logo{font-size:24px;color:#fff}.logo span{color:#cbd8d0}
-.panel{background:#fffdf9;border:1px solid #e1ddd3;border-radius:20px;padding:26px;box-shadow:0 10px 28px #172b2a0a;color:#172b2a}
-h1,h2,h3{color:#172b2a;letter-spacing:-.5px}
-.muted,.hint,.small,.usage{color:#64736c}
-.field label{color:#43564e;font-weight:600}
-input,textarea{background:#fff;color:#172b2a;border:1px solid #c9d0c8}
+:root{
+  color-scheme:light;
+  --bg:#f4f1ea;
+  --panel:#fffdf9;
+  --line:#dedbd2;
+  --text:#172b2a;
+  --muted:#65756d;
+  --accent:#d77d5d;
+  --green:#203936;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at 85% 0%,#e8e1d5 0,transparent 36%),var(--bg);
+  color:var(--text);
+  font:15px/1.55 Inter,Arial,sans-serif;
+}
+.wrap{max-width:1240px;margin:auto;padding:34px 26px 70px}
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;padding:16px 20px;background:var(--green);
+  color:white;border-radius:18px;margin-bottom:25px;
+  box-shadow:0 12px 30px #172b2a12;
+}
+.logo{font-size:24px;font-weight:800;letter-spacing:-1px;color:white}
+.logo span{font-weight:400;font-size:15px;color:#cbd8d0}
+.panel{
+  background:var(--panel);border:1px solid #e1ddd3;
+  border-radius:20px;padding:26px;margin-bottom:18px;
+  box-shadow:0 10px 28px #172b2a0a;color:var(--text);
+}
+.auth{max-width:470px;margin:8vh auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:grid;gap:7px;margin:12px 0}
+.field label{font-size:13px;color:#43564e;font-weight:600}
+input,textarea{
+  width:100%;border:1px solid #c9d0c8;border-radius:11px;
+  background:#fff;color:var(--text);padding:13px;font:inherit;
+}
+textarea{min-height:145px;resize:vertical}
 input::placeholder,textarea::placeholder{color:#849087}
-input:focus,textarea:focus{outline:3px solid #d77d5d28;border-color:#bd6b50}
-.btn{background:#203936;color:#fff;border:1px solid #203936;border-radius:999px;transition:transform .18s,background .18s}
+input:focus,textarea:focus{
+  outline:3px solid #d77d5d28;border-color:#bd6b50;
+}
+.btn{
+  background:var(--green);color:white;border:1px solid var(--green);
+  border-radius:999px;padding:12px 18px;font-weight:700;
+  cursor:pointer;transition:transform .18s,background .18s;
+}
 .btn:hover{background:#2b4a43;transform:translateY(-1px)}
-.btn.primary{background:#d77d5d;color:#fff;border-color:#d77d5d}
+.btn.primary{background:var(--accent);color:white;border-color:var(--accent)}
 .btn.primary:hover{background:#bd6b50}
-.pill{background:#f4eee6;border-color:#d8cfc2;color:#8f4e39;font-weight:700}
-.mode-btn{background:#f8f6f1;border-color:#dedbd2;color:#172b2a;border-radius:16px;padding:18px}
-.mode-btn span{color:#64736c}
-.mode-btn[aria-pressed=true]{background:#e8eee8;border-color:#789286;box-shadow:inset 0 0 0 1px #789286}
-.mode-help{background:#f7f4ed;border-color:#ddd7cb;color:#596a61}
-.chatlog,.audit-output{background:#f7f5ef;border-color:#dedbd2;color:#172b2a}
-.bubble{background:#fff;border-color:#dedbd2;color:#172b2a}
-.bubble.user{background:#edf2ed;border-color:#9daf9f}
-.bubble strong{color:#a65c43}
-.preview{border-color:#d6d1c7;box-shadow:0 8px 22px #172b2a10}
-.status{color:#8f4e39}
-@media(max-width:800px){.wrap{padding:16px 12px 50px}.panel{padding:19px}header{padding:14px;align-items:center}}
-
+.btn:disabled{opacity:.5;cursor:wait}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.right{margin-left:auto}
+.hidden{display:none!important}
+.muted,.hint,.small,.usage{color:var(--muted)}
+.status{min-height:24px;color:#8f4e39;font-size:13px}
+.usage{font-size:13px}
+.pill{
+  display:inline-block;padding:5px 10px;border:1px solid #d8cfc2;
+  border-radius:99px;background:#f4eee6;color:#8f4e39;
+  font-size:12px;font-weight:700;
+}
+.mode-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.mode-btn{
+  border:1px solid var(--line);border-radius:16px;
+  background:#f8f6f1;color:var(--text);padding:18px;
+  text-align:left;cursor:pointer;font:inherit;
+}
+.mode-btn strong{display:block;margin-bottom:4px}
+.mode-btn span{display:block;color:var(--muted);font-size:12px}
+.mode-btn[aria-pressed=true]{
+  background:#e8eee8;border-color:#789286;
+  box-shadow:inset 0 0 0 1px #789286;
+}
+.mode-help{
+  border:1px solid #ddd7cb;border-radius:12px;padding:12px;
+  color:#596a61;font-size:13px;margin:12px 0;background:#f7f4ed;
+}
+.chatlog{
+  display:flex;flex-direction:column;gap:18px;
+  max-height:570px;min-height:300px;overflow-y:auto;
+  padding:20px;margin:18px 0;
+  background:linear-gradient(145deg,#f8f6f0,#f1eee6);
+  border:1px solid #e4dfd4;border-radius:20px;
+  scroll-behavior:smooth;
+}
+.bubble{
+  position:relative;width:fit-content;max-width:88%;
+  padding:15px 18px;border-radius:18px;
+  white-space:pre-wrap;overflow-wrap:anywhere;
+  line-height:1.65;font-size:14px;
+  box-shadow:0 5px 16px #172b2a0a;
+  animation:bubbleAppear .25s ease-out;
+}
+.bubble.ai{
+  align-self:flex-start;background:#fff;
+  border:1px solid #e4dfd4;border-bottom-left-radius:5px;
+}
+.bubble.user{
+  align-self:flex-end;background:#203936;color:#fff;
+  border:1px solid #203936;border-bottom-right-radius:5px;
+}
+.bubble strong{
+  display:block;font-size:11px;margin-bottom:7px;
+  letter-spacing:.4px;color:#bd7257;
+}
+.bubble.user strong{color:#d9b8a8}
+.bubble-meta{display:block;margin-top:9px;font-size:10px;opacity:.65}
+.typing-bubble{display:flex;align-items:center;gap:9px}
+.typing-dots{display:inline-flex;gap:4px}
+.typing-dots span{
+  width:6px;height:6px;border-radius:50%;
+  background:#bd7257;animation:typingPulse 1s infinite ease-in-out;
+}
+.typing-dots span:nth-child(2){animation-delay:.15s}
+.typing-dots span:nth-child(3){animation-delay:.3s}
+@keyframes typingPulse{
+  0%,60%,100%{transform:translateY(0);opacity:.45}
+  30%{transform:translateY(-5px);opacity:1}
+}
+@keyframes bubbleAppear{
+  from{opacity:0;transform:translateY(7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+#aiStatus{
+  padding:10px 13px;border-radius:11px;
+  background:#f7f1e9;min-height:40px;line-height:1.5;
+}
+.preview{
+  width:100%;height:650px;border:1px solid #d6d1c7;
+  border-radius:12px;background:white;
+  box-shadow:0 8px 22px #172b2a10;
+}
+.audit-output{
+  white-space:pre-wrap;overflow-wrap:anywhere;
+  line-height:1.65;background:#f7f5ef;
+  border:1px solid #dedbd2;border-radius:12px;
+  padding:16px;min-height:180px;
+}
+@media(max-width:800px){
+  .mode-switch,.grid{grid-template-columns:1fr}
+  .preview{height:500px}
+  .wrap{padding:16px 12px 50px}
+  .panel{padding:19px}
+  header{padding:14px}
+}
+@media(max-width:600px){
+  .chatlog{padding:13px;max-height:520px}
+  .bubble{max-width:95%}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body><div class="wrap">
-<header><div class="logo">LunApix <span>by LUNÉO STUDIO</span></div><a class="btn" href="./index.html">Retour au site</a></header>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">LunApix <span>by LUNÉO STUDIO</span></div>
+  <a class="btn" href="./index.html">Retour au site</a>
+</header>
+
 <section id="auth" class="panel auth">
-  <h1>Ton espace LunApix</h1><p class="muted">Connecte-toi pour retrouver ton assistant et tes projets.</p>
-  <div class="field"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="email" placeholder="toi@exemple.fr"></div>
-  <div class="field"><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="8 caractères minimum"></div>
-  <div class="row"><button class="btn primary" id="login">Se connecter</button><button class="btn" id="signup">Créer un compte</button><button class="btn" id="forgot">Mot de passe oublié</button></div>
-  <div id="resetBox" class="hidden"><div class="field"><label for="newPassword">Nouveau mot de passe</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" placeholder="8 caractères minimum"></div><button class="btn primary" id="savePassword" type="button">Enregistrer le nouveau mot de passe</button></div><p class="small">Un compte seul ne donne pas accès à l'IA : un abonnement actif doit être associé au compte.</p><p id="authStatus" class="status" role="status"></p>
+  <h1>Ton espace LunApix</h1>
+  <p class="muted">Connecte-toi pour retrouver ton assistant et tes projets.</p>
+  <div class="field">
+    <label for="email">Adresse e-mail</label>
+    <input id="email" type="email" autocomplete="email" placeholder="toi@exemple.fr">
+  </div>
+  <div class="field">
+    <label for="password">Mot de passe</label>
+    <input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="8 caractères minimum">
+  </div>
+  <div class="row">
+    <button class="btn primary" id="login">Se connecter</button>
+    <button class="btn" id="signup">Créer un compte</button>
+    <button class="btn" id="forgot">Mot de passe oublié</button>
+  </div>
+  <div id="resetBox" class="hidden">
+    <div class="field">
+      <label for="newPassword">Nouveau mot de passe</label>
+      <input id="newPassword" type="password" minlength="8" autocomplete="new-password">
+    </div>
+    <button class="btn primary" id="savePassword" type="button">Enregistrer le nouveau mot de passe</button>
+  </div>
+  <p class="small">Un compte seul ne donne pas accès à l'IA : un abonnement actif doit être associé au compte.</p>
+  <p id="authStatus" class="status" role="status"></p>
 </section>
 <section id="app" class="hidden">
-  <div class="panel row"><div><h1 style="margin:0">Bonjour, bienvenue chez LUNÉO STUDIO.</h1><p class="muted" style="margin:4px 0">Ton assistant de création web et de développement.</p></div><div class="right"><span id="plan" class="pill">Abonnement</span> <button class="btn" id="logout">Déconnexion</button></div><p id="usage" class="usage" style="width:100%;margin:0"></p></div>
   <div class="panel">
-    <h2>Choisis ton accompagnement</h2>
-    <p class="hint">La création d'un site et l'audit d'un site existant sont deux prestations distinctes. Choisis le bon espace avant d'envoyer ta demande.</p>
-    <div class="mode-switch" role="group" aria-label="Type de prestation">
-      <button class="mode-btn" id="modeCreate" type="button" aria-pressed="true"><strong>＋ Création de site</strong><span>Créer un nouveau site ou modifier ton projet existant.</span></button>
-      <button class="mode-btn" id="modeAudit" type="button" aria-pressed="false"><strong>⌕ Audit & optimisation</strong><span>Améliorer un site déjà existant, sans le recréer.</span></button>
-      <button class="mode-btn" id="modeMarketing" type="button" aria-pressed="false"><strong>↗ Marketing & croissance</strong><span>SEO, contenus, réseaux sociaux et acquisition.</span></button>
+    <div class="row">
+      <div>
+        <span class="pill">ESPACE PERSONNEL</span>
+        <h1>Bonjour, bienvenue chez LunApix.</h1>
+        <p class="muted">Ton assistant IA pour développer ton activité en ligne.</p>
+      </div>
+      <button class="btn right" id="logout">Déconnexion</button>
+    </div>
+    <div class="row">
+      <span class="usage" id="accountInfo">Chargement du compte...</span>
+      <span class="usage right" id="usageInfo"></span>
     </div>
   </div>
+
+  <div class="panel">
+    <h2>Que souhaites-tu faire aujourd'hui ?</h2>
+    <p class="muted">Choisis ton objectif. LunApix adaptera ses réponses à ton projet.</p>
+
+    <div class="mode-switch">
+      <button class="mode-btn" data-mode="create" aria-pressed="true">
+        <strong>Création de site</strong>
+        <span>Créer ou modifier un site web.</span>
+      </button>
+      <button class="mode-btn" data-mode="audit" aria-pressed="false">
+        <strong>Audit & optimisation</strong>
+        <span>Analyser un site et identifier ses points faibles.</span>
+      </button>
+      <button class="mode-btn" data-mode="marketing" aria-pressed="false">
+        <strong>Marketing & croissance</strong>
+        <span>Développer ta visibilité et tes ventes.</span>
+      </button>
+    </div>
+
+    <div class="mode-help" id="modeHelp">
+      Explique-moi ton idée, même si elle n'est pas encore précise. Nous allons construire ton projet ensemble.
+    </div>
+
+    <div id="auditFields" class="hidden">
+      <div class="field">
+        <label for="siteUrl">Adresse du site à analyser</label>
+        <input id="siteUrl" type="url" placeholder="https://monsite.fr">
+      </div>
+      <div class="field">
+        <label for="auditGoal">Ton objectif</label>
+        <input id="auditGoal" placeholder="Ex : améliorer le référencement et la vitesse">
+      </div>
+    </div>
+
+    <div id="marketingFields" class="hidden">
+      <div class="field">
+        <label for="marketingUrl">Adresse de ton site (facultatif)</label>
+        <input id="marketingUrl" type="url" placeholder="https://monsite.fr">
+      </div>
+      <div class="field">
+        <label for="marketingGoal">Ton objectif marketing</label>
+        <input id="marketingGoal" placeholder="Ex : attirer plus de clients">
+      </div>
+    </div>
+
+    <div class="chatlog" id="chatlog" aria-live="polite">
+      <div class="bubble ai">
+        <strong>LUNAPIX</strong>
+        Salut ! Je suis LunApix, ton assistant de projet.
+        Dis-moi ce que tu souhaites réaliser. Je vais t'aider étape par étape, sans te bombarder de questions.
+      </div>
+    </div>
+
+    <div class="row">
+      <span class="pill" id="responseEstimate">Réponse rapide</span>
+      <span class="small right" id="aiStatus" role="status">Prêt à discuter.</span>
+    </div>
+
+    <div class="field">
+      <label for="prompt">Ton message</label>
+      <textarea id="prompt" placeholder="Explique-moi ton idée, pose-moi une question ou décris ce que tu souhaites modifier..."></textarea>
+    </div>
+
+    <div class="row">
+      <button class="btn primary" id="send">Envoyer à LunApix</button>
+      <button class="btn" id="clearChat">Nouvelle conversation</button>
+    </div>
+  </div>
+
   <div class="grid">
     <div class="panel">
-      <h2 id="workspaceTitle">Création de site avec LunApix</h2><p class="hint" id="workspaceIntro">Décris ton activité, tes clients, ton style et les pages souhaitées. LunApix prépare un site HTML complet à prévisualiser et télécharger.</p>
-      <div id="auditFields" class="hidden">
-        <div class="field"><label for="auditUrl">Adresse du site existant</label><input id="auditUrl" type="url" placeholder="https://www.monsite.fr"></div>
-        <div class="field"><label for="auditEvidence">Rapport PageSpeed, scores ou éléments à analyser</label><textarea id="auditEvidence" maxlength="10000" placeholder="Colle ici ton rapport PageSpeed Insights, tes scores mobile/ordinateur, des erreurs, ou des extraits HTML/CSS."></textarea><input id="auditFile" type="file" accept=".txt,.json,.html,.htm,.css,.js,.csv,text/plain,application/json,text/html,text/css"></div>
-        <div class="mode-help">Important : LunApix ne visite pas automatiquement le site à partir de son URL dans cette version. Pour un diagnostic fiable, colle ici le rapport PageSpeed ou les éléments techniques à analyser. L'audit ne crée pas de nouveau site et ne modifie pas le site en ligne.</div>
+      <h2 id="outputTitle">Aperçu de ton projet</h2>
+      <p class="muted" id="outputDescription">Ton site apparaîtra ici lorsqu'il sera généré.</p>
+
+      <div id="previewBox" class="hidden">
+        <iframe id="preview" class="preview" title="Aperçu du site généré" sandbox="allow-scripts"></iframe>
+        <div class="row" style="margin-top:12px">
+          <button class="btn primary" id="downloadHtml">Télécharger le HTML</button>
+        </div>
       </div>
-      <div id="chatlog" class="chatlog" aria-live="polite"><div class="bubble ai"><strong>LunApix</strong>Bienvenue ! Choisis d'abord Création de site ou Audit & optimisation pour obtenir une réponse adaptée à ton besoin.</div></div>
-      <div class="field"><label for="prompt" id="promptLabel">Décris le site que tu veux créer</label><textarea id="prompt" maxlength="12000" placeholder="Ex. Crée un site élégant pour mon salon de coiffure, avec tarifs, galerie et prise de rendez-vous…"></textarea></div>
-      <div class="row"><button class="btn primary" id="send">Lancer la création</button><span class="small">Le niveau d'explication dépend de ton abonnement.</span></div><p id="aiStatus" class="status" role="status"></p>
+
+      <div id="auditBox" class="hidden">
+        <div id="auditOutput" class="audit-output">Ton diagnostic apparaîtra ici.</div>
+        <button class="btn primary" id="downloadAudit" style="margin-top:12px">Télécharger le diagnostic</button>
+      </div>
+
+      <div id="marketingBox" class="hidden">
+        <div id="marketingOutput" class="audit-output">Ton plan marketing apparaîtra ici.</div>
+        <button class="btn primary" id="downloadMarketing" style="margin-top:12px">Télécharger le plan</button>
+      </div>
     </div>
+
     <div class="panel">
-      <div id="sitePreviewPanel"><div class="row"><h2 style="margin:0">Aperçu du site créé</h2><button class="btn right" id="download" disabled>Télécharger HTML</button></div>
-      <p class="hint">Cette zone est réservée aux sites créés ou modifiés. Un audit ne remplace jamais ton site.</p>
-      <iframe id="preview" class="preview" title="Aperçu du site généré" sandbox="allow-forms allow-scripts"></iframe>
-      <p id="projectTitle" class="small">Aucun site généré pour le moment.</p></div>
-      <div id="auditResultPanel" class="hidden"><div class="row"><h2>Résultat de l'audit</h2><button class="btn right" id="downloadAudit" type="button" disabled>Exporter le diagnostic</button></div><p class="hint">Diagnostic et recommandations sur le site existant. Aucun nouveau site n'est généré dans ce mode.</p><div id="auditOutput" class="audit-output">Ton diagnostic apparaîtra ici.</div></div>
-      <div id="marketingResultPanel" class="hidden"><h2>Plan marketing & croissance</h2><p class="hint">Stratégie, SEO, contenus et acquisition. Aucune campagne n'est lancée automatiquement.</p><div id="marketingOutput" class="audit-output">Tes recommandations apparaîtront ici.</div><button class="btn" id="downloadMarketing" type="button" disabled>Exporter le plan</button></div>
+      <h2>Mes projets</h2>
+      <p class="muted">Retrouve les projets associés à ton compte.</p>
+      <div id="projectsList" class="muted">Chargement des projets...</div>
+      <button class="btn" id="refreshProjects" style="margin-top:12px">Actualiser</button>
     </div>
   </div>
 </section>
-<div class="panel"><div class="row"><div><h2 style="margin:0">Mes projets récents</h2><p class="small">Retrouve tes sites, audits et plans marketing enregistrés.</p></div><button class="btn right" id="reloadProjects" type="button">Actualiser</button></div><div id="projectList" class="small">Tes projets apparaîtront ici après ta première demande.</div></div>
-<p class="small">LunApix applique une protection anti-abus automatique, sans compteur mensuel fixe de demandes. Les capacités du moteur IA restent soumises à l'allocation du fournisseur. Ne transmets jamais de mots de passe, données bancaires ou clés privées à l'assistant.</p>
 </div>
 <script>
-// Configuration publique uniquement : aucun secret fournisseur dans le navigateur.
 const SUPABASE_URL='https://atvjqafuvtvmdezhkker.supabase.co';
-const SUPABASE_ANON_KEY='sb_publishable_2e2QH2diPu0tBUhsLiDs7w_k5T5SzzF';
-const LUNEO_API_URL='https://lunapix-api.lunapix.workers.dev';
-const ready=!SUPABASE_URL.includes('REMPLACER')&&!SUPABASE_ANON_KEY.includes('REMPLACER')&&!LUNEO_API_URL.includes('REMPLACER');
-let supabaseClient,currentProjectId=null,currentAuditId=null,currentMarketingId=null,latestHtml='',latestAudit='',latestMarketing='',currentMode='create';
-const $=id=>document.getElementById(id);function status(id,text){$(id).textContent=text;}function initSupabase(){if(!supabaseClient){supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);supabaseClient.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY')$('resetBox').classList.remove('hidden');});}}
-function addBubble(role,text){const div=document.createElement('div');div.className='bubble '+(role==='user'?'user':'ai');const strong=document.createElement('strong');strong.textContent=role==='user'?'TOI':'LunApix';div.append(strong,document.createTextNode(text));$('chatlog').append(div);$('chatlog').scrollTop=$('chatlog').scrollHeight;}
-async function getSession(){const {data:{session}}=await supabaseClient.auth.getSession();return session;}
-async function api(path,options={}){const session=await getSession();if(!session)throw Error('Ta session a expiré. Reconnecte-toi.');const r=await fetch(LUNEO_API_URL+path,{...options,headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token,...(options.headers||{})}});const d=await r.json();if(!r.ok)throw Error(d.error||'Erreur du service LunApix.');return d;}
-async function loadProjects(){try{const d=await api('/api/projects'),list=$('projectList');list.replaceChildren();if(!d.projects.length){list.textContent='Aucun projet pour le moment.';return;}for(const p of d.projects){const row=document.createElement('div');row.className='row';row.style.cssText='padding:9px 0;border-bottom:1px solid var(--line)';const label=document.createElement('span');label.textContent=(p.kind==='audit'?'Audit · ':p.kind==='marketing'?'Marketing · ':'Site · ')+p.title;label.style.flex='1';const date=document.createElement('span');date.textContent=new Date(p.updated_at+'Z').toLocaleDateString('fr-FR');date.className='small';const open=document.createElement('button');open.className='btn';open.textContent='Ouvrir';open.onclick=async()=>{try{const r=await api('/api/projects/'+p.id),project=r.project;if(project.kind==='site'){currentProjectId=project.id;latestHtml=project.html||'';setMode('create');$('preview').srcdoc=latestHtml;$('download').disabled=!latestHtml;$('projectTitle').textContent=project.title+' · Projet restauré';}else if(project.kind==='audit'){currentAuditId=project.id;setMode('audit');$('auditOutput').textContent='Historique chargé. Envoie une nouvelle demande pour poursuivre cet audit.';}else{currentMarketingId=project.id;setMode('marketing');$('marketingOutput').textContent='Historique chargé. Envoie une nouvelle demande pour poursuivre ce plan.';}status('aiStatus','Projet chargé.');}catch(e){status('aiStatus',e.message);}};row.append(label,date,open);list.append(row);}}catch(e){$('projectList').textContent=e.message;}}
-async function refresh(){const session=await getSession();if(!session){$('auth').classList.remove('hidden');$('app').classList.add('hidden');return;}const r=await fetch(LUNEO_API_URL+'/api/me',{headers:{Authorization:'Bearer '+session.access_token}}),d=await r.json();if(!r.ok){status('authStatus',d.error||'Accès impossible.');return;}$('auth').classList.add('hidden');$('app').classList.remove('hidden');if(d.admin&&!document.getElementById('adminLink')){const a=document.createElement('a');a.id='adminLink';a.className='btn';a.href='./admin.html';a.textContent='Administration';document.querySelector('header').append(a);}$('plan').textContent=d.admin?'ADMIN · TEST GRATUIT':d.plan.toUpperCase();$('usage').textContent=`Utilisation ce mois-ci : ${d.usage.monthRequests} demandes · Aujourd'hui : ${d.usage.todayRequests}. Protection anti-abus automatique, sans quota mensuel fixe.`;await loadProjects();}
-async function authAction(kind){if(!ready){status('authStatus','Configuration nécessaire : renseigne Supabase URL, clé publique et URL du Worker.');return;}const email=$('email').value.trim(),password=$('password').value;if(!email||password.length<8){status('authStatus','Entre un e-mail valide et un mot de passe de 8 caractères minimum.');return;}initSupabase();status('authStatus','Connexion…');const result=kind==='login'?await supabaseClient.auth.signInWithPassword({email,password}):await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin+window.location.pathname}});if(result.error){status('authStatus',result.error.message);return;}if(kind==='signup'&&!result.data.session){status('authStatus','Compte créé. Confirme ton adresse e-mail, puis connecte-toi.');return;}status('authStatus','');await refresh();}
-$('login').onclick=()=>authAction('login');$('signup').onclick=()=>authAction('signup');
-$('forgot').onclick=async()=>{if(!ready){status('authStatus','Configure d’abord Supabase.');return;}const email=$('email').value.trim();if(!email){status('authStatus','Entre ton adresse e-mail pour recevoir le lien.');return;}initSupabase();const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});status('authStatus',error?error.message:'Si cette adresse possède un compte, un e-mail de réinitialisation va être envoyé.');};
-$('savePassword').onclick=async()=>{const password=$('newPassword').value;if(password.length<8){status('authStatus','Le mot de passe doit contenir au moins 8 caractères.');return;}const {error}=await supabaseClient.auth.updateUser({password});if(error){status('authStatus',error.message);return;}$('resetBox').classList.add('hidden');$('newPassword').value='';status('authStatus','Mot de passe mis à jour. Tu peux te reconnecter.');};
-$('logout').onclick=async()=>{await supabaseClient.auth.signOut();$('auth').classList.remove('hidden');$('app').classList.add('hidden');};
-function setMode(mode){currentMode=mode;const audit=mode==='audit',marketing=mode==='marketing';$('modeCreate').setAttribute('aria-pressed',String(mode==='create'));$('modeAudit').setAttribute('aria-pressed',String(audit));$('modeMarketing').setAttribute('aria-pressed',String(marketing));$('workspaceTitle').textContent=audit?'Audit & optimisation':marketing?'Marketing & croissance':'Création de site';$('workspaceIntro').textContent=audit?'Améliore un site existant à partir de son rapport PageSpeed, de ses scores et de ses éléments techniques. Aucun nouveau site ne sera généré.':marketing?'Construis une stratégie pour attirer des visiteurs et des clients : SEO, réseaux sociaux, contenu, publicité et conversion. Les campagnes ne sont pas publiées automatiquement.':'Décris ton activité, tes clients, ton style et les pages souhaitées. LunApix prépare un site HTML complet à prévisualiser et télécharger.';$('auditFields').classList.toggle('hidden',!audit);$('sitePreviewPanel').classList.toggle('hidden',mode!=='create');$('auditResultPanel').classList.toggle('hidden',!audit);$('marketingResultPanel').classList.toggle('hidden',!marketing);$('promptLabel').textContent=audit?'Quels problèmes veux-tu résoudre ?':marketing?'Quel est ton objectif marketing ?':'Décris le site que tu veux créer';$('prompt').placeholder=audit?'Ex. Mon site est lent sur mobile, mon score Performance est de 48…':marketing?'Ex. Je lance un salon de coiffure à Grenoble. Prépare une stratégie Instagram et SEO locale sur 30 jours…':'Ex. Crée un site élégant pour mon salon de coiffure, avec tarifs, galerie et prise de rendez-vous…';$('send').textContent=audit?'Analyser mon site':marketing?'Préparer ma stratégie':'Lancer la création';status('aiStatus','');}
-$('modeCreate').onclick=()=>setMode('create');$('modeAudit').onclick=()=>setMode('audit');$('modeMarketing').onclick=()=>setMode('marketing');$('reloadProjects').onclick=loadProjects;
-$('auditFile').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;if(file.size>500000){status('aiStatus','Fichier trop volumineux (maximum 500 Ko).');e.target.value='';return;}try{$('auditEvidence').value+='\n\n--- Fichier : '+file.name+' ---\n'+(await file.text()).slice(0,10000);status('aiStatus','Fichier ajouté aux éléments de l’audit.');}catch{status('aiStatus','Impossible de lire ce fichier.');}};
-$('send').onclick=async()=>{let prompt=$('prompt').value.trim();if(!prompt){status('aiStatus','Décris ta demande avant de continuer.');return;}if(currentMode==='audit'){const siteUrl=$('auditUrl').value.trim(),evidence=$('auditEvidence').value.trim();if(!siteUrl&&!evidence){status('aiStatus','Ajoute l’adresse de ton site ou des éléments techniques à analyser.');return;}prompt='MISSION : AUDIT ET OPTIMISATION D’UN SITE EXISTANT\nURL communiquée : '+(siteUrl||'Non fournie')+'\nÉLÉMENTS FOURNIS :\n'+(evidence||'Aucun rapport technique fourni.')+'\n\nOBJECTIF :\n'+prompt;}const session=await getSession();if(!session){status('aiStatus','Session expirée, reconnecte-toi.');return;}$('send').disabled=true;status('aiStatus',currentMode==='audit'?'Analyse des éléments fournis…':currentMode==='marketing'?'Préparation de ta stratégie…':'Création de ton site…');addBubble('user',prompt);$('prompt').value='';try{const projectId=currentMode==='create'?currentProjectId:currentMode==='audit'?currentAuditId:currentMarketingId;const r=await fetch(LUNEO_API_URL+'/api/ai',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},body:JSON.stringify({mode:currentMode,prompt,projectId})}),d=await r.json();if(!r.ok)throw Error(d.error||'Erreur du service IA.');if(currentMode==='create')currentProjectId=d.projectId;else if(currentMode==='audit')currentAuditId=d.projectId;else currentMarketingId=d.projectId;const full=d.message+(d.summary?'\n\n'+d.summary:'');addBubble('ai',full);if(currentMode==='audit'){latestAudit=full;$('auditOutput').textContent=full;$('downloadAudit').disabled=false;}else if(currentMode==='marketing'){latestMarketing=full;$('marketingOutput').textContent=full;$('downloadMarketing').disabled=false;}else if(d.html){latestHtml=d.html;$('preview').srcdoc=latestHtml;$('download').disabled=false;$('projectTitle').textContent='Projet : '+d.title+' · Code généré et enregistré.';}$('usage').textContent=`Utilisation ce mois-ci : ${d.usage.monthRequests} demandes · Aujourd'hui : ${d.usage.todayRequests}. Protection anti-abus automatique.`;status('aiStatus',currentMode==='audit'?'Diagnostic terminé.':currentMode==='marketing'?'Plan marketing prêt.':'Création terminée.');await loadProjects();}catch(e){status('aiStatus',e.message);}finally{$('send').disabled=false;}};
-function downloadText(content,name,type='text/plain'){if(!content)return;const blob=new Blob([content],{type:type+';charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-$('download').onclick=()=>downloadText(latestHtml,'site-client.html','text/html');$('downloadAudit').onclick=()=>downloadText(latestAudit,'diagnostic-lunapix.txt');$('downloadMarketing').onclick=()=>downloadText(latestMarketing,'plan-marketing-lunapix.txt');
-(async()=>{if(!ready){status('authStatus','Prototype non configuré. Ajoute les paramètres Supabase et Worker dans CONFIGURATION en bas de ce fichier.');return;}initSupabase();await refresh();})();
-</script></body></html>
+const SUPABASE_KEY='sb_publishable_2e2QH2diPu0tBUhsLiDs7w_kT5SzzF';
+const API_URL='https://lunapix-api.lunapix.workers.dev';
 
+let supabaseClient;
+let currentMode='create';
+let currentProjectId=null;
+let latestHtml='';
+let latestAudit='';
+let latestMarketing='';
+let thinkingTimer=null;
+let thinkingStarted=0;
+let thinkingElement=null;
+
+const $=id=>document.getElementById(id);
+
+function status(id,message){
+  const element=$(id);
+  if(element)element.textContent=message;
+}
+
+function initSupabase(){
+  if(!window.supabase){
+    status('authStatus','Impossible de charger Supabase.');
+    return false;
+  }
+  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  return true;
+}
+
+function addBubble(role,message){
+  const div=document.createElement('div');
+  div.className='bubble '+(role==='user'?'user':'ai');
+
+  const strong=document.createElement('strong');
+  strong.textContent=role==='user'?'TOI':'LUNAPIX';
+
+  const content=document.createElement('div');
+  content.textContent=message;
+
+  const meta=document.createElement('span');
+  meta.className='bubble-meta';
+  meta.textContent=new Date().toLocaleTimeString('fr-FR',{
+    hour:'2-digit',minute:'2-digit'
+  });
+
+  div.append(strong,content,meta);
+  $('chatlog').append(div);
+  $('chatlog').scrollTop=$('chatlog').scrollHeight;
+  return div;
+}
+
+function estimateResponse(mode,prompt){
+  if(mode==='audit')return 'Estimation indicative : 15 à 35 secondes';
+  if(mode==='marketing')return 'Estimation indicative : 10 à 30 secondes';
+
+  const words=prompt.trim().split(/\s+/).length;
+  if(/génère|crée|construis|code|site complet|html/i.test(prompt)||words>100){
+    return 'Estimation indicative : 30 à 90 secondes';
+  }
+  return 'Estimation indicative : 5 à 15 secondes';
+}
+
+function startThinking(mode,prompt){
+  stopThinking(false);
+  thinkingStarted=Date.now();
+
+  const bubble=document.createElement('div');
+  bubble.className='bubble ai';
+  bubble.innerHTML=`
+    <strong>LUNAPIX</strong>
+    <div class="typing-bubble">
+      <span>Je réfléchis à ta demande</span>
+      <span class="typing-dots">
+        <span></span><span></span><span></span>
+      </span>
+    </div>
+    <span class="bubble-meta">Préparation de la réponse...</span>
+  `;
+
+  $('chatlog').append(bubble);
+  $('chatlog').scrollTop=$('chatlog').scrollHeight;
+  thinkingElement=bubble;
+
+  $('responseEstimate').textContent=estimateResponse(mode,prompt);
+  status('aiStatus','LunApix prépare ta réponse...');
+
+  thinkingTimer=setInterval(()=>{
+    const seconds=Math.floor((Date.now()-thinkingStarted)/1000);
+    status('aiStatus',`LunApix réfléchit depuis ${seconds} seconde${seconds>1?'s':''}...`);
+  },1000);
+}
+
+function stopThinking(showDuration=true){
+  if(thinkingTimer){
+    clearInterval(thinkingTimer);
+    thinkingTimer=null;
+  }
+
+  if(thinkingElement){
+    thinkingElement.remove();
+    thinkingElement=null;
+  }
+
+  if(showDuration&&thinkingStarted){
+    const seconds=((Date.now()-thinkingStarted)/1000).toFixed(1);
+    status('aiStatus',`Réponse reçue en ${seconds} seconde${Number(seconds)>1?'s':''}.`);
+  }
+
+  thinkingStarted=0;
+}
+
+async function getSession(){
+  const {data,error}=await supabaseClient.auth.getSession();
+  if(error)throw error;
+  return data.session;
+}
+
+async function api(path,options={}){
+  const session=await getSession();
+  if(!session)throw new Error('Ta session a expiré. Reconnecte-toi.');
+
+  const response=await fetch(API_URL+path,{
+    ...options,
+    headers:{
+      'Content-Type':'application/json',
+      'Authorization':'Bearer '+session.access_token,
+      ...(options.headers||{})
+    }
+  });
+
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok){
+    throw new Error(data.error||data.message||`Erreur serveur (${response.status})`);
+  }
+  return data;
+}
+
+async function authAction(kind){
+  const email=$('email').value.trim();
+  const password=$('password').value;
+
+  if(!email){
+    status('authStatus','Entre ton adresse e-mail.');
+    return;
+  }
+
+  if(kind!=='forgot'&&password.length<8){
+    status('authStatus','Le mot de passe doit contenir au moins 8 caractères.');
+    return;
+  }
+
+  status('authStatus','Connexion en cours...');
+
+  try{
+    if(kind==='signup'){
+      const {data,error}=await supabaseClient.auth.signUp({
+        email,password,
+        options:{
+          emailRedirectTo:window.location.origin+window.location.pathname
+        }
+      });
+      if(error)throw error;
+
+      status('authStatus',data.session
+        ?'Compte créé. Connexion en cours...'
+        :'Compte créé. Consulte tes e-mails pour confirmer ton adresse.');
+      return;
+    }
+
+    if(kind==='forgot'){
+      const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
+        redirectTo:window.location.origin+window.location.pathname
+      });
+      if(error)throw error;
+      status('authStatus','Si cette adresse possède un compte, un e-mail de réinitialisation a été envoyé.');
+      return;
+    }
+
+    const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+    if(error)throw error;
+    await showApp();
+  }catch(error){
+    status('authStatus',error.message||'Une erreur est survenue.');
+  }
+}
+
+async function showApp(){
+  $('auth').classList.add('hidden');
+  $('app').classList.remove('hidden');
+
+  try{
+    const me=await api('/api/me');
+    status('accountInfo',me.email||'Compte connecté');
+    status('usageInfo',me.plan?`Offre : ${me.plan}`:'Compte connecté');
+  }catch(error){
+    status('accountInfo','Compte connecté');
+    status('usageInfo',error.message);
+  }
+
+  await loadProjects();
+}
+
+async function loadProjects(){
+  try{
+    const data=await api('/api/projects');
+    const projects=data.projects||data||[];
+    const container=$('projectsList');
+    container.replaceChildren();
+
+    if(!Array.isArray(projects)||projects.length===0){
+      container.textContent='Aucun projet pour le moment.';
+      return;
+    }
+
+    projects.forEach(project=>{
+      const item=document.createElement('div');
+      item.style.cssText='padding:12px 0;border-bottom:1px solid #dedbd2';
+
+      const title=document.createElement('strong');
+      title.textContent=project.title||project.name||'Projet sans titre';
+
+      const description=document.createElement('p');
+      description.className='small';
+      description.textContent=project.updated_at
+        ?'Mis à jour : '+new Date(project.updated_at).toLocaleDateString('fr-FR')
+        :'Projet LunApix';
+
+      item.append(title,description);
+      container.append(item);
+    });
+  }catch(error){
+    $('projectsList').textContent='Impossible de charger les projets : '+error.message;
+  }
+}
+
+function setMode(mode){
+  currentMode=mode;
+
+  document.querySelectorAll('.mode-btn').forEach(button=>{
+    button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
+  });
+
+  $('auditFields').classList.toggle('hidden',mode!=='audit');
+  $('marketingFields').classList.toggle('hidden',mode!=='marketing');
+
+  $('previewBox').classList.toggle('hidden',mode!=='create'||!latestHtml);
+  $('auditBox').classList.toggle('hidden',mode!=='audit');
+  $('marketingBox').classList.toggle('hidden',mode!=='marketing');
+
+  const help={
+    create:'Explique-moi ton idée, même si elle n’est pas encore précise. Nous allons construire ton projet ensemble.',
+    audit:'Indique l’adresse de ton site. Je pourrai t’aider à identifier les problèmes et les améliorations possibles.',
+    marketing:'Présente-moi ton activité et ton objectif. Nous allons élaborer une stratégie adaptée.'
+  };
+
+  const placeholders={
+    create:'Ex : Je veux créer une boutique en ligne pour vendre des vêtements...',
+    audit:'Ex : Analyse mon site et dis-moi ce qui doit être amélioré...',
+    marketing:'Ex : Je veux attirer davantage de clients grâce à Instagram et Google...'
+  };
+
+  $('modeHelp').textContent=help[mode];
+  $('prompt').placeholder=placeholders[mode];
+
+  $('outputTitle').textContent={
+    create:'Aperçu de ton projet',
+    audit:'Diagnostic de ton site',
+    marketing:'Stratégie marketing'
+  }[mode];
+
+  $('outputDescription').textContent={
+    create:'Ton site apparaîtra ici lorsqu’il sera généré.',
+    audit:'Les résultats de ton analyse apparaîtront ici.',
+    marketing:'Ton plan marketing apparaîtra ici.'
+  }[mode];
+
+  $('previewBox').classList.toggle('hidden',mode!=='create'||!latestHtml);
+  $('auditBox').classList.toggle('hidden',mode!=='audit');
+  $('marketingBox').classList.toggle('hidden',mode!=='marketing');
+}
+
+function setPreview(html){
+  latestHtml=html;
+  $('preview').srcdoc=html;
+  $('previewBox').classList.remove('hidden');
+  $('outputDescription').textContent='Aperçu généré par LunApix.';
+}
+
+function downloadText(filename,content,type='text/plain'){
+  const blob=new Blob([content],{type:type+';charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=filename;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+async function sendMessage(){
+  const prompt=$('prompt').value.trim();
+
+  if(!prompt){
+    status('aiStatus','Écris un message avant de l’envoyer.');
+    return;
+  }
+
+  if(currentMode==='audit'&&!$('siteUrl').value.trim()){
+    status('aiStatus','Indique l’adresse du site à analyser.');
+    $('siteUrl').focus();
+    return;
+  }
+
+  const session=await getSession().catch(()=>null);
+  if(!session){
+    status('aiStatus','Ta session a expiré. Reconnecte-toi.');
+    $('app').classList.add('hidden');
+    $('auth').classList.remove('hidden');
+    return;
+  }
+
+  const payload={
+    mode:currentMode,
+    prompt,
+    projectId:currentProjectId
+  };
+
+  if(currentMode==='audit'){
+    payload.url=$('siteUrl').value.trim();
+    payload.goal=$('auditGoal').value.trim();
+  }
+
+  if(currentMode==='marketing'){
+    payload.url=$('marketingUrl').value.trim();
+    payload.goal=$('marketingGoal').value.trim();
+  }
+
+  addBubble('user',prompt);
+  $('prompt').value='';
+  $('send').disabled=true;
+
+  startThinking(currentMode,prompt);
+
+  try{
+    const data=await api('/api/ai',{
+      method:'POST',
+      body:JSON.stringify(payload)
+    });
+
+    stopThinking(true);
+
+    const message=data.message||data.reply||'Ta demande a été traitée.';
+    addBubble('ai',message);
+
+    if(data.summary){
+      addBubble('ai','RÉCAPITULATIF\n'+data.summary);
+    }
+
+    if(data.html){
+      setPreview(data.html);
+    }
+
+    if(data.audit||currentMode==='audit'&&data.summary){
+      latestAudit=data.audit||data.summary;
+      $('auditOutput').textContent=latestAudit;
+      $('auditBox').classList.remove('hidden');
+    }
+
+    if(data.marketing||currentMode==='marketing'&&data.summary){
+      latestMarketing=data.marketing||data.summary;
+      $('marketingOutput').textContent=latestMarketing;
+      $('marketingBox').classList.remove('hidden');
+    }
+
+    if(data.projectId){
+      currentProjectId=data.projectId;
+    }
+
+    if(data.usage){
+      status('usageInfo',`Utilisation : ${JSON.stringify(data.usage)}`);
+    }
+
+    await loadProjects();
+
+  }catch(error){
+    stopThinking(false);
+    addBubble('ai','Je rencontre un problème : '+error.message);
+    status('aiStatus',error.message);
+  }finally{
+    stopThinking(false);
+    $('send').disabled=false;
+    $('prompt').focus();
+  }
+}
+
+async function logout(){
+  await supabaseClient.auth.signOut();
+  $('app').classList.add('hidden');
+  $('auth').classList.remove('hidden');
+  status('authStatus','Tu es déconnecté.');
+}
+
+function init(){
+  if(!initSupabase())return;
+
+  $('login').onclick=()=>authAction('login');
+  $('signup').onclick=()=>authAction('signup');
+  $('forgot').onclick=()=>authAction('forgot');
+  $('logout').onclick=logout;
+  $('send').onclick=sendMessage;
+  $('refreshProjects').onclick=loadProjects;
+
+  $('clearChat').onclick=()=>{
+    $('chatlog').replaceChildren();
+    addBubble('ai','Nouvelle conversation ! Explique-moi ce que tu souhaites réaliser.');
+    currentProjectId=null;
+    latestHtml='';
+    latestAudit='';
+    latestMarketing='';
+    $('preview').srcdoc='';
+    $('auditOutput').textContent='Ton diagnostic apparaîtra ici.';
+    $('marketingOutput').textContent='Ton plan marketing apparaîtra ici.';
+    setMode(currentMode);
+  };
+
+  $('prompt').addEventListener('keydown',event=>{
+    if(event.key==='Enter'&&!event.shiftKey){
+      event.preventDefault();
+      sendMessage();
+    }
+  });
+
+  document.querySelectorAll('.mode-btn').forEach(button=>{
+    button.onclick=()=>setMode(button.dataset.mode);
+  });
+
+  $('downloadHtml').onclick=()=>{
+    if(latestHtml)downloadText('site-luneo.html',latestHtml,'text/html');
+  };
+
+  $('downloadAudit').onclick=()=>{
+    if(latestAudit)downloadText('diagnostic-luneo.txt',latestAudit);
+  };
+
+  $('downloadMarketing').onclick=()=>{
+    if(latestMarketing)downloadText('strategie-marketing-luneo.txt',latestMarketing);
+  };
+
+  supabaseClient.auth.onAuthStateChange(async(event,session)=>{
+    if(session&&(event==='SIGNED_IN'||event==='INITIAL_SESSION'||event==='PASSWORD_RECOVERY')){
+      if(event==='PASSWORD_RECOVERY'){
+        $('resetBox').classList.remove('hidden');
+      }else{
+        await showApp();
+      }
+    }
+
+    if(event==='SIGNED_OUT'){
+      $('app').classList.add('hidden');
+      $('auth').classList.remove('hidden');
+    }
+  });
+
+  setMode('create');
+}
+
+$('savePassword').onclick=async()=>{
+  const password=$('newPassword').value;
+  if(password.length<8){
+    status('authStatus','Le mot de passe doit contenir au moins 8 caractères.');
+    return;
+  }
+
+  const {error}=await supabaseClient.auth.updateUser({password});
+  if(error){
+    status('authStatus',error.message);
+    return;
+  }
+
+  $('resetBox').classList.add('hidden');
+  $('newPassword').value='';
+  status('authStatus','Mot de passe modifié avec succès.');
+};
+
+init();
+</script>
+</body>
+</html>
