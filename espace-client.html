@@ -202,6 +202,15 @@ input:focus,textarea:focus{outline:3px solid #8b7cff35;border-color:#8b7cff}
 .markdown-content pre code{background:transparent;padding:0}
 .markdown-content a{color:#b9aaff;text-decoration:underline}
 .markdown-content table{border-collapse:collapse;display:block;overflow:auto;max-width:100%}
+.attach-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.attach-btn{display:inline-flex;align-items:center;gap:8px}
+.attach-help{font-size:12px;color:var(--muted);margin:7px 0 0}
+.attach-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.attach-chip{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:7px 10px;border:1px solid #394761;background:#182338;border-radius:10px;font-size:12px;color:#e8eef9}
+.attach-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:230px}
+.attach-chip button{border:0;background:transparent;color:#d7caff;font-size:17px;cursor:pointer;padding:0 2px}
+.attach-preview{width:30px;height:30px;object-fit:cover;border-radius:6px}
+
 .markdown-content th,.markdown-content td{border:1px solid #394761;padding:7px 10px}
 @media(max-width:800px){.preview-frame-wrap .preview{height:560px}.preview-frame-wrap[data-device="tablet"] .preview{height:720px}}
 
@@ -209,6 +218,8 @@ input:focus,textarea:focus{outline:3px solid #8b7cff35;border-color:#8b7cff}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.9.0/mammoth.browser.min.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -320,6 +331,13 @@ input:focus,textarea:focus{outline:3px solid #8b7cff35;border-color:#8b7cff}
     <div class="field">
       <label for="prompt">Ton message</label>
       <textarea id="prompt" placeholder="Explique-moi ton idée, pose-moi une question ou décris ce que tu souhaites modifier..."></textarea>
+      <div class="attach-toolbar">
+        <input id="fileInput" type="file" class="hidden" multiple accept="image/*,.pdf,.txt,.md,.csv,.json,.html,.htm,.docx">
+        <button class="btn attach-btn" type="button" id="attachFiles">📎 Joindre un fichier ou une image</button>
+        <span class="small" id="attachCount">Aucun fichier joint</span>
+      </div>
+      <p class="attach-help">Jusqu’à 3 fichiers : images, PDF, Word, TXT, CSV, JSON ou HTML. Les images ne sont pas conservées ; le texte extrait des documents est ajouté à l’historique de la conversation.</p>
+      <div id="attachmentList" class="attach-list" aria-live="polite"></div>
     </div>
 
     <div class="row">
@@ -373,7 +391,7 @@ input:focus,textarea:focus{outline:3px solid #8b7cff35;border-color:#8b7cff}
 
 
 const SUPABASE_URL='https://atvjqafuvtvmdezhkker.supabase.co';
-const SUPABASE_KEY='sb_publishable_2e2QH2diPu0tBUhsLiDs7w_k5T5SzzF';
+const SUPABASE_KEY='sb_publishable_2e2QH2diPu0tBUhsLiDs7w_kT5SzzF';
 const API_URL='https://lunapix-api.lunapix.workers.dev';
 
 let supabaseClient;
@@ -388,6 +406,8 @@ let thinkingStarted=0;
 let thinkingElement=null;
 let sending=false;
 let appLoading=false;
+let pendingAttachments=[];
+let processingAttachments=false;
 
 const $=id=>document.getElementById(id);
 
@@ -772,17 +792,137 @@ function downloadText(filename,content,type='text/plain'){
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
+function formatFileSize(bytes){
+  if(bytes<1024)return bytes+' o';
+  if(bytes<1024*1024)return (bytes/1024).toFixed(0)+' Ko';
+  return (bytes/1024/1024).toFixed(1)+' Mo';
+}
+
+function renderAttachments(){
+  const list=$('attachmentList');
+  list.replaceChildren();
+  pendingAttachments.forEach((file,index)=>{
+    const chip=document.createElement('div');
+    chip.className='attach-chip';
+    if(file.preview){
+      const img=document.createElement('img');
+      img.className='attach-preview';img.src=file.preview;img.alt='Aperçu de '+file.name;
+      chip.append(img);
+    }else{
+      const icon=document.createElement('span');icon.textContent=file.kind==='image'?'🖼️':'📄';chip.append(icon);
+    }
+    const label=document.createElement('span');
+    label.textContent=file.name+' · '+formatFileSize(file.size);
+    label.title=file.name;
+    const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','Retirer '+file.name);
+    remove.onclick=()=>{pendingAttachments.splice(index,1);renderAttachments();};
+    chip.append(label,remove);list.append(chip);
+  });
+  $('attachCount').textContent=pendingAttachments.length?pendingAttachments.length+' fichier(s) prêt(s)':'Aucun fichier joint';
+}
+
+function loadImageAsJpeg(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onerror=()=>reject(new Error('Impossible de lire l’image '+file.name+'.'));
+    reader.onload=()=>{
+      const img=new Image();
+      img.onerror=()=>reject(new Error('Le format de l’image '+file.name+' n’est pas reconnu.'));
+      img.onload=()=>{
+        const maxSide=1600,scale=Math.min(1,maxSide/Math.max(img.width,img.height));
+        const canvas=document.createElement('canvas');
+        canvas.width=Math.max(1,Math.round(img.width*scale));
+        canvas.height=Math.max(1,Math.round(img.height*scale));
+        const ctx=canvas.getContext('2d');
+        ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        let dataUrl=canvas.toDataURL('image/jpeg',0.82);
+        if(dataUrl.length>1900000)dataUrl=canvas.toDataURL('image/jpeg',0.68);
+        if(dataUrl.length>1900000)return reject(new Error('Cette image est encore trop volumineuse après compression. Choisis une image plus légère.'));
+        resolve({dataUrl,preview:dataUrl,size:Math.ceil(dataUrl.length*0.75),mime:'image/jpeg'});
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function extractPdfText(file){
+  if(!window.pdfjsLib)throw new Error('Le lecteur PDF n’a pas pu être chargé.');
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+  const pages=[];
+  const maxPages=Math.min(pdf.numPages,30);
+  for(let n=1;n<=maxPages;n++){
+    const page=await pdf.getPage(n);
+    const content=await page.getTextContent();
+    pages.push(content.items.map(item=>item.str||'').join(' '));
+    if(pages.join('\n').length>18000)break;
+  }
+  const text=pages.join('\n').slice(0,18000);
+  if(!text.trim())throw new Error('Aucun texte lisible n’a été trouvé dans '+file.name+'. Pour un PDF scanné, joins plutôt les pages sous forme d’images.');
+  return text;
+}
+
+async function extractDocumentText(file){
+  const name=file.name.toLowerCase();
+  if(name.endsWith('.pdf'))return extractPdfText(file);
+  if(name.endsWith('.docx')){
+    if(!window.mammoth)throw new Error('Le lecteur Word n’a pas pu être chargé.');
+    const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
+    return String(result.value||'').slice(0,18000);
+  }
+  return (await file.text()).slice(0,18000);
+}
+
+async function handleSelectedFiles(fileList){
+  const files=Array.from(fileList||[]);
+  if(!files.length)return;
+  if(pendingAttachments.length+files.length>3){
+    status('aiStatus','Tu peux joindre au maximum 3 fichiers par message.');
+    $('fileInput').value='';return;
+  }
+  processingAttachments=true;
+  $('attachFiles').disabled=true;
+  status('aiStatus','Préparation des fichiers...');
+  try{
+    for(const file of files){
+      if(file.size>12*1024*1024)throw new Error(file.name+' dépasse 12 Mo.');
+      if(file.type.startsWith('image/')){
+        if(!['image/jpeg','image/png','image/webp','image/gif','image/bmp'].includes(file.type))throw new Error('Format d’image non pris en charge : '+file.name+'. Utilise JPG, PNG, WEBP, GIF ou BMP.');
+        const image=await loadImageAsJpeg(file);
+        pendingAttachments.push({name:file.name,kind:'image',mime:image.mime,dataUrl:image.dataUrl,preview:image.preview,size:file.size});
+      }else{
+        const allowed=/\.(pdf|txt|md|csv|json|html?|docx)$/i.test(file.name);
+        if(!allowed)throw new Error('Format non pris en charge : '+file.name+'. Utilise une image, un PDF, un Word, un TXT, un CSV, un JSON ou un HTML.');
+        const text=await extractDocumentText(file);
+        if(!text.trim())throw new Error('Le fichier '+file.name+' ne contient pas de texte exploitable.');
+        pendingAttachments.push({name:file.name,kind:'text',text,size:file.size});
+      }
+    }
+    renderAttachments();
+    status('aiStatus','Fichier(s) prêt(s). Ajoute une question puis envoie ton message.');
+  }catch(error){
+    status('aiStatus',error.message||'Impossible de préparer ce fichier.');
+  }finally{
+    processingAttachments=false;
+    $('attachFiles').disabled=false;
+    $('fileInput').value='';
+  }
+}
+
 async function sendMessage(){
   if(sending)return;
 
   const prompt=$('prompt').value.trim();
 
-  if(!prompt){
-    status('aiStatus','Écris un message avant de l’envoyer.');
+  if(processingAttachments){status('aiStatus','Attends la fin de la préparation des fichiers.');return;}
+  if(!prompt&&!pendingAttachments.length){
+    status('aiStatus','Écris un message ou joins un fichier avant de l’envoyer.');
     return;
   }
 
-  if(currentMode==='audit'&&!$('siteUrl').value.trim()){
+  if(currentMode==='audit'&&!$('siteUrl').value.trim()&&!pendingAttachments.length){
     status('aiStatus','Indique l’adresse du site à analyser.');
     $('siteUrl').focus();
     return;
@@ -797,14 +937,18 @@ async function sendMessage(){
     return;
   }
 
-  let fullPrompt=prompt;
+  const selectedAttachments=pendingAttachments.slice();
+  const documents=selectedAttachments.filter(file=>file.kind==='text').map(file=>({name:file.name,text:file.text}));
+  const imageNote=selectedAttachments.filter(file=>file.kind==='image').map(file=>'[Image jointe : '+file.name+']').join('\n');
+  let fullPrompt=prompt||'Analyse les fichiers joints et aide-moi à les comprendre.';
+  if(imageNote)fullPrompt+='\n\n'+imageNote;
 
-  // Le Worker ne lit que body.prompt.
+  // Le Worker reçoit le texte extrait et les images compressées.
   // On ajoute donc les informations complémentaires directement au message.
   if(currentMode==='audit'){
-    fullPrompt+=
-      '\n\nURL DU SITE À ANALYSER : '+$('siteUrl').value.trim()+
-      '\nOBJECTIF DE L’AUDIT : '+($('auditGoal').value.trim()||'Non précisé');
+    const siteUrl=$('siteUrl').value.trim();
+    if(siteUrl)fullPrompt+='\n\nURL DU SITE À ANALYSER : '+siteUrl;
+    fullPrompt+='\nOBJECTIF DE L’AUDIT : '+($('auditGoal').value.trim()||'Non précisé');
   }
 
   if(currentMode==='marketing'){
@@ -818,10 +962,13 @@ async function sendMessage(){
   const payload={
     mode:currentMode,
     prompt:fullPrompt,
+    attachments:selectedAttachments.filter(file=>file.kind==='image').map(file=>({name:file.name,mime:file.mime,dataUrl:file.dataUrl})),
+    documents,
     projectId:currentProjectId
   };
 
-  addBubble('user',prompt);
+  const displayPrompt=(prompt||'Analyse les fichiers joints.')+(selectedAttachments.length?'\n\n📎 Fichiers joints : '+selectedAttachments.map(file=>file.name).join(', '):'');
+  addBubble('user',displayPrompt);
 
   $('prompt').value='';
   $('send').disabled=true;
@@ -835,6 +982,7 @@ async function sendMessage(){
       body:JSON.stringify(payload)
     });
 
+    pendingAttachments=[];renderAttachments();
     stopThinking(true);
 
     const message=data.message||'Ta demande a été traitée.';
@@ -885,6 +1033,7 @@ async function sendMessage(){
 }
 
 async function logout(){
+  pendingAttachments=[];renderAttachments();
   try{
     await supabaseClient.auth.signOut();
   }catch(error){
@@ -904,6 +1053,8 @@ function init(){
   $('forgot').onclick=()=>authAction('forgot');
   $('logout').onclick=logout;
   $('send').onclick=sendMessage;
+  $('attachFiles').onclick=()=>$('fileInput').click();
+  $('fileInput').addEventListener('change',event=>handleSelectedFiles(event.target.files));
   $('refreshProjects').onclick=loadProjects;
 
   document.querySelectorAll('.device-btn').forEach(button=>{
@@ -946,6 +1097,7 @@ function init(){
     currentProjectId=null;
     projectIdsByMode[currentMode]=null;
 
+    pendingAttachments=[];renderAttachments();
     $('chatlog').replaceChildren();
     addBubble('ai','Nouvelle conversation ! Explique-moi ce que tu souhaites réaliser.');
 
@@ -1004,6 +1156,7 @@ function init(){
     }
 
     if(event==='SIGNED_OUT'){
+      pendingAttachments=[];renderAttachments();
       $('app').classList.add('hidden');
       $('auth').classList.remove('hidden');
     }
