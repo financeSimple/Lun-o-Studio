@@ -220,6 +220,11 @@ input:focus,textarea:focus{outline:3px solid #8b7cff35;border-color:#8b7cff}
 .account-stat strong{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
 .account-stat span{display:block;font-weight:700;overflow-wrap:anywhere}
 .account-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.plan-choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.plan-choice{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;padding:14px;border:1px solid #394761;border-radius:13px;background:#111b2b;color:var(--text);cursor:pointer;font:inherit;min-width:0}
+.plan-choice strong{font-size:16px}.plan-choice span{font-weight:800;color:#b9aaff}.plan-choice small{font-size:12px;color:var(--muted)}
+.plan-choice[aria-pressed="true"]{border-color:#a193ff;background:#252348;box-shadow:inset 0 0 0 1px #8b7cff}
+@media(max-width:600px){.plan-choice-grid{grid-template-columns:1fr}}
 .account-note{font-size:13px;color:var(--muted);margin:10px 0 0}
 @media(max-width:700px){.account-grid{grid-template-columns:1fr}}
 
@@ -239,7 +244,12 @@ input:focus,textarea:focus{outline:3px solid #8b7cff35;border-color:#8b7cff}
 
 <section id="auth" class="panel auth">
   <h1>Ton espace LunApix</h1>
-  <p class="muted">Connecte-toi ou crée ton compte pour accéder à LunApix et régler ton abonnement en toute sécurité.</p>
+  <p class="muted">Choisis ta formule, puis connecte-toi ou crée ton compte pour payer en toute sécurité avec Stripe.</p>
+  <div class="plan-choice-grid" role="group" aria-label="Choisir une formule LunApix">
+    <button class="plan-choice" type="button" data-plan-choice="starter"><strong>Starter</strong><span>39 € / mois</span><small>Création de site</small></button>
+    <button class="plan-choice" type="button" data-plan-choice="business"><strong>Business</strong><span>59 € / mois</span><small>Création + audit</small></button>
+    <button class="plan-choice" type="button" data-plan-choice="premium"><strong>Premium</strong><span>89 € / mois</span><small>Création + audit + marketing</small></button>
+  </div>
   <div id="selectedPlanBox" class="panel hidden" style="margin:16px 0;padding:16px;border:1px solid var(--line, #dedbd2)">
     <span class="pill">ABONNEMENT SÉLECTIONNÉ</span>
     <h2 id="selectedPlanTitle" style="margin:8px 0">Formule Starter</h2>
@@ -303,8 +313,10 @@ input:focus,textarea:focus{outline:3px solid #8b7cff35;border-color:#8b7cff}
       <div class="account-stat"><strong>Résiliation programmée</strong><span id="accountCancelAtPeriodEnd">—</span></div>
       <div class="account-stat"><strong>Création de site</strong><span id="accountCreationStatus">Chargement…</span></div>
     </div>
-    <div class="account-actions">
+    <div class="account-actions" id="subscriptionChoices">
       <button class="btn primary hidden" type="button" id="subscribeStarter">Choisir Starter — 39 €/mois</button>
+      <button class="btn primary hidden" type="button" id="subscribeBusiness">Choisir Business — 59 €/mois</button>
+      <button class="btn primary hidden" type="button" id="subscribePremium">Choisir Premium — 89 €/mois</button>
       <button class="btn primary" type="button" id="manageSubscription">Gérer / résilier mon abonnement</button>
       <button class="btn" type="button" id="accountLogout">Me déconnecter</button>
     </div>
@@ -455,7 +467,7 @@ let processingAttachments=false;
 const PLAN_PRICES={starter:'39 € / mois',business:'59 € / mois',premium:'89 € / mois'};
 const PLAN_LABELS={starter:'Starter',business:'Business',premium:'Premium'};
 const params=new URLSearchParams(window.location.search);
-const selectedPlan=(params.get('plan')||'').toLowerCase();
+let selectedPlan=(params.get('plan')||'').toLowerCase();
 const checkoutState=params.get('checkout')||(params.get('paiement')==='succes'?'success':params.get('paiement')==='annule'?'cancel':'');
 
 const $=id=>document.getElementById(id);
@@ -714,12 +726,17 @@ function renderAccount(me){
     const firstAvailable=['create','audit','marketing'].find(mode=>currentFeatures[mode]);
     if(firstAvailable)setMode(firstAvailable);
   }
-  const subscribe=$('subscribeStarter');
-  if(subscribe){
-    const needsSubscription=!sub&&!me.admin;
-    subscribe.classList.toggle('hidden',!needsSubscription);
-    subscribe.disabled=false;
-    subscribe.textContent='Choisir Starter — 39 €/mois';
+  const needsSubscription=!sub&&!me.admin;
+  const planButtons={
+    starter:$('subscribeStarter'),
+    business:$('subscribeBusiness'),
+    premium:$('subscribePremium')
+  };
+  for(const [key,button] of Object.entries(planButtons)){
+    if(button){
+      button.classList.toggle('hidden',!needsSubscription);
+      button.disabled=false;
+    }
   }
   const manage=$('manageSubscription');
   const canManage=!!me.billing?.portalAvailable;
@@ -729,7 +746,7 @@ function renderAccount(me){
   if(sub?.cancel_at_period_end){
     status('accountBillingNote','Ta résiliation est programmée. Ton accès reste actif jusqu’au '+formatUnixDate(sub.current_period_end)+'. Tu peux consulter les détails dans le portail Stripe.');
   }else{
-    status('accountBillingNote',sub?'Le portail sécurisé Stripe permet de résilier, consulter les factures et modifier le moyen de paiement. Si la résiliation est programmée en fin de période, ton accès reste actif jusqu’à cette date.':'Tu n’as pas encore d’abonnement. Choisis Starter pour souscrire et payer les 39 € par mois via Stripe.');
+    status('accountBillingNote',sub?'Le portail sécurisé Stripe permet de résilier, consulter les factures et modifier le moyen de paiement. Si la résiliation est programmée en fin de période, ton accès reste actif jusqu’à cette date.':'Tu n’as pas encore d’abonnement. Choisis Starter, Business ou Premium pour souscrire via Stripe.');
   }
 }
 
@@ -1264,14 +1281,31 @@ async function logout(){
   status('authStatus','Tu es déconnecté.');
 }
 
+function updateSelectedPlanDisplay(){
+  const valid=['starter','business','premium'].includes(selectedPlan);
+  $('selectedPlanBox').classList.toggle('hidden',!valid);
+  if(valid){
+    $('selectedPlanTitle').textContent='Formule '+PLAN_LABELS[selectedPlan];
+    $('selectedPlanPrice').textContent=PLAN_PRICES[selectedPlan]+' · paiement sécurisé par Stripe';
+  }
+  document.querySelectorAll('[data-plan-choice]').forEach(button=>{
+    button.setAttribute('aria-pressed',String(button.dataset.planChoice===selectedPlan));
+  });
+}
+
 function init(){
   if(!initSupabase())return;
 
   if(['starter','business','premium'].includes(selectedPlan)){
-    $('selectedPlanBox').classList.remove('hidden');
-    $('selectedPlanTitle').textContent='Formule '+PLAN_LABELS[selectedPlan];
-    $('selectedPlanPrice').textContent=PLAN_PRICES[selectedPlan]+' · paiement sécurisé par Stripe';
+    updateSelectedPlanDisplay();
   }
+  document.querySelectorAll('[data-plan-choice]').forEach(button=>{
+    button.onclick=()=>{
+      selectedPlan=button.dataset.planChoice;
+      updateSelectedPlanDisplay();
+      status('authStatus','Formule '+PLAN_LABELS[selectedPlan]+' sélectionnée. Connecte-toi ou crée ton compte pour continuer vers Stripe.');
+    };
+  });
   $('continueCheckout').onclick=startSubscriptionCheckout;
   $('login').onclick=()=>authAction('login');
   $('signup').onclick=()=>authAction('signup');
@@ -1280,6 +1314,8 @@ function init(){
   $('accountLogout').onclick=logout;
   $('manageSubscription').onclick=openBillingPortal;
   $('subscribeStarter').onclick=()=>startSubscriptionCheckout('starter',$('subscribeStarter'));
+  $('subscribeBusiness').onclick=()=>startSubscriptionCheckout('business',$('subscribeBusiness'));
+  $('subscribePremium').onclick=()=>startSubscriptionCheckout('premium',$('subscribePremium'));
   $('refreshAccount').onclick=refreshAccount;
   $('send').onclick=sendMessage;
   $('attachFiles').onclick=()=>$('fileInput').click();
