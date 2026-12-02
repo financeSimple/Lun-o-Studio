@@ -213,6 +213,13 @@ input:focus,textarea:focus{outline:3px solid #8b7cff35;border-color:#8b7cff}
 
 .markdown-content th,.markdown-content td{border:1px solid #394761;padding:7px 10px}
 @media(max-width:800px){.preview-frame-wrap .preview{height:560px}.preview-frame-wrap[data-device="tablet"] .preview{height:720px}}
+.account-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.account-stat{padding:14px;border:1px solid #394761;background:#ffffff08;border-radius:13px;min-width:0}
+.account-stat strong{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.account-stat span{display:block;font-weight:700;overflow-wrap:anywhere}
+.account-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.account-note{font-size:13px;color:var(--muted);margin:10px 0 0}
+@media(max-width:700px){.account-grid{grid-template-columns:1fr}}
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -230,7 +237,14 @@ input:focus,textarea:focus{outline:3px solid #8b7cff35;border-color:#8b7cff}
 
 <section id="auth" class="panel auth">
   <h1>Ton espace LunApix</h1>
-  <p class="muted">Connecte-toi pour retrouver ton assistant et tes projets.</p>
+  <p class="muted">Connecte-toi ou crée ton compte pour accéder à LunApix et régler ton abonnement en toute sécurité.</p>
+  <div id="selectedPlanBox" class="panel hidden" style="margin:16px 0;padding:16px;border:1px solid var(--line, #dedbd2)">
+    <span class="pill">ABONNEMENT SÉLECTIONNÉ</span>
+    <h2 id="selectedPlanTitle" style="margin:8px 0">Formule Starter</h2>
+    <p id="selectedPlanPrice" class="muted">39 € / mois · paiement sécurisé par Stripe</p>
+    <p class="small">Après connexion ou création de compte, tu seras redirigé vers la page de paiement sécurisée Stripe. Ton accès sera activé après confirmation du paiement.</p>
+    <button class="btn primary hidden" id="continueCheckout" type="button">Continuer vers le paiement</button>
+  </div>
   <div class="field">
     <label for="email">Adresse e-mail</label>
     <input id="email" type="email" autocomplete="email" placeholder="toi@exemple.fr">
@@ -269,6 +283,31 @@ input:focus,textarea:focus{outline:3px solid #8b7cff35;border-color:#8b7cff}
       <span class="usage right" id="usageInfo"></span>
     </div>
   </div>
+
+  <section class="panel" id="accountPanel" aria-labelledby="accountPanelTitle">
+    <div class="row">
+      <div>
+        <span class="pill">MON COMPTE</span>
+        <h2 id="accountPanelTitle" style="margin:8px 0 4px">Mon abonnement et mes informations</h2>
+        <p class="muted" style="margin:0">Consulte ta formule et gère ton abonnement en toute sécurité.</p>
+      </div>
+      <button class="btn right" type="button" id="refreshAccount">Actualiser</button>
+    </div>
+    <div class="account-grid">
+      <div class="account-stat"><strong>Adresse e-mail</strong><span id="accountEmail">Chargement…</span></div>
+      <div class="account-stat"><strong>Formule</strong><span id="accountPlan">Chargement…</span></div>
+      <div class="account-stat"><strong>Statut</strong><span id="accountSubscriptionStatus">Chargement…</span></div>
+      <div class="account-stat"><strong>Prochaine échéance / fin d’accès</strong><span id="accountPeriodEnd">—</span></div>
+      <div class="account-stat"><strong>Résiliation programmée</strong><span id="accountCancelAtPeriodEnd">—</span></div>
+      <div class="account-stat"><strong>Création de site</strong><span id="accountCreationStatus">Chargement…</span></div>
+    </div>
+    <div class="account-actions">
+      <button class="btn primary" type="button" id="manageSubscription">Gérer / résilier mon abonnement</button>
+      <button class="btn" type="button" id="accountLogout">Me déconnecter</button>
+    </div>
+    <p class="account-note" id="accountBillingNote">Le portail sécurisé Stripe permet de résilier, consulter les factures et modifier le moyen de paiement. Si la résiliation est programmée en fin de période, ton accès reste actif jusqu'à cette date.</p>
+    <p class="status" id="accountStatus" role="status" aria-live="polite"></p>
+  </section>
 
   <div class="panel">
     <h2>Que souhaites-tu faire aujourd'hui ?</h2>
@@ -408,6 +447,11 @@ let sending=false;
 let appLoading=false;
 let pendingAttachments=[];
 let processingAttachments=false;
+const PLAN_PRICES={starter:'39 € / mois',business:'59 € / mois',premium:'89 € / mois'};
+const PLAN_LABELS={starter:'Starter',business:'Business',premium:'Premium'};
+const params=new URLSearchParams(window.location.search);
+const selectedPlan=(params.get('plan')||'').toLowerCase();
+const checkoutState=params.get('checkout')||(params.get('paiement')==='succes'?'success':params.get('paiement')==='annule'?'cancel':'');
 
 const $=id=>document.getElementById(id);
 
@@ -576,7 +620,7 @@ async function authAction(kind){
         email,
         password,
         options:{
-          emailRedirectTo:window.location.origin+window.location.pathname
+          emailRedirectTo:window.location.origin+window.location.pathname+window.location.search
         }
       });
 
@@ -591,7 +635,7 @@ async function authAction(kind){
 
     if(kind==='forgot'){
       const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
-        redirectTo:window.location.origin+window.location.pathname
+        redirectTo:window.location.origin+window.location.pathname+window.location.search
       });
 
       if(error)throw error;
@@ -612,8 +656,109 @@ async function authAction(kind){
   }
 }
 
+async function startSubscriptionCheckout(){
+  if(!['starter','business','premium'].includes(selectedPlan)){
+    status('authStatus','Choisis une formule sur le site LUNÉO STUDIO avant de continuer.');
+    return;
+  }
+  const button=$('continueCheckout');
+  if(button){button.disabled=true;button.textContent='Préparation du paiement...';}
+  status('authStatus','Connexion réussie. Préparation de ton paiement sécurisé...');
+  try{
+    const result=await api('/api/billing/checkout',{
+      method:'POST',
+      body:JSON.stringify({plan:selectedPlan})
+    });
+    const checkoutUrl=result.checkoutUrl||result.url;
+    if(!checkoutUrl)throw new Error('Stripe n’a pas retourné de lien de paiement.');
+    window.location.assign(checkoutUrl);
+  }catch(error){
+    status('authStatus','Impossible de préparer le paiement : '+error.message);
+    if(button){button.disabled=false;button.textContent='Réessayer le paiement';button.classList.remove('hidden');}
+  }
+}
+
+function formatUnixDate(value){
+  const timestamp=Number(value||0);
+  if(!timestamp)return 'Non communiquée';
+  const date=new Date(timestamp*1000);
+  return Number.isNaN(date.getTime())?'Non communiquée':date.toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'});
+}
+
+function renderAccount(me){
+  const sub=me.subscription||null;
+  const plan=me.plan||sub?.plan||null;
+  const labels={starter:'Starter',business:'Business',premium:'Premium',admin_test:'Administrateur'};
+  const statuses={active:'Actif',trialing:'Période d’essai',past_due:'Paiement à régulariser',unpaid:'Paiement impayé',canceled:'Résilié',incomplete:'En attente de paiement',incomplete_expired:'Paiement expiré',paused:'En pause'};
+  status('accountEmail',me.user?.email||'Compte connecté');
+  status('accountPlan',labels[plan]||'Aucun abonnement');
+  status('accountSubscriptionStatus',sub?(statuses[sub.status]||sub.status||'Inconnu'):(me.admin?'Accès administrateur':'Aucun abonnement actif'));
+  status('accountPeriodEnd',sub?.current_period_end?formatUnixDate(sub.current_period_end):'—');
+  status('accountCancelAtPeriodEnd',sub?.cancel_at_period_end?'Oui, à la fin de la période':'Non');
+  status('accountCreationStatus',me.features?.siteCreation?'Accès activé':'Non inclus / non réglé');
+  const manage=$('manageSubscription');
+  const canManage=!!me.billing?.portalAvailable;
+  manage.disabled=!canManage;
+  manage.title=canManage?'Ouvrir le portail sécurisé Stripe':'Aucun abonnement Stripe associé à ce compte';
+  if(me.admin){manage.disabled=true;manage.title='Le compte administrateur ne possède pas d’abonnement client.';}
+  if(sub?.cancel_at_period_end){
+    status('accountBillingNote','Ta résiliation est programmée. Ton accès reste actif jusqu’au '+formatUnixDate(sub.current_period_end)+'. Tu peux consulter les détails dans le portail Stripe.');
+  }else{
+    status('accountBillingNote','Le portail sécurisé Stripe permet de résilier, consulter les factures et modifier le moyen de paiement. Si la résiliation est programmée en fin de période, ton accès reste actif jusqu’à cette date.');
+  }
+}
+
+async function refreshAccount(){
+  const button=$('refreshAccount');
+  if(button){button.disabled=true;button.textContent='Actualisation…';}
+  try{
+    const me=await api('/api/me');
+    renderAccount(me);
+    status('accountStatus','Informations du compte actualisées.');
+    status('accountInfo',me.user?.email||'Compte connecté');
+    status('usageInfo',`Offre : ${me.plan||'Sans abonnement'} · ${formatUsage(me.usage||{})}`);
+  }catch(error){
+    status('accountStatus','Impossible d’actualiser le compte : '+error.message);
+  }finally{
+    if(button){button.disabled=false;button.textContent='Actualiser';}
+  }
+}
+
+async function openBillingPortal(){
+  const button=$('manageSubscription');
+  button.disabled=true;button.textContent='Ouverture du portail Stripe…';
+  status('accountStatus','Préparation de ton espace de facturation sécurisé…');
+  try{
+    const result=await api('/api/billing/portal',{method:'POST',body:JSON.stringify({})});
+    if(!result.url)throw new Error('Stripe n’a pas retourné de lien de gestion.');
+    window.location.assign(result.url);
+  }catch(error){
+    status('accountStatus','Impossible d’ouvrir la gestion de l’abonnement : '+error.message);
+    button.disabled=false;button.textContent='Gérer / résilier mon abonnement';
+  }
+}
+
 async function showApp(){
   if(appLoading)return;
+  if(['starter','business','premium'].includes(selectedPlan)){
+    $('selectedPlanBox').classList.remove('hidden');
+    $('selectedPlanTitle').textContent='Formule '+PLAN_LABELS[selectedPlan];
+    $('selectedPlanPrice').textContent=PLAN_PRICES[selectedPlan]+' · paiement sécurisé par Stripe';
+    if(checkoutState==='cancel'){
+      $('continueCheckout').classList.remove('hidden');
+      $('continueCheckout').textContent='Reprendre le paiement';
+      status('authStatus','Le paiement a été annulé. Tu peux reprendre quand tu le souhaites.');
+      $('auth').classList.remove('hidden');
+      $('app').classList.add('hidden');
+      return;
+    }
+    if(checkoutState!=='success'){
+      $('auth').classList.remove('hidden');
+      $('app').classList.add('hidden');
+      await startSubscriptionCheckout();
+      return;
+    }
+  }
   appLoading=true;
 
   $('auth').classList.add('hidden');
@@ -628,12 +773,21 @@ async function showApp(){
 
     status('accountInfo',email);
     status('usageInfo',`Offre : ${plan} · ${formatUsage(usage)}`);
+    renderAccount(me);
+    if(checkoutState==='success')status('accountStatus','Retour de Stripe : vérification de ton abonnement en cours. Les informations se mettent à jour après réception du webhook.');
 
     await loadProjects();
 
   }catch(error){
-    status('accountInfo','Compte connecté');
-    status('usageInfo',error.message);
+    if(checkoutState==='success'){
+      $('app').classList.add('hidden');
+      $('auth').classList.remove('hidden');
+      status('authStatus','Paiement reçu par Stripe. L’activation de ton abonnement est en cours ; patiente quelques secondes puis reconnecte-toi ou actualise cette page.');
+      $('continueCheckout').classList.add('hidden');
+    }else{
+      status('accountInfo','Compte connecté');
+      status('usageInfo',error.message);
+    }
   }finally{
     appLoading=false;
   }
@@ -1048,10 +1202,19 @@ async function logout(){
 function init(){
   if(!initSupabase())return;
 
+  if(['starter','business','premium'].includes(selectedPlan)){
+    $('selectedPlanBox').classList.remove('hidden');
+    $('selectedPlanTitle').textContent='Formule '+PLAN_LABELS[selectedPlan];
+    $('selectedPlanPrice').textContent=PLAN_PRICES[selectedPlan]+' · paiement sécurisé par Stripe';
+  }
+  $('continueCheckout').onclick=startSubscriptionCheckout;
   $('login').onclick=()=>authAction('login');
   $('signup').onclick=()=>authAction('signup');
   $('forgot').onclick=()=>authAction('forgot');
   $('logout').onclick=logout;
+  $('accountLogout').onclick=logout;
+  $('manageSubscription').onclick=openBillingPortal;
+  $('refreshAccount').onclick=refreshAccount;
   $('send').onclick=sendMessage;
   $('attachFiles').onclick=()=>$('fileInput').click();
   $('fileInput').addEventListener('change',event=>handleSelectedFiles(event.target.files));
