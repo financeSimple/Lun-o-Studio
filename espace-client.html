@@ -302,6 +302,7 @@ input:focus,textarea:focus{outline:3px solid #8b7cff35;border-color:#8b7cff}
       <div class="account-stat"><strong>Création de site</strong><span id="accountCreationStatus">Chargement…</span></div>
     </div>
     <div class="account-actions">
+      <button class="btn primary hidden" type="button" id="subscribeStarter">Choisir Starter — 39 €/mois</button>
       <button class="btn primary" type="button" id="manageSubscription">Gérer / résilier mon abonnement</button>
       <button class="btn" type="button" id="accountLogout">Me déconnecter</button>
     </div>
@@ -430,7 +431,7 @@ input:focus,textarea:focus{outline:3px solid #8b7cff35;border-color:#8b7cff}
 
 
 const SUPABASE_URL='https://atvjqafuvtvmdezhkker.supabase.co';
-const SUPABASE_KEY='sb_publishable_2e2QH2diPu0tBUhsLiDs7w_k5T5SzzF';
+const SUPABASE_KEY='sb_publishable_2e2QH2diPu0tBUhsLiDs7w_kT5SzzF';
 const API_URL='https://lunapix-api.lunapix.workers.dev';
 
 let supabaseClient;
@@ -656,24 +657,24 @@ async function authAction(kind){
   }
 }
 
-async function startSubscriptionCheckout(){
-  if(!['starter','business','premium'].includes(selectedPlan)){
-    status('authStatus','Choisis une formule sur le site LUNÉO STUDIO avant de continuer.');
+async function startSubscriptionCheckout(planToBuy=selectedPlan,triggerButton=null){
+  if(!['starter','business','premium'].includes(planToBuy)){
+    status('accountStatus','Choisis une formule valide avant de continuer.');
     return;
   }
-  const button=$('continueCheckout');
+  const button=triggerButton||$('continueCheckout');
   if(button){button.disabled=true;button.textContent='Préparation du paiement...';}
-  status('authStatus','Connexion réussie. Préparation de ton paiement sécurisé...');
+  status(triggerButton?'accountStatus':'authStatus','Préparation de ton paiement sécurisé...');
   try{
     const result=await api('/api/billing/checkout',{
       method:'POST',
-      body:JSON.stringify({plan:selectedPlan})
+      body:JSON.stringify({plan:planToBuy})
     });
     const checkoutUrl=result.checkoutUrl||result.url;
     if(!checkoutUrl)throw new Error('Stripe n’a pas retourné de lien de paiement.');
     window.location.assign(checkoutUrl);
   }catch(error){
-    status('authStatus','Impossible de préparer le paiement : '+error.message);
+    status(triggerButton?'accountStatus':'authStatus','Impossible de préparer le paiement : '+error.message);
     if(button){button.disabled=false;button.textContent='Réessayer le paiement';button.classList.remove('hidden');}
   }
 }
@@ -696,6 +697,13 @@ function renderAccount(me){
   status('accountPeriodEnd',sub?.current_period_end?formatUnixDate(sub.current_period_end):'—');
   status('accountCancelAtPeriodEnd',sub?.cancel_at_period_end?'Oui, à la fin de la période':'Non');
   status('accountCreationStatus',me.features?.siteCreation?'Accès activé':'Non inclus / non réglé');
+  const subscribe=$('subscribeStarter');
+  if(subscribe){
+    const needsSubscription=!sub&&!me.admin;
+    subscribe.classList.toggle('hidden',!needsSubscription);
+    subscribe.disabled=false;
+    subscribe.textContent='Choisir Starter — 39 €/mois';
+  }
   const manage=$('manageSubscription');
   const canManage=!!me.billing?.portalAvailable;
   manage.disabled=!canManage;
@@ -704,7 +712,7 @@ function renderAccount(me){
   if(sub?.cancel_at_period_end){
     status('accountBillingNote','Ta résiliation est programmée. Ton accès reste actif jusqu’au '+formatUnixDate(sub.current_period_end)+'. Tu peux consulter les détails dans le portail Stripe.');
   }else{
-    status('accountBillingNote','Le portail sécurisé Stripe permet de résilier, consulter les factures et modifier le moyen de paiement. Si la résiliation est programmée en fin de période, ton accès reste actif jusqu’à cette date.');
+    status('accountBillingNote',sub?'Le portail sécurisé Stripe permet de résilier, consulter les factures et modifier le moyen de paiement. Si la résiliation est programmée en fin de période, ton accès reste actif jusqu’à cette date.':'Tu n’as pas encore d’abonnement. Choisis Starter pour souscrire et payer les 39 € par mois via Stripe.');
   }
 }
 
@@ -1214,6 +1222,7 @@ function init(){
   $('logout').onclick=logout;
   $('accountLogout').onclick=logout;
   $('manageSubscription').onclick=openBillingPortal;
+  $('subscribeStarter').onclick=()=>startSubscriptionCheckout('starter',$('subscribeStarter'));
   $('refreshAccount').onclick=refreshAccount;
   $('send').onclick=sendMessage;
   $('attachFiles').onclick=()=>$('fileInput').click();
