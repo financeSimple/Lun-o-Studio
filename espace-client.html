@@ -947,7 +947,8 @@ async function loadProject(id){
 
 function setMode(mode){
   if(!['create','audit','marketing'].includes(mode))return false;
-  if(!currentFeatures[mode]){
+  const featureKey=mode==='create'?'siteCreation':mode;
+  if(!currentFeatures[featureKey]){
     const message=mode==='audit'
       ?'L’Audit & optimisation est disponible à partir de la formule Business.'
       :mode==='marketing'
