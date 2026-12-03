@@ -720,10 +720,15 @@ function renderAccount(me){
   };
   status('accountCreationStatus',currentFeatures.siteCreation?'Incluse dans ton abonnement':'Abonnement actif requis');
   updateModeAccess();
-  if(currentFeatures[currentMode]){
+  const hasFeature=mode=>{
+    const key=mode==='create'?'siteCreation':mode;
+    return !!currentFeatures[key];
+  };
+
+  if(hasFeature(currentMode)){
     setMode(currentMode);
   }else{
-    const firstAvailable=['create','audit','marketing'].find(mode=>currentFeatures[mode]);
+    const firstAvailable=['create','audit','marketing'].find(hasFeature);
     if(firstAvailable)setMode(firstAvailable);
   }
   const needsSubscription=!sub&&!me.admin;
@@ -1144,10 +1149,15 @@ async function handleSelectedFiles(fileList){
 
 async function sendMessage(){
   if(sending)return;
-  if(!currentFeatures[currentMode]){
-    status('aiStatus',currentMode==='audit'
-      ?'L’Audit & optimisation est disponible à partir de la formule Business.'
-      :'Le Marketing & croissance est réservé à la formule Premium.');
+
+  const featureKey=currentMode==='create'?'siteCreation':currentMode;
+  if(!currentFeatures[featureKey]){
+    const messages={
+      create:'La création de site nécessite un abonnement actif.',
+      audit:'L’Audit & optimisation est disponible à partir de la formule Business.',
+      marketing:'Le Marketing & croissance est réservé à la formule Premium.'
+    };
+    status('aiStatus',messages[currentMode]||'Ce mode n’est pas disponible.');
     return;
   }
 
