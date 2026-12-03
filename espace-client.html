@@ -714,10 +714,13 @@ function renderAccount(me){
   status('accountPeriodEnd',sub?.current_period_end?formatUnixDate(sub.current_period_end):'—');
   status('accountCancelAtPeriodEnd',sub?.cancel_at_period_end?'Oui, à la fin de la période':'Non');
   currentPlan=plan;
+  // Le compte administrateur doit toujours conserver l'accès complet,
+  // même si une ancienne réponse API ne contient pas encore les indicateurs features.
+  const isAdminAccount = me.admin === true || plan === 'admin_test';
   currentFeatures={
-    siteCreation:!!me.features?.siteCreation,
-    audit:!!me.features?.audit,
-    marketing:!!me.features?.marketing
+    siteCreation:isAdminAccount || !!me.features?.siteCreation,
+    audit:isAdminAccount || !!me.features?.audit,
+    marketing:isAdminAccount || !!me.features?.marketing
   };
   status('accountCreationStatus',currentFeatures.siteCreation?'Incluse dans ton abonnement':'Abonnement actif requis');
   updateModeAccess();
