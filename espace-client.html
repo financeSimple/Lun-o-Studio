@@ -455,7 +455,6 @@ let currentPlan=null;
 let currentProjectId=null;
 let projectIdsByMode={create:null,audit:null,marketing:null};
 let latestHtml='';
-let latestHtmlFileName='site-luneo.html';
 let latestAudit='';
 let latestMarketing='';
 let thinkingTimer=null;
@@ -714,13 +713,10 @@ function renderAccount(me){
   status('accountPeriodEnd',sub?.current_period_end?formatUnixDate(sub.current_period_end):'—');
   status('accountCancelAtPeriodEnd',sub?.cancel_at_period_end?'Oui, à la fin de la période':'Non');
   currentPlan=plan;
-  // Le compte administrateur doit toujours conserver l'accès complet,
-  // même si une ancienne réponse API ne contient pas encore les indicateurs features.
-  const isAdminAccount = me.admin === true || plan === 'admin_test';
   currentFeatures={
-    siteCreation:isAdminAccount || !!me.features?.siteCreation,
-    audit:isAdminAccount || !!me.features?.audit,
-    marketing:isAdminAccount || !!me.features?.marketing
+    siteCreation:!!me.features?.siteCreation,
+    audit:!!me.features?.audit,
+    marketing:!!me.features?.marketing
   };
   status('accountCreationStatus',currentFeatures.siteCreation?'Incluse dans ton abonnement':'Abonnement actif requis');
   updateModeAccess();
@@ -937,7 +933,7 @@ async function loadProject(id){
     addBubble('ai',`Projet « ${project.title} » ouvert. Tu peux continuer à travailler dessus.`);
 
     if(mode==='create'&&project.html){
-      setPreview(project.html,project.fileName||project.file_name||'site-luneo.html');
+      setPreview(project.html);
       $('previewFrameWrap').dataset.device='desktop';
       document.querySelectorAll('.device-btn').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.device==='desktop')));
     }
@@ -1005,23 +1001,11 @@ function setMode(mode){
   return true;
 }
 
-function normalizeHtmlFileName(value){
-  const raw=String(value||'site-luneo.html').trim();
-  // Empêche les chemins et caractères spéciaux dans le nom téléchargé.
-  let name=raw.split(/[\\/]/).pop().replace(/[^a-zA-Z0-9._-]/g,'-');
-  if(!name||name==='.'||name==='..')name='site-luneo.html';
-  if(!/\.html?$/i.test(name))name+='.html';
-  return name;
-}
-
-function setPreview(html,fileName='site-luneo.html'){
-  if(typeof html!=='string'||!html.trim())return false;
+function setPreview(html){
   latestHtml=html;
-  latestHtmlFileName=normalizeHtmlFileName(fileName);
   $('preview').srcdoc=html;
   $('previewBox').classList.remove('hidden');
   $('outputDescription').textContent='Aperçu généré par LunApix.';
-  return true;
 }
 
 function downloadText(filename,content,type='text/plain'){
@@ -1250,10 +1234,7 @@ async function sendMessage(){
     }
 
     if(currentMode==='create'&&data.html){
-      setPreview(data.html,data.fileName||data.filename||'site-luneo.html');
-      status('aiStatus','Site généré et aperçu prêt. Fichier : '+latestHtmlFileName);
-    }else if(currentMode==='create'&&data.htmlReady){
-      status('aiStatus','Le Worker indique que le site est prêt, mais aucun HTML exploitable n’a été reçu. Réessaie ou vérifie la réponse du Worker.');
+      setPreview(data.html);
     }
 
     if(currentMode==='audit'){
@@ -1412,7 +1393,7 @@ function init(){
 
   $('downloadHtml').onclick=()=>{
     if(latestHtml){
-      downloadText(latestHtmlFileName,latestHtml,'text/html');
+      downloadText('site-luneo.html',latestHtml,'text/html');
     }
   };
 
