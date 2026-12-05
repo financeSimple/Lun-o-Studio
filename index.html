@@ -393,26 +393,15 @@ section{padding:clamp(58px,7vw,92px) 0}.section-head{margin-bottom:36px;align-it
 .price-actions .creation-btn:hover{background:#f8eee8}
 @media(max-width:700px){.price-actions{gap:9px}}
 
-/* Coordonnées légales : contraste renforcé pour une lecture nette. */
-#mentions-legales .legal-card{
-  background:#151f2e;
-  border-color:#60738d;
-}
-#mentions-legales .legal-card p{
-  color:#e7edf6;
-  font-size:15px;
-}
-#mentions-legales .legal-card strong{
-  color:#b9d1f3;
-}
-#mentions-legales .legal-card a{
-  color:#c8dcff;
-  font-weight:600;
-  text-decoration-thickness:1px;
-}
-#mentions-legales .legal-card .small{
-  color:#d0d9e6;
-}
+
+.legal-contact{display:flex;align-items:center;gap:13px;margin:18px auto 0;padding:14px 18px;max-width:390px;background:#fffdf9;border:1px solid #dedbd2;border-radius:14px;color:#263a36;box-shadow:0 8px 24px #172b2a0a}
+.legal-contact .legal-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:11px;background:#2878e5;color:#fff;font-size:19px}
+.legal-contact .legal-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.legal-contact .legal-label{font-size:10px;font-weight:750;letter-spacing:1.1px;text-transform:uppercase;color:#7a8781}
+.legal-contact a{font-size:14px;font-weight:700;color:#236bc5;text-decoration:none;overflow-wrap:anywhere}
+.legal-contact a:hover{text-decoration:underline}
+.legal-contact .legal-note{font-size:11px;color:#78847e}
+@media(max-width:600px){.legal-contact{margin:14px 0 0;width:100%;max-width:none}}
 </style>
 </head>
 <body>
@@ -466,19 +455,7 @@ Les concepts présentés sont fictifs. Ajoute tes informations professionnelles 
 <section class="contact-section" id="contact"><div class="contact"><div><div class="eyebrow">Et si on lançait ton idée ?</div><h2>Le prochain site,<br>c’est <span style="color:var(--lime)">le tien.</span></h2><p>Tu souhaites confier la création de ton site à LUNÉO STUDIO ? Sélectionne ta formule, prépare ta demande, puis nous échangerons en privé sur ton projet et les frais de création.</p><div class="socials" id="socials"></div><p id="contact-note">Prépare ton message ci-contre, puis envoie-le dans la conversation où tu as découvert ce site.</p></div><form id="brief-form"><input type="hidden" id="creation-plan" value=""><input type="hidden" id="creation-fee" value=""><div class="field"><label for="name">Ton prénom ou le nom de ta marque</label><input id="name" name="name" autocomplete="organization" placeholder="Ex. Maison Alba" maxlength="100" required></div><div class="field"><label for="service">Ta demande de création</label><select id="service" name="service"><option>Un site vitrine</option><option>Une boutique Shopify</option><option>Une page de lancement</option><option>J’ai besoin de conseils</option><option>Audit et optimisation de mon site</option><option>Formule Starter</option><option>Formule Business</option><option>Formule Premium</option></select></div><div class="field"><label for="budget">Ton budget envisagé (€)</label><input id="budget" name="budget" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Facultatif — à définir ensemble" aria-describedby="budget-help"><p class="small" id="budget-help">Facultatif : indique une fourchette ou laisse 0 si tu souhaites en discuter d’abord.</p></div><div class="field"><label for="project">Ton idée en quelques mots</label><textarea id="project" name="project" placeholder="Ton activité, tes envies, les fonctionnalités souhaitées…" maxlength="3000" required></textarea></div><button class="btn lime" type="submit">Préparer mon message <span class="arrow" aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></span></button><p class="small">Le formulaire ne déclenche aucun paiement. Les frais de création sont discutés avec toi en privé avant tout accord.</p><p id="status" role="status" aria-live="polite"></p><div class="output" id="output" hidden><label for="message">1. Copie ton message</label><textarea id="message" readonly></textarea><div class="actions"><button class="btn lime" type="button" id="copy">Copier le message</button><a class="btn lime" id="email-link" hidden>Envoyer par e-mail <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div><div class="send-social"><p><strong>2. Choisis Instagram ou Snapchat</strong></p><p class="small">Ouvre notre compte, démarre une conversation privée, puis colle ton message et envoie-le. Le texte n’est pas transféré automatiquement.</p><div class="actions" id="message-socials" aria-label="Choisir un réseau pour envoyer le message"></div></div></div></form></div></section>
 
 <section id="admin" class="admin-section"><div class="wrap"><details class="admin-panel"><summary>Espace studio · gestion des prospects</summary><div class="admin-content"><p class="small">Espace de suivi local : les fiches sont enregistrées dans le navigateur de cet appareil. Ce tableau n’est pas un espace sécurisé multi-utilisateur et les données ne sont pas synchronisées. N’y stocke aucun mot de passe, donnée bancaire ou information sensible.</p><form id="admin-form" class="admin-form"><input type="hidden" id="admin-edit-id"><div class="field"><label for="admin-client">Client / prospect</label><input id="admin-client" required maxlength="100" placeholder="Nom ou entreprise"></div><div class="field"><label for="admin-url">Site internet</label><input id="admin-url" type="url" placeholder="https://..." maxlength="500"></div><div class="field"><label for="admin-service">Prestation</label><select id="admin-service"><option>Site vitrine</option><option>Shopify</option><option>Landing page</option><option>Audit / optimisation</option><option>Abonnement / maintenance</option><option>Autre</option></select></div><div class="field"><label for="admin-client-status">Statut</label><select id="admin-client-status"><option>Nouveau contact</option><option>À recontacter</option><option>Devis envoyé</option><option>En cours</option><option>Livré</option><option>Abonné</option><option>Refusé / terminé</option></select></div><div class="field"><label for="admin-price">Montant convenu (€)</label><input id="admin-price" type="number" min="0" step="0.01" placeholder="0"></div><div class="field"><label for="admin-notes">Notes / demandes / prochaines actions</label><textarea id="admin-notes" maxlength="3000" placeholder="État du projet, corrections à faire, date de relance..."></textarea></div><button class="btn lime" type="submit">Enregistrer la fiche</button></form><div class="admin-actions"><button class="btn outline" id="admin-export" type="button">Exporter les fiches JSON</button><button class="btn outline" id="admin-clear" type="button">Effacer toutes les fiches</button></div><p id="admin-status" class="small" role="status" aria-live="polite"></p><div id="admin-list" class="admin-list"></div></div></details></div></section>
-<section id="mentions-legales" class="legal-section" aria-labelledby="legal-title">
-<div class="wrap">
-  <div class="section-head">
-    <div><div class="eyebrow">Coordonnées</div>
-  </div>
-  <div class="legal-contact">
-      <span class="legal-label">Nous contacter</span>
-      <a href="mailto:luneostudioo@gmail.com">luneostudioo@gmail.com</a>
-      <span>Réponse en français sous 24 h ouvrées.</span>
-  </div>
-</div>
-</section>
-<footer><a class="logo" href="#">lunéo studio</a><span>Un studio, deux regards · Grenoble & à distance</span><span>© <span id="year">2026</span> Lunéo Studio</span><a href="#mentions-legales" class="admin-entry">Mentions légales</a><a href="#admin" class="admin-entry">Espace studio</a></footer></div>
+<footer><a class="logo" href="#">lunéo studio</a><span>Un studio, deux regards · Grenoble & à distance</span><span>© <span id="year">2026</span> Lunéo Studio</span><a href="remboursement.html" class="admin-entry">Politique de remboursement</a><a href="#admin" class="admin-entry">Espace studio</a><div class="legal-contact"><span class="legal-icon" aria-hidden="true">✉</span><span class="legal-copy"><span class="legal-label">Nous contacter</span><a href="mailto:luneostudioo@gmail.com">luneostudioo@gmail.com</a><span class="legal-note">Réponse en français sous 24 h ouvrées.</span></span></div></footer></div>
 </main><a class="btn lime mobile-cta" href="#contact">Parlons de ton projet <span class="arrow"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline-block;vertical-align:middle;flex-shrink:0"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
 <script>
 /* Liens de contact. Le formulaire prépare le message sans l’envoyer.
