@@ -390,7 +390,7 @@ input:focus,textarea:focus{outline:3px solid #8b7cff35;border-color:#8b7cff}
         <button class="btn attach-btn" type="button" id="attachFiles">📎 Joindre un fichier ou une image</button>
         <span class="small" id="attachCount">Aucun fichier joint</span>
       </div>
-      <p class="attach-help">Jusqu’à 3 fichiers : images, PDF, Word, TXT, CSV, JSON ou HTML. Les images ne sont pas conservées ; le texte extrait des documents est ajouté à l’historique de la conversation.</p>
+      <p class="attach-help">Jusqu’à 6 fichiers par message : images, PDF, Word, TXT, CSV, JSON ou HTML. Les images ne sont pas conservées ; le contenu extrait des documents est intégré au contexte récent du projet.</p>
       <div id="attachmentList" class="attach-list" aria-live="polite"></div>
     </div>
 
@@ -811,53 +811,69 @@ async function openBillingPortal(){
 
 async function showApp(){
   if(appLoading)return;
-  if(['starter','business','premium'].includes(selectedPlan)){
-    $('selectedPlanBox').classList.remove('hidden');
-    $('selectedPlanTitle').textContent='Formule '+PLAN_LABELS[selectedPlan];
-    $('selectedPlanPrice').textContent=PLAN_PRICES[selectedPlan]+' · paiement sécurisé par Stripe';
-    if(checkoutState==='cancel'){
-      $('continueCheckout').classList.remove('hidden');
-      $('continueCheckout').textContent='Reprendre le paiement';
-      status('authStatus','Le paiement a été annulé. Tu peux reprendre quand tu le souhaites.');
-      $('auth').classList.remove('hidden');
-      $('app').classList.add('hidden');
-      return;
-    }
-    if(checkoutState!=='success'){
-      $('auth').classList.remove('hidden');
-      $('app').classList.add('hidden');
-      await startSubscriptionCheckout();
-      return;
-    }
-  }
   appLoading=true;
 
-  $('auth').classList.add('hidden');
-  $('app').classList.remove('hidden');
-
   try{
-    const me=await api('/api/me');
+    if(['starter','business','premium'].includes(selectedPlan)){
+      $('selectedPlanBox').classList.remove('hidden');
+      $('selectedPlanTitle').textContent='Formule '+PLAN_LABELS[selectedPlan];
+      $('selectedPlanPrice').textContent=PLAN_PRICES[selectedPlan]+' · paiement sécurisé par Stripe';
 
-    const email=me.user?.email||'Compte connecté';
-    const plan=me.plan||'Sans abonnement';
-    const usage=me.usage||{};
+      if(checkoutState==='cancel'){
+        $('continueCheckout').classList.remove('hidden');
+        $('continueCheckout').textContent='Reprendre le paiement';
+        status('authStatus','Le paiement a été annulé. Tu peux reprendre quand tu le souhaites.');
+        $('auth').classList.remove('hidden');
+        $('app').classList.add('hidden');
+        return;
+      }
 
-    status('accountInfo',email);
-    status('usageInfo',`Offre : ${plan} · ${formatUsage(usage)}`);
-    renderAccount(me);
-    if(checkoutState==='success')status('accountStatus','Retour de Stripe : vérification de ton abonnement en cours. Les informations se mettent à jour après réception du webhook.');
+      if(checkoutState!=='success'){
+        // Un lien d'offre ne doit jamais forcer un client déjà abonné
+        // à repasser par Stripe : on vérifie d'abord ses droits réels.
+        let currentAccount;
+        try{
+          currentAccount=await api('/api/me');
+        }catch(error){
+          status('authStatus','Impossible de vérifier ton abonnement : '+error.message);
+          return;
+        }
+        if(!currentAccount.plan&&!currentAccount.admin){
+          $('auth').classList.remove('hidden');
+          $('app').classList.add('hidden');
+          await startSubscriptionCheckout();
+          return;
+        }
+      }
+    }
 
-    await loadProjects();
+    $('auth').classList.add('hidden');
+    $('app').classList.remove('hidden');
 
-  }catch(error){
-    if(checkoutState==='success'){
-      $('app').classList.add('hidden');
-      $('auth').classList.remove('hidden');
-      status('authStatus','Paiement reçu par Stripe. L’activation de ton abonnement est en cours ; patiente quelques secondes puis reconnecte-toi ou actualise cette page.');
-      $('continueCheckout').classList.add('hidden');
-    }else{
-      status('accountInfo','Compte connecté');
-      status('usageInfo',error.message);
+    try{
+      const me=await api('/api/me');
+
+      const email=me.user?.email||'Compte connecté';
+      const plan=me.plan||'Sans abonnement';
+      const usage=me.usage||{};
+
+      status('accountInfo',email);
+      status('usageInfo',`Offre : ${plan} · ${formatUsage(usage)}`);
+      renderAccount(me);
+      if(checkoutState==='success')status('accountStatus','Retour de Stripe : vérification de ton abonnement en cours. Les informations se mettent à jour après réception du webhook.');
+
+      await loadProjects();
+
+    }catch(error){
+      if(checkoutState==='success'){
+        $('app').classList.add('hidden');
+        $('auth').classList.remove('hidden');
+        status('authStatus','Paiement reçu par Stripe. L’activation de ton abonnement est en cours ; patiente quelques secondes puis reconnecte-toi ou actualise cette page.');
+        $('continueCheckout').classList.add('hidden');
+      }else{
+        status('accountInfo','Compte connecté');
+        status('usageInfo',error.message);
+      }
     }
   }finally{
     appLoading=false;
@@ -1114,8 +1130,8 @@ async function extractDocumentText(file){
 async function handleSelectedFiles(fileList){
   const files=Array.from(fileList||[]);
   if(!files.length)return;
-  if(pendingAttachments.length+files.length>3){
-    status('aiStatus','Tu peux joindre au maximum 3 fichiers par message.');
+  if(pendingAttachments.length+files.length>6){
+    status('aiStatus','Tu peux joindre au maximum 6 fichiers par message.');
     $('fileInput').value='';return;
   }
   processingAttachments=true;
@@ -1139,6 +1155,7 @@ async function handleSelectedFiles(fileList){
     renderAttachments();
     status('aiStatus','Fichier(s) prêt(s). Ajoute une question puis envoie ton message.');
   }catch(error){
+    renderAttachments();
     status('aiStatus',error.message||'Impossible de préparer ce fichier.');
   }finally{
     processingAttachments=false;
